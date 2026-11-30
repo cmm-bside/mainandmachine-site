@@ -93,7 +93,7 @@ export function metadata({post, headMeta, jsonLd}) {
     result += flatten(k,v,false);
   }
   for (const [k,v] of Object.entries(headMeta.openGraph || {})) {
-    if (k !== 'url') result += flatten(`og:${names[k] || k}`,v,true);
+    if (k !== 'url') result += flatten(['publishedTime','modifiedTime','expirationTime','authors','section','tags'].includes(k) ? `article:${({authors:'author',tags:'tag'})[k] || names[k] || k}` : `og:${names[k] || k}`,v,true);
   }
   result += metaTag('og:url',post.canonicalUrl,true);
   for (const [k,v] of Object.entries(headMeta.twitter || {})) result += flatten(`twitter:${names[k] || k}`,v,false);
@@ -217,7 +217,14 @@ export async function handleBlog(context, fetchImpl = fetch) {
     const target = new URL(detail.post.canonicalUrl).pathname;
     if (detail.redirected || url.pathname !== target) return new Response(null,{status:301,headers:{Location:target,'Cache-Control':'no-store'}});
     return htmlResponse(article(shellHtml,detail,revnu),shell.headers);
-  } catch {
+  } catch (error) {
+    const known = ['Revnu is not configured','Invalid Revnu path','Reserved Revnu path','Revnu canonical does not match this blog','Incomplete Revnu post','Invalid Revnu list','Duplicate Revnu post','Repeated Revnu cursor','Missing protected archive','Invalid protected archive','Missing blog shell'];
+    const message = String(error?.message || '');
+    const code = known.includes(message) ? message : /^Revnu request failed \(\d{3}\)$/.test(message) ? message : /cache/i.test(message) ? 'Runtime cache option unsupported' : 'Unexpected renderer error';
+    if (index && asset.ok) {
+      const fallback = (await asset.text()).replace('</head>', `<meta name="revnu-status" content="${esc(code)}" /></head>`);
+      return response(fallback,200,'text/html; charset=utf-8',asset.headers);
+    }
     // No API payload, token, URL containing credentials, or raw exception is
     // logged or returned. Existing articles were already returned above.
     return response('The blog is temporarily unavailable. Please try again shortly.',503,'text/plain; charset=utf-8');

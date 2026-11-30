@@ -17,7 +17,7 @@ their own binding if they are used for end-to-end Revnu checks.
 article routes, the archive and `/blog/sitemap.xml`. The entire unfiltered list is
 read, following cursors to null. A detail is served only if its canonical path and
 slug are present in that current list. No stale cache can resurrect a removed
-Revnu article. Unknown routes return 404; upstream failures return 503/noindex.
+Revnu article. Unknown routes return 404. During an upstream failure, existing index/archive HTML stays available; unavailable new articles and the live sitemap return 503/noindex. Redirects from the authenticated API are rejected without forwarding the credential.
 
 The site shell is read through the ASSETS binding and reused for server-rendered
 content. Styles, fonts, navigation and footer stay native to Main & Machine.

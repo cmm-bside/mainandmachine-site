@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { getAllPosts, validatePost, combinePosts, sitemap, metadata, article, listing, handleBlog } from '../functions/blog.js';
+import { apiRequest, getAllPosts, validatePost, combinePosts, sitemap, metadata, article, listing, handleBlog } from '../functions/blog.js';
 const origin = 'https://www.mainandmachine.com';
 const key = 'test-server-secret';
 const post = (slug='new-post') => ({slug,title:`Title ${slug}`,canonicalPath:`/${slug}`,canonicalUrl:`${origin}/blog/${slug}/`,metaDescription:'A useful description of an article for readers.',heroImageUrl:'https://images.revnu.com/hero.png',authorName:'Christopher Myers',publishedAt:1760000000000,updatedAt:1760000001000});
@@ -11,7 +11,7 @@ const legacy = [{slug:'original',url:'/blog/original/',title:'Original title',ex
 const encoded = data => new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}});
 function api(posts=[post()], details={}) { return async (url,options) => {
   assert.equal(options.headers.Authorization,`Bearer ${key}`);
-  assert.equal(options.redirect,'error');
+  assert.equal(options.redirect,'manual');
   if (new URL(url).pathname.endsWith('/posts')) return encoded({posts,cursor:null});
   const slug=decodeURIComponent(new URL(url).pathname.split('/').pop());
   return details[slug] ? encoded(details[slug]) : new Response('',{status:404});
@@ -105,4 +105,11 @@ test('all built legacy pages are returned byte-for-byte without touching Revnu',
   assert.deepEqual(Buffer.from(await r.arrayBuffer()),bytes,p.url);
  }
  assert.ok(posts.length>=74);
+});
+
+test('API redirects are rejected without forwarding the server credential',async()=>{
+ let calls=0; await assert.rejects(apiRequest(key,'/posts',async(url,options)=>{
+  calls++; assert.equal(options.redirect,'manual');
+  return new Response(null,{status:302,headers:{Location:'https://other.example/'}});
+ }),/302/); assert.equal(calls,1);
 });

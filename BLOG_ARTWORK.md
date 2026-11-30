@@ -9,11 +9,11 @@ logos, diagrams, or generic checklist drawings.
 
 Add `OPENAI_API_KEY` as a GitHub Actions repository secret. The key must have
 access to the OpenAI Images API and a funded API account. ChatGPT subscription
-access does not supply this credential. Use the provider's project budget controls
-for the desired spending limit. No secret belongs in source or a public file.
+access does not supply this credential. Monitor API spending using the provider's project budget alerts. No secret belongs in source or a public file.
 
 Run **Generate distinct blog illustrations** in GitHub Actions with batch size
-`100` to finish the existing archive. The normal schedule checks every three hours,
+`100` to process the existing archive. Each run stops starting new requests after
+one hour; any remainder resumes on the next run. The normal schedule checks every three hours,
 generates at most ten missing images per run, and automatically publishes successful
 images through the existing GitHub-to-Cloudflare connection. New Revnu articles
 are discovered from the public blog sitemap and rendered public article, so this

@@ -90,7 +90,8 @@ test('redirects require a currently listed destination; no canonical guessing',a
  const d2=detail(post()); r=await handleBlog(context('/blog/wrong/new-post/'),api([post()],{'new-post':d2})); assert.equal(r.status,404);
 });
 test('failures are 503/noindex; secret never appears; images work without broadening scripts',async()=>{
- let r=await handleBlog(context('/blog/'),async()=>{throw new Error(key);}); assert.equal(r.status,503); assert.equal(r.headers.get('X-Robots-Tag'),'noindex'); assert.doesNotMatch(await r.text(),new RegExp(key));
+ let r=await handleBlog(context('/blog/new-post/'),async()=>{throw new Error(key);}); assert.equal(r.status,503); assert.equal(r.headers.get('X-Robots-Tag'),'noindex'); assert.doesNotMatch(await r.text(),new RegExp(key));
+ r=await handleBlog(context('/blog/'),async()=>{throw new Error(key);}); assert.equal(r.status,200); const fallback=await r.text(); assert.match(fallback,/Old body/); assert.match(fallback,/Unexpected renderer error/); assert.doesNotMatch(fallback,new RegExp(key));
  r=await handleBlog(context('/blog/'),api()); const html=await r.text(); assert.equal(r.status,200); assert.doesNotMatch(html,new RegExp(key)); assert.equal(r.headers.get('ETag'),null); assert.equal(r.headers.get('Cache-Control'),'no-store');
  assert.match(r.headers.get('Content-Security-Policy'),/img-src 'self' data: https:\/\/images.revnu.com/); assert.match(r.headers.get('Content-Security-Policy'),/script-src 'self'$/);
 });

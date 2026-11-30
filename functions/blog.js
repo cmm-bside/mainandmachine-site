@@ -13,7 +13,7 @@ export async function apiRequest(key, suffix, fetchImpl = fetch) {
   if (!key) throw new Error('Revnu is not configured');
   const response = await fetchImpl(`${API}${suffix}`, {
     headers: {Authorization: `Bearer ${key}`, Accept: 'application/json'},
-    redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(15000),
+    redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(15000),
   });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Revnu request failed (${response.status})`);
@@ -192,23 +192,18 @@ export async function handleBlog(context, fetchImpl = fetch) {
   const map = route === '/blog/sitemap.xml';
   if (!index && !map && asset.status !== 404) return asset;
   if (index && asset.status >= 300 && asset.status < 400) return asset;
-  let stage = 'load';
   try {
     const [legacyResponse, revnu] = await Promise.all([
       env.ASSETS.fetch(new Request(new URL('/blog-data/index.json',url))),
       getAllPosts(env.REVNU_CONTENT_API_KEY,fetchImpl),
     ]);
-    stage = 'legacy-json';
     if (!legacyResponse.ok) throw new Error('Missing protected archive');
     const legacy = await legacyResponse.json();
     if (!Array.isArray(legacy.posts) || !legacy.posts.length) throw new Error('Invalid protected archive');
-    stage = 'sitemap';
     if (map) return response(sitemap(legacy.posts,revnu),200,'application/xml; charset=utf-8');
-    stage = 'shell';
     const shell = index ? asset : await env.ASSETS.fetch(new Request(new URL('/blog/',url)));
     if (!shell.ok) throw new Error('Missing blog shell');
     const shellHtml = await shell.text();
-    stage = 'render';
     if (index) return htmlResponse(listing(shellHtml,combinePosts(legacy.posts,revnu),route === '/blog/archive',url.searchParams.get('q') || ''),shell.headers);
     const match = revnu.find(p => `${ROOT}${routeKey(p.canonicalPath)}` === route);
     const slug = match?.slug || route.split('/').pop();
@@ -225,8 +220,8 @@ export async function handleBlog(context, fetchImpl = fetch) {
   } catch (error) {
     const known = ['Revnu is not configured','Invalid Revnu path','Reserved Revnu path','Revnu canonical does not match this blog','Incomplete Revnu post','Invalid Revnu list','Duplicate Revnu post','Repeated Revnu cursor','Missing protected archive','Invalid protected archive','Missing blog shell'];
     const message = String(error?.message || '');
-    console.warn('Revnu renderer diagnostic', stage, error?.name, message.split(env.REVNU_CONTENT_API_KEY || '__absent_key__').join('[redacted]').replace(/Bearer\s+\S+/gi,'Bearer [redacted]').slice(0,300));
     const code = known.includes(message) ? message : /^Revnu request failed \(\d{3}\)$/.test(message) ? message : /cache/i.test(message) ? 'Runtime cache option unsupported' : 'Unexpected renderer error';
+    console.warn('Revnu blog unavailable', code);
     if (index && asset.ok) {
       const fallback = (await asset.text()).replace('</head>', `<meta name="revnu-status" content="${esc(code)}" /></head>`);
       return response(fallback,200,'text/html; charset=utf-8',asset.headers);

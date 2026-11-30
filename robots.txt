@@ -79,3 +79,4 @@ Disallow: /s/
 Disallow: /design/
 
 Sitemap: https://www.mainandmachine.com/sitemap.xml
+Sitemap: https://www.mainandmachine.com/blog/sitemap.xml

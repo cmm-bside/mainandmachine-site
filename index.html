@@ -29,6 +29,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-var.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/spacemono-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css?v=161" />
+<link rel="stylesheet" href="/asu-feature.css?v=1" />
 <link rel="alternate" type="application/rss+xml" title="The Ampersand" href="https://www.mainandmachine.com/blog/rss.xml" />
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text facts for AI systems" />
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
@@ -178,7 +179,7 @@
       "isPartOf": {
         "@id": "https://www.mainandmachine.com/#website"
       },
-      "dateModified": "2026-10-03",
+      "dateModified": "2026-12-01",
       "mainEntity": {
         "@id": "https://www.mainandmachine.com/#org"
       },
@@ -217,6 +218,7 @@
      and /book/. If a homepage FAQ is wanted, write the visible section FIRST
      and then mark it up — never the other way round.
      Guarded by scripts/check-jsonld-presence.mjs. -->
+<script src="/js/asu-video.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -262,19 +264,26 @@
         <a data-cta="hero-sample" class="home-text-link" href="/plan/sample/">See a sample plan <span aria-hidden="true">&#8594;</span></a>
       </div>
       <p class="home-note">A free initial recommendation for one task, reviewed by Christopher Myers and emailed within 24 hours. No call or purchase required.</p>
+      <p class="asu-featured-line">Featured in <strong>ASU News</strong><a href="/work/#asu-news">Explore the story <span aria-hidden="true">&#8594;</span></a></p>
     </div>
-    <figure class="prepared-record" aria-labelledby="prepared-record-title">
-      <figcaption><span>Illustrative connected workflow</span><span>Example data</span></figcaption>
-      <div class="prepared-record__heading"><span class="kicker kicker--plain">Client file · Review required</span><h2 id="prepared-record-title">A client file,<br>checked and routed.</h2></div>
-      <dl class="prepared-record__facts">
-        <div><dt>CRM record</dt><dd>Matched to the incoming request</dd></div>
-        <div><dt>Document store</dt><dd>Checked against the agreed document checklist</dd></div>
-        <div><dt>Review channel</dt><dd>Routed to the assigned reviewer</dd></div>
-        <div><dt>Proposed CRM update</dt><dd>Waiting for approval</dd></div>
-      </dl>
-      <div class="prepared-record__exception"><strong>Needs attention: one required document is missing</strong><p>The reviewer checks the file and decides what happens next.</p></div>
-      <p class="prepared-record__foot">One prepared item from an illustrative intake-to-handoff workflow. Connections, checks, and review rules depend on the agreed scope. Not a live product or client result.</p>
-    </figure>
+    <article class="asu-feature" aria-labelledby="asu-home-title">
+      <div class="asu-feature__bar"><span>Featured in ASU News</span><span>Film · 1:52</span></div>
+      <div class="asu-video" data-asu-video>
+        <a class="asu-video__poster" href="https://www.youtube.com/watch?v=BG-DRSJN3KM" aria-label="Play ASU News video about Main and Machine, 1 minute 52 seconds">
+          <img src="/images/asu-team.webp" alt="Christopher Myers working with ASU students" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />
+          <span class="asu-video__play" aria-hidden="true">&#9654;</span>
+          <span class="asu-video__caption" aria-hidden="true">Watch the ASU News film <span>1:52</span></span>
+        </a>
+        <span class="asu-video__status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="asu-feature__body">
+        <p class="asu-meta">ASU News · November 23rd, 2026</p>
+        <h2 id="asu-home-title">Practical AI,<br>featured in ASU News.</h2>
+        <p>ASU News follows Main &amp; Machine’s work with Arizona small businesses, from a classic car shop to a local restaurant.</p>
+        <div class="asu-links"><a href="/work/#asu-news">Explore the story <span aria-hidden="true">&#8594;</span></a><a href="https://news.asu.edu/20261123-business-and-entrepreneurship-students-help-small-businesses-explore-how-ai-can-improve">Read ASU’s article <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+      <div class="asu-feature__credit"><span>Photo: Charlie Leight/ASU News</span><a href="https://www.youtube.com/watch?v=BG-DRSJN3KM">Watch on YouTube <span aria-hidden="true">&#8599;</span></a></div>
+    </article>
   </div>
 </section>
 <section class="section paper-2 paper-texture home-work" id="work" aria-labelledby="home-work-title"><div class="wrap">
@@ -286,7 +295,18 @@
   </div>
 </div></section>
 <section class="section paper buyer-delivery" aria-labelledby="home-delivery-title"><div class="wrap">
-  <div class="home-section-head"><div><span class="kicker">What we build for you</span><h2 id="home-delivery-title">One recurring job.<br>A system your team can run.</h2></div><p>Christopher Myers scopes the work and signs off. Our build team implements it against the acceptance criteria agreed in writing.</p></div>
+  <div class="asu-delivery-grid"><div class="asu-delivery-intro"><span class="kicker">What we build for you</span><h2 id="home-delivery-title">One recurring job.<br>A system your team can run.</h2><p>Christopher Myers scopes the work and signs off. Our build team implements it against the acceptance criteria agreed in writing.</p><p>The example shows one prepared item as your reviewer would receive it.</p></div>    <figure class="prepared-record" aria-labelledby="prepared-record-title">
+      <figcaption><span>Illustrative connected workflow</span><span>Example data</span></figcaption>
+      <div class="prepared-record__heading"><span class="kicker kicker--plain">Client file · Review required</span><h2 id="prepared-record-title">A client file,<br>checked and routed.</h2></div>
+      <dl class="prepared-record__facts">
+        <div><dt>CRM record</dt><dd>Matched to the incoming request</dd></div>
+        <div><dt>Document store</dt><dd>Checked against the agreed document checklist</dd></div>
+        <div><dt>Review channel</dt><dd>Routed to the assigned reviewer</dd></div>
+        <div><dt>Proposed CRM update</dt><dd>Waiting for approval</dd></div>
+      </dl>
+      <div class="prepared-record__exception"><strong>Needs attention: one required document is missing</strong><p>The reviewer checks the file and decides what happens next.</p></div>
+      <p class="prepared-record__foot">One prepared item from an illustrative intake-to-handoff workflow. Connections, checks, and review rules depend on the agreed scope. Not a live product or client result.</p>
+    </figure></div>
   <ol class="buyer-deliverables">
     <li><span aria-hidden="true">01 / Connect</span><h3>Working connections.<br> Useful output.</h3><p>We connect your tools to produce the agreed result: a prepared record, a sourced answer, or a draft ready to check.</p></li>
     <li><span aria-hidden="true">02 / Test</span><h3>Exceptions handled.<br> People in control.</h3><p>We test missing information, conflicting records, and failed connections. Approval rules make clear when a person takes over.</p></li>

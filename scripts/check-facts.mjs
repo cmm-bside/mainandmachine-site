@@ -106,7 +106,7 @@ const FORBIDDEN = [
   /\(928\)\s*363-6639/, // phone must be 928-363-6639, not (928) 363-6639
   /480[-.\s]?805[-.\s]?9983/, // retired phone number (replaced 2026-09-02) — canonical is 928-363-6639
   /Denvor|Pheonix/, // spelling drift
-  /Featured in/, // press credit is always attributed to the founder
+  /Featured in(?! (?:<strong>)?ASU News\b)/, // only the verified ASU company feature is allowed; other press remains founder-attributed
   /\$18,000–\$60,000/, // retired sprint band — canonical is $12,000–$45,000
 ];
 

@@ -1,0 +1,74 @@
+name: Generate distinct blog illustrations
+
+on:
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: Maximum new images in this run (1 to 100)
+        default: '10'
+        required: true
+
+permissions:
+  contents: write
+
+# Share the existing archive lock. Never race its automatic commits.
+concurrency:
+  group: scheduled-rebuild
+  cancel-in-progress: false
+
+jobs:
+  illustrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check generation credential
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo '::error::Add the OPENAI_API_KEY repository secret to enable automatic artwork.'
+            exit 1
+          fi
+      - name: Test artwork safeguards
+        run: node --test scripts/test-blog-artwork.mjs
+      - name: Generate only missing artwork
+        id: generate
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ARTWORK_BATCH_SIZE: ${{ inputs.batch_size || '10' }}
+        run: node scripts/generate-blog-artwork.mjs
+      - name: Verify saved artwork
+        run: node scripts/check-blog-artwork.mjs
+      - name: Preserve generated work if later steps fail
+        uses: actions/upload-artifact@v4
+        with:
+          name: blog-artwork-checkpoint
+          path: |
+            src/data/blog-artwork.mjs
+            images/editorial/engravings/
+          retention-days: 14
+      - name: Save artwork and trigger the existing Cloudflare deployment
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/blog-artwork.mjs images/editorial/engravings
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Illustrate new Ampersand essays with original engravings'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Report generation failure after preserving successful images
+        if: steps.generate.outcome == 'failure'
+        run: |
+          echo '::error::Generation stopped. Completed images were saved; the next run resumes missing articles.'
+          exit 1

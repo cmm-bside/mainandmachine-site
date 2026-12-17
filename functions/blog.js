@@ -1,3 +1,4 @@
+import { generatedArtworkFor } from '../lib/blog-artwork.mjs';
 // Server-only Revnu integration. Existing static articles and redirects win
 // until Revnu verifies the migration. Never import this file in browser code.
 const API = 'https://revnu.com/api/content/v1';
@@ -120,9 +121,10 @@ export function replaceShell(shell, main, headContent) {
 }
 
 function imageTag(p, featured = false) {
-  const image = p.heroImage?.assetUrl || p.heroImageUrl;
+  const artwork = generatedArtworkFor(p);
+  const image = artwork?.assetUrl || p.heroImage?.assetUrl || p.heroImageUrl;
   if (!image) return '';
-  return `<div class="${featured ? 'feed__featured-img':'feed__card-img'}"><img src="${esc(image)}" alt="${esc(p.heroImage?.alt || p.title)}" loading="${featured ? 'eager':'lazy'}" decoding="async" /></div>`;
+  return `<div class="${featured ? 'feed__featured-img':'feed__card-img'}"><img src="${esc(image)}" alt="${esc(artwork?.alt || p.heroImage?.alt || p.title)}" ${artwork ? `width="1200" height="800" srcset="${esc(artwork.srcset)}" sizes="${featured ? '(max-width: 768px) 100vw, 55vw':'(max-width: 768px) 100vw, 33vw'}"` : ''} loading="${featured ? 'eager':'lazy'}" decoding="async" /></div>`;
 }
 
 export function listing(shell, posts, archive, query = '') {
@@ -150,7 +152,9 @@ export function article(shell, detail, posts) {
     return target ? `href=${quote}${esc(target + u.search + u.hash)}${quote}` : match;
   });
   const toc = (p.toc || []).map(item=>`<li><a href="#${esc(item.slug)}">${esc(item.text)}</a></li>`).join('');
-  const hero = p.heroImageUrl ? `<figure class="essay__hero"><img src="${esc(p.heroImageUrl)}" alt="${esc(p.title)}" fetchpriority="high" decoding="async" /></figure>` : '';
+  const artwork = generatedArtworkFor(p);
+  const heroUrl = artwork?.assetUrl || p.heroImageUrl;
+  const hero = heroUrl ? `<figure class="essay__hero"><img src="${esc(heroUrl)}" alt="${esc(artwork?.alt || p.title)}" ${artwork ? `width="1200" height="800" srcset="${esc(artwork.srcset)}" sizes="(max-width: 768px) 100vw, 1000px"` : ''} fetchpriority="high" decoding="async" /></figure>` : '';
   const content = `<article class="section paper"><div class="wrap essay essay--solo"><a class="essay__back" href="/blog/">The Ampersand</a><header class="essay__head"><span class="kicker">The Ampersand</span><h1 class="essay__title">${esc(p.title)}</h1><p class="essay__dek">${esc(p.metaDescription)}</p><div class="essay__meta"><span>${esc(p.authorName)}</span><span>Published <time datetime="${esc(iso(p.publishedAt))}">${esc(date(p.publishedAt))}</time></span>${p.updatedAt ? `<span>Updated <time datetime="${esc(iso(p.updatedAt))}">${esc(date(p.updatedAt))}</time></span>`:''}${p.readingMinutes ? `<span>${esc(p.readingMinutes)} min read</span>`:''}</div></header>${hero}<div class="essay__grid essay__grid--solo"><div class="essay__col">${toc ? `<nav aria-label="In this essay"><ul>${toc}</ul></nav>`:''}<div class="prose">${body}</div></div></div></div></article>`;
   return replaceShell(shell,content,metadata(detail));
 }

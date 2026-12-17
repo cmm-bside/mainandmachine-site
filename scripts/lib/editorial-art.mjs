@@ -2,6 +2,7 @@
 // source-post/social metadata; no client screenshots or measured charts are implied.
 import fs from 'node:fs';
 import path from 'node:path';
+import { generatedArtworkFor } from '../../lib/blog-artwork.mjs';
 
 const P = { paper:'#F0EBE1', tan:'#E4DBC8', ink:'#1B1611', rust:'#C6401E', muted:'#6E6455', rule:'#D6CCBA' };
 const customArtBySlug = {
@@ -214,6 +215,8 @@ const motifBySlug = {
 };
 
 export function editorialImageFor(post){
+ const generated=generatedArtworkFor(post);
+ if(generated)return generated;
  const custom=customArtBySlug[post.slug];
  if(custom){
   const base=`/images/editorial/${post.slug}`;
@@ -234,7 +237,7 @@ export function writeEditorialArtwork(posts,root){
  const dir=path.join(root,'images','editorial');fs.mkdirSync(dir,{recursive:true});
  for(const post of posts){
   if(!/^[a-z0-9-]+$/.test(post.slug))throw new Error(`Unsafe editorial slug: ${post.slug}`);
-  if(customArtBySlug[post.slug])continue;
+  if(customArtBySlug[post.slug] || generatedArtworkFor(post))continue;
   const {motif}=editorialImageFor(post),spec=art[motif];
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="art-title art-desc"><title id="art-title">${spec.alt}</title><desc id="art-desc">Original conceptual illustration for The Ampersand. It is not a product screen or a chart of measured results.</desc><style>.stroke{stroke:${P.ink};stroke-width:3;fill:none}.route{stroke:${P.ink};stroke-width:3;fill:none;stroke-dasharray:10 9}.gate{stroke:${P.rust};stroke-width:8;fill:none}</style><rect width="1200" height="800" fill="${P.paper}"/><path d="M64 58h1072M64 742h1072" stroke="${P.rule}" stroke-width="2"/><path d="M64 58h68" stroke="${P.rust}" stroke-width="5"/>${spec.draw()}</svg>\n`;
   const file=path.join(dir,`${post.slug}.svg`);

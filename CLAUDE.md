@@ -1520,18 +1520,11 @@ since `#paths` was already `.paper-2`. The reference does exactly this swap.
   for one band would fork the hairline system. The new outlet underline sits at
   **2.36:1**, which is the visible line in that block now.
 
-**The press row is uniform, linked or not.** Four outlets (Forbes, Inc.,
-TechCrunch, Fox Business) are `<a>` and took STYLE A's underline; WSJ, NYT and
-MSNBC are bare `<span>` and took nothing — so the row read half-linked,
-signalling nothing except which URLs we happen to hold. All seven now render
-600 weight with a 1px rule at `color-mix(in srgb, var(--ink) 35%, transparent)`.
+**Underline only the four press links.** Apply STYLE A to the anchors for
+Forbes, Inc., TechCrunch and Fox Business. Keep The Wall Street Journal,
+The New York Times and MSNBC as plain text in the surrounding text color.
+All seven names keep their 600 weight.
 
-- **Drawn with `text-decoration`, not `border-bottom`.** The border was the
-  first attempt and `qa:matrix` rejected it: to stop the linked ones doubling
-  up I had stripped their underline, which left them with neither underline nor
-  arrow — a THIRD link appearance, and 8 failing cells across `/` and
-  `/about/` (`STYLE A without underline: a "Forbes"`). Underlining every outlet
-  keeps the four links textbook STYLE A with only the decoration COLOUR moved.
 - **The mid-dot separator is retired.** It lived inside the nowrap span so it
   could never start a line; an inline border/underline wraps the whole inline
   box including a `::after`, so the rule ran on under " ·".

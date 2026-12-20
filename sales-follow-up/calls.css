@@ -54,3 +54,28 @@
   .call-test li { padding-left:36px; }
   .call-row .call-download { gap:7px; padding-inline:10px; }
 }
+
+/* One action throughout the sales page. Only the phone keeps the action beside the price. */
+#main .call-promise, #main .wf-offer .btn { display:none; }
+#main .wf-offer .call-terms { font-size:16px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+.callback-page .nav .btn { padding-inline:17px; }
+@media(min-width:931px) {
+  .callback-page .wf-sheet { min-height:530px; }
+}
+@media(max-width:930px) {
+  #main .call-promise { display:block; margin:9px 0 0; color:var(--ink); font:680 14px/1.35 var(--sans); }
+  #main .wf-offer .call-terms { display:none; }
+  #main .wf-offer .btn { display:inline-flex; }
+}
+@media(max-width:600px) {
+  .callback-page .wf-sheet { min-height:474px; }
+  #main .wf-next .wf-cta .btn { display:none; }
+  #main .wf-next .wf-cta { margin-top:0; }
+}
+.callback-page .call-phone { display:none; }
+@media(max-width:600px) {
+  .callback-page .nav .nav__right .btn { display:none; }
+  .callback-page .nav .call-phone { display:inline-flex; gap:7px; min-height:44px; align-items:center; padding-inline:9px; font:680 15px/1 var(--sans); color:var(--ink); }
+  #main .wf-bridge a { background:var(--ink); color:var(--paper); justify-content:center; width:100%; margin:8px 0 12px; text-decoration:none; }
+  #main .wf-bridge a:hover { background:var(--accent); }
+}

@@ -3,10 +3,14 @@
 (() => {
 'use strict';
 const sales = 'sales-follow-up', estimate = 'estimate-assistant', field = 'field-report-assistant';
+const files = 'client-files';
+// The file example illustrates a custom build, without selecting a packaged offer.
+let fileStep=0;
 const examples = {
   [sales]: ['call', 'Sales follow-up', 'Try the call list'],
   [estimate]: ['calc', 'Estimates', 'Try a revision'],
-  [field]: ['paper', 'Field reports', 'Try a field report']
+  [field]: ['paper', 'Field reports', 'Try a field report'],
+  [files]: ['folder','Client files','Check a client file']
 };
 const home = document.querySelector('[data-home-demo]');
 const sheets = [...document.querySelectorAll('[data-demo]')];
@@ -15,6 +19,7 @@ const symbols = {
   right:'M4 12h16m-7-7 7 7-7 7', left:'M20 12H4m7-7-7 7 7 7', down:'M12 4v16m-7-7 7 7 7-7',
   check:'M4 12l5 5L20 6', plus:'M12 4v16M4 12h16', minus:'M4 12h16', reset:'M4 4v6h6m-6 0a8.5 8.5 0 1 1 .4 6',
   call:'M6 3h3l2 5-2.6 2.2a16 16 0 0 0 5.4 5.4L16 13l5 2v3q0 3-3 3A18 18 0 0 1 3 6q0-3 3-3Z',
+  folder:'M2 6h8l2 2h10v12H2ZM2 6V4h7l2 2',
   paper:'M6 3h9l4 4v14H5V3Zm8 0v6h5M8 13h8M8 17h5',
   calc:'M5 2h14v20H5ZM8 6h8v3H8ZM9 13h.4m5 0h.5M9 17h.4m5 0h.5',
   photo:'M3 4h18v16H3ZM3 16l6-6 5 5 2-2 5 5M16 9a1 1 0 1 0 0-2 1 1 0 1 0 0 2'
@@ -68,6 +73,12 @@ function remember(id) {
 function stepFor(job) { return state.history.find(entry => entry.job===job)?.step; }
 const pending = job => !stepFor(job) || stepFor(job)==='mark';
 function change(id, task) {
+  if (id===files) {
+    if (task==='reset') fileStep=0;
+    if (task==='request') fileStep=1;
+    if (task==='receive') fileStep=2;
+    return;
+  }
   if (id===sales) {
     if (task==='reset') { state.active=0; state.history=[]; }
     else if (/^job-[012]$/.test(task)) state.active=Number(task.at(-1));
@@ -154,7 +165,22 @@ function callList() {
       <p>${detail}</p>${controls}
     </div>`;
 }
+function clientFile() {
+  const ready = fileStep===2;
+  const copy = [
+    'The bank statement stops at page two of three. Prepare a request for the missing page before the bookkeeper starts.',
+    '“Could you send the last page of the May bank statement?” Your team checks this draft. Nothing has been sent.',
+    'The file now has all three pages. The bookkeeper can reconcile the account and decide whether to close the month.'
+  ];
+  return `<div class="sheethead"><div><h4>Month-end records</h4><p>Client file · May</p></div><b class="openCount">${ready?'3 of 3':'2 of 3'}<small>Complete items</small></b></div>
+    <div class="kv"><strong>Vendor bills</strong><span>Received ${icon('check')}</span></div>
+    <div class="kv"><strong>Payroll register</strong><span>Received ${icon('check')}</span></div>
+    <div class="kv"><strong>Bank statement</strong>${ready?`<span>Received ${icon('check')}</span>`:'<b class="late">Page 3 missing</b>'}</div>
+    <div class="memo ${ready?'recorded':''}">${smallLabel(['File on hold','Draft for review','Ready for the bookkeeper'][fileStep])}<p>${copy[fileStep]}</p>
+    ${fileStep===0?action('request','Draft a request','tiny','paper'):fileStep===1?action('receive','Add sample page 3','tiny','plus'):action('reset','Try again','quiet','reset')}</div>`;
+}
 function workSample(id) {
+  if (id===files) return clientFile();
   if (id===sales) return callList();
   const {rooms,reviewed,attached,draftReady}=state;
   let body;
@@ -172,15 +198,15 @@ function workSample(id) {
 function render(sheet, task) {
   const id = sheet.dataset.demo;
   const [symbol,title,caption] = examples[id];
-  const changed = id===sales ? state.history.length || state.active : id===estimate ? state.revised || state.reviewed : state.attached;
-  const destination = home ? (id===sales ? '/sales-follow-up/' : '/services/#'+id) : '#'+id+'-scope';
-  const completed = id===sales ? state.history.some(entry=>entry.step!=='mark') : id===estimate ? state.reviewed : state.draftReady;
-  const inquiry = '/plan/?offer='+id+(id===sales?'&amp;intent=setup':'');
-  const prompt = id===sales ? 'Could your office cover this call?' : id===estimate ? 'How do you handle a change in scope?' : 'What holds up your reports?';
+  const changed = id===files ? fileStep : id===sales ? state.history.length || state.active : id===estimate ? state.revised || state.reviewed : state.attached;
+  const destination = id===files ? '#home-delivery-title' : home ? (id===sales ? '/sales-follow-up/' : '/services/#'+id) : '#'+id+'-scope';
+  const completed = id===files ? fileStep===2 : id===sales ? state.history.some(entry=>entry.step!=='mark') : id===estimate ? state.reviewed : state.draftReady;
+  const inquiry = id===files ? '/plan/' : '/plan/?offer='+id+(id===sales?'&amp;intent=setup':'');
+  const prompt = id===files ? 'Which documents do you chase?' : id===sales ? 'Could your office cover this call?' : id===estimate ? 'How do you handle a change in scope?' : 'What holds up your reports?';
   const content = `<div class="sheetbar"><span>${icon(symbol)} ${caption}</span><span>Fictional data</span></div>
      <div class="inset">${workSample(id)}</div>
-     ${completed ? `<div class="wf-bridge"><strong>${prompt}</strong><a href="${inquiry}" data-cta="demo-${id}">${id===sales?'Check my software for free':'Get my free plan'} →</a></div>` : ''}
-     <div class="sheetfoot"><a href="${destination}" data-cta="demo-scope-${id}">${home?'View scope &amp; price →':'What’s included ↓'}</a>
+     ${completed ? `<div class="wf-bridge"><strong>${prompt}</strong><a href="${inquiry}" data-cta="demo-${id}">${id===sales?'Free software check':'Get my free plan'} →</a></div>` : ''}
+     <div class="sheetfoot"><a href="${destination}" data-cta="demo-scope-${id}">${id===files?'How file review works ↓':home?'View scope &amp; price →':'What’s included ↓'}</a>
        <button data-do="reset" type="button" ${changed?'':'disabled'}>${icon('reset',15)} Reset</button></div>`;
   sheet.setAttribute('aria-label', title+' example');
   const surface = sheet.querySelector('.wf-surface');
@@ -203,7 +229,7 @@ function choose(id) {
   for (const a of document.querySelectorAll('a[data-cta="hero"],a[data-cta="hero-sample"],a[data-cta="nav"]')) {
     const url = new URL(a.href);
     if (!['/plan/','/plan/sample/'].includes(url.pathname)) continue;
-    if (id) url.searchParams.set('offer',id);
+    if (id && id!==files) url.searchParams.set('offer',id);
     else url.searchParams.delete('offer');
     a.href=url.href;
   }

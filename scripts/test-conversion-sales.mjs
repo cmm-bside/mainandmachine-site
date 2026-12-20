@@ -72,6 +72,11 @@ test('mobile sales intake uses only visitor choices, preserves intent and retrie
   assert.equal(await page.innerText('#plan-summary-tools'), 'Private system');
   await page.click('#plan-back');
   await pick('problem', 'change');
+  await pick('method', 'software');
+  assert.equal(await page.locator('#sales-software').evaluate(el => el.required), false);
+  await page.click('#plan-next');
+  assert.equal(await page.innerText('#plan-summary-tools'), 'Sales software');
+  await page.click('#plan-back');
   await pick('method', 'several');
   await page.click('#sales-switch');
   assert.equal(new URL(page.url()).searchParams.get('intent'), 'setup');
@@ -79,6 +84,8 @@ test('mobile sales intake uses only visitor choices, preserves intent and retrie
   await page.click('#plan-next');
   assert.equal(await page.innerText('#plan-summary-text'), 'The quote has changed.');
   assert.equal(await page.innerText('#plan-summary-tools'), 'Several places');
+  assert.match(await page.textContent('#plan-use'), /\$1,000 to start and \$1,000 after review and training/);
+  assert.equal(await page.textContent('#plan-submit'), 'Get my free software check');
   await page.fill('#name', 'Sample Person');
   await page.fill('#company', 'Sample LLC');
   await page.fill('#email', 'sample@example.test');
@@ -95,7 +102,7 @@ test('mobile sales intake uses only visitor choices, preserves intent and retrie
   await page.waitForURL(origin + '/plan/thanks/');
   assert.equal(posts.length, 2);
   assert.equal(posts[0], posts[1]);
-  assert.equal(await page.textContent('#plan-receipt-type'), 'Free software fit check');
+  assert.equal(await page.textContent('#plan-receipt-type'), 'Free software check');
   assert.equal(await shown('plan-recap'), true);
   assert.equal(new URL(await page.locator('#plan-book').getAttribute('href')).searchParams.get('intent'), 'setup');
   for (const href of await page.locator('a').evaluateAll(links => links.map(link => link.href))) {

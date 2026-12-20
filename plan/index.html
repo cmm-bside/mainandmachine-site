@@ -305,6 +305,12 @@
  .sales-grid label { font-size: 14px; padding: 7px; gap: 6px; }
  .sales-grid input { width: 14px; height: 14px; }
  .sales-plan .plan-next { padding-inline: 12px; }
+ .sales-plan #plan-step-title-2 { margin-bottom: 14px; }
+ .sales-plan .plan-summary { margin-bottom: 14px; padding: 12px 16px; }
+ .sales-plan #plan-step-2 .plan-field { margin-bottom: 14px; }
+ .sales-plan #plan-step-2 label { margin-bottom: 6px; }
+ .sales-plan .plan-form-actions { gap: 8px; margin-top: 16px; }
+ .sales-plan .plan-form-actions .btn { flex: 1 1 auto; padding-inline: 10px; max-width: 100%; letter-spacing: .04em; }
 }
 @media (max-width: 355px) {
  .sales-grid { grid-template-columns: minmax(0,1fr); }
@@ -325,6 +331,78 @@
   <div id="plan-example" hidden><p class="plan-fine" id="plan-action" hidden></p><p class="plan-entry__sample"><a id="plan-return" href="/services/">Return to the example</a></p></div>
   <p class="plan-entry__sample"><a href="/plan/sample/" data-cta="plan-sample">See a sample plan <span aria-hidden="true">↗</span></a></p>
  </div>
+ <script>
+ // Select the initial view during parsing. The deferred script handles events
+ // and requests, so a slow download never replaces a visible generic form.
+ (function () {
+  var topics = {
+    'sales-follow-up': {
+      name: 'Sales Follow-Up', title: 'Who makes ', accent: 'the next call?',
+      purpose: 'Get a free plan by email within 24 hours. We’ll show you how to track who owes each customer a call and when.',
+      back: 'Back to the sample call list'
+    },
+    'estimate-assistant': {
+      name: 'Estimate Assistant', title: 'What changed on ', accent: 'the last quote?',
+      purpose: 'We’ll email you a practical way to check a revised estimate before it goes back to the customer. Expect it within 24 hours.',
+      question: 'How did the estimator learn about the change and revise the price?',
+      hint: '“The customer added two rooms by phone. Our estimator had already measured the job and sent the first quote.”',
+      back: 'Back to the sample estimate'
+    },
+    'field-report-assistant': {
+      name: 'Field Report Assistant', title: 'What’s missing from ', accent: 'the report?',
+      purpose: 'Tell us what holds up a report. Within 24 hours, we’ll email you a check your team can try before leaving the job site.',
+      question: 'How do photos and notes get to the person who reviews the report?',
+      hint: '“Our reviewer needed a photo of the entrance. The inspector was already on the way to the next job.”',
+      back: 'Back to the sample field report'
+    }
+  };
+  var params = new URLSearchParams(location.search);
+  var key = (params.get('offer') || '').trim().toLowerCase();
+  var payments = key === 'payments';
+  if (payments) key = (params.get('service') || '').trim().toLowerCase();
+  var setup = params.get('intent') === 'setup';
+  var pending;
+  try { pending = JSON.parse(sessionStorage.getItem('mm:workflow-plan:pending') || 'null'); } catch (_) {}
+  if (pending) {
+    var saved = pending.context || {};
+    key = saved.offer;
+    payments = saved.payments === true;
+    setup = saved.intent === 'setup';
+  }
+  var topic = Object.prototype.hasOwnProperty.call(topics, key) ? topics[key] : null;
+  var sales = key === 'sales-follow-up';
+  function intro(setup) {
+    var heading = document.getElementById('plan-title');
+    var emphasis = document.createElement('span');
+    emphasis.className = 'accent-tx';
+    document.getElementById('plan-topic').textContent = setup ? 'Free software check' : 'Free plan · ' + topic.name;
+    heading.textContent = setup ? 'Can your software ' : topic.title;
+    emphasis.textContent = setup ? 'track calls?' : topic.accent;
+    heading.appendChild(emphasis);
+    document.getElementById('plan-purpose').textContent = setup
+      ? 'We’ll email you within 24 hours about whether the $2,000 setup fits your system. The check is free. You’re not placing an order.'
+      : topic.purpose;
+    if (!sales) return;
+    document.title = (setup ? 'Free Software Check' : 'Free Follow-Up Plan') + ' | Main & Machine';
+    document.getElementById('plan-promise').textContent = setup
+      ? 'Christopher Myers reviews your answers. We’ll tell you what we still need to check. If the setup won’t work, we’ll suggest another way to track calls.'
+      : 'Christopher Myers reviews your answers. If a change to your current process is enough, we’ll say so. No call or purchase required.';
+    document.getElementById('sales-alternative').hidden = !!pending;
+    var switchLink = document.getElementById('sales-switch');
+    switchLink.textContent = setup ? 'Prefer a free plan you can try yourself? →' : 'Considering the $2,000 setup? Check your software first →';
+    if (!window.mmPlanView) switchLink.href = '/plan/?offer=sales-follow-up' + (setup ? '' : '&intent=setup');
+  }
+  if (sales) document.getElementById('main').classList.add('sales-plan');
+  if (topic) {
+    intro(sales && setup);
+    document.getElementById('plan-example').hidden = false;
+    var link = document.getElementById('plan-return');
+    link.href = sales ? '/sales-follow-up/' : '/services/#' + key;
+    link.textContent = '← ' + topic.back;
+  }
+  window.mmPlanView = {topic:topic, sales:sales, payments:payments, intro:intro};
+ })();
+ </script>
  <div class="plan-form-card" id="start">
   <noscript><p class="plan-notice">This form needs JavaScript to send. Email your task to <a href="mailto:cmyers@mainandmachine.com">cmyers@mainandmachine.com</a> for the same free plan.</p></noscript>
   <form id="workflowPlanForm" action="/api/workflow-plan" method="post" novalidate>
@@ -373,6 +451,26 @@
     <p class="plan-fine" id="plan-reminder">Please leave out passwords and sensitive customer information.</p>
     <button class="btn btn--primary plan-next" id="plan-next" type="button">Next: where to send it <span class="arr" aria-hidden="true">→</span></button>
    </div>
+   <script>
+   (function (view) {
+     if (!view) return;
+     if (view.sales) {
+       var options = document.getElementById('sales-options');
+       options.hidden = options.disabled = false;
+       document.getElementById('workflow').parentElement.hidden = true;
+       document.getElementById('plan-context').hidden = true;
+       document.getElementById('plan-reminder').hidden = true;
+       document.getElementById('tools').required = true;
+     } else if (view.topic) {
+       document.getElementById('workflow-label').textContent = view.topic.question;
+       document.getElementById('workflow-hint').textContent = view.topic.hint;
+     }
+     if (view.topic || view.payments) {
+       document.getElementById('plan-payment').hidden = false;
+       document.getElementById('plan-payments').checked = view.payments;
+     }
+   })(window.mmPlanView);
+   </script>
    <div id="plan-step-2" hidden>
     <h2 id="plan-step-title-2" tabindex="-1">Where should we send your plan?</h2>
     <div class="plan-summary"><span class="plan-eyebrow">Your task</span><p id="plan-summary-text"></p><span class="plan-eyebrow" id="sales-summary-label" hidden>Where you track estimates</span><p id="plan-summary-tools" hidden></p></div>
@@ -403,6 +501,6 @@
 
 <script defer src="/js/nav.js?v=11"></script>
 <script defer src="/js/analytics.js?v=13"></script>
-<script defer src="/js/workflow-plan.js?v=6"></script>
+<script defer src="/js/workflow-plan.js?v=7"></script>
 </body>
 </html>

@@ -28,9 +28,9 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-var.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/spacemono-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css?v=161" />
-<link rel="stylesheet" href="/sales-follow-up/calls.css?v=1" />
-<link rel="stylesheet" href="/workflow-demos.css?v=2" />
-<script defer src="/js/workflow-demos.js?v=2"></script>
+<link rel="stylesheet" href="/sales-follow-up/calls.css?v=2" />
+<link rel="stylesheet" href="/workflow-demos.css?v=3" />
+<script defer src="/js/workflow-demos.js?v=3"></script>
 <link rel="alternate" type="application/rss+xml" title="The Ampersand" href="https://www.mainandmachine.com/blog/rss.xml" />
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text facts for AI systems" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1511'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='52' font-weight='700' text-anchor='middle' fill='%23EFE8D9'%3EM%3Ctspan fill='%23C86953'%3E%26amp;%3C/tspan%3EM%3C/text%3E%3C/svg%3E" />
@@ -177,7 +177,7 @@
 <div class="ticker" role="region" aria-label="Announcements">
   <div class="wrap ticker__inner">
     <span class="ticker__left">
-      <span class="ticker__clause">Booking <span data-fact="booking-quarter">Q4</span> delivery</span><span class="ticker__clause ticker__clause--alt">start with a <a data-cta="ticker" class="ticker__link" href="/plan/?offer=sales-follow-up">free workflow plan</a></span>
+      <span class="ticker__clause">Ask about <span data-fact="booking-quarter">Q4</span> availability</span><span class="ticker__clause ticker__clause--alt">start with a <a data-cta="ticker" class="ticker__link" href="/plan/?offer=sales-follow-up&amp;intent=setup">free software check</a></span>
     </span>
     <span class="ticker__right">Denver &middot; Phoenix &middot; Remote</span>
   </div>
@@ -200,7 +200,8 @@
       <a href="/blog/">Blog</a>
     </nav>
     <div class="nav__right">
-      <a data-cta="nav" aria-label="Get my free plan" class="btn btn--primary" href="/plan/?offer=sales-follow-up"><span class="btn__full">Get my free plan</span><span class="btn__short" aria-hidden="true">Free plan</span> <span class="arr" aria-hidden="true">&#8594;</span></a>
+      <a data-cta="nav" aria-label="Free software check" class="btn btn--primary" href="/plan/?offer=sales-follow-up&amp;intent=setup"><span class="btn__full">Free software check</span><span class="btn__short" aria-hidden="true">Free check</span> <span class="arr" aria-hidden="true">&#8594;</span></a>
+      <a class="call-phone" href="tel:+19283636639" aria-label="Call Main &amp; Machine at 928-363-6639" data-cta="calls-phone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h3l2 5-2.6 2.2a16 16 0 0 0 5.4 5.4L16 13l5 2v3q0 3-3 3A18 18 0 0 1 3 6q0-3 3-3Z"/></svg> Call us</a>
       <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <span class="nav__toggle-box" aria-hidden="true"><span class="nav__toggle-bar"></span></span>
       </button>
@@ -222,24 +223,26 @@
         <div class="wf-copy">
           <span class="kicker">Sales Follow-Up for contractors</span>
           <h1 id="sales-follow-up-title">Which estimates <span>need a call today?</span></h1>
-          <p class="wf-lead">Your estimator’s out. We set up one list in your software so the office knows who owes each customer a call and when.</p>
+          <p class="wf-lead">Your estimator’s out. We set up one shared call list in the software your office already uses.</p>
+          <p class="call-promise">Free software check by email within 24 hours.</p>
         </div>
         <div class="wf-sheet" data-demo="sales-follow-up" aria-label="Sales Follow-Up example" role="region">
           <div class="wf-fallback"><strong>Sales Follow-Up · Invented example</strong><p>Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.</p>
           <a href="#sales-follow-up-scope">See what’s included ↓</a></div>
         </div>
         <div class="wf-next">
-          <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p>Tell <strong>Christopher Myers</strong> where you keep estimates. Within 24 hours he’ll email you a free plan. If a saved view will do, he’ll say so.</p></div>
+          <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> will email you within 24 hours. You’ll learn whether a saved view could do the job, what setup would take or what to try instead.</p></div>
           <div class="wf-cta">
-            <a class="btn btn--primary" href="/plan/?offer=sales-follow-up" data-cta="calls-free">Get my free plan <span aria-hidden="true">→</span></a>
-            <a href="/plan/sample/?offer=sales-follow-up" data-cta="calls-sample">Read a sample plan →</a>
+            <a class="btn btn--primary" href="/plan/?offer=sales-follow-up&amp;intent=setup" data-cta="calls-free">Free software check <span aria-hidden="true">→</span></a>
+            <a href="/plan/sample/?offer=sales-follow-up" data-cta="calls-sample">See a sample reply →</a>
           </div>
-          <div class="call-byline">No meeting or purchase required. <a href="#software" data-cta="calls-software">Try the free Excel list ↓</a></div>
+          <div class="call-byline">No meeting or purchase required. <a href="#software" data-cta="calls-software">Try the Excel list ↓</a></div>
         </div>
       </div>
       <div class="wf-offer">
-        <div><small>Setup if you hire us</small><strong data-fact="setup">$2,000</strong></div>
+        <div><small>Optional setup</small><strong data-fact="setup">$2,000</strong></div>
         <p>One list and an overdue flag in your software.<br>We test ten estimates and train your office.</p>
+        <a class="call-terms" href="#sales-follow-up-scope" data-cta="calls-terms">See what’s included ↓</a>
         <a class="btn btn--primary" href="/plan/?offer=sales-follow-up&amp;intent=setup" data-cta="calls-fit">Free software check <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -275,7 +278,7 @@
         <p>Pick one place both people can see. For a paper file, try writing the next call on a shared calendar. If your tools can’t support a shared list and overdue rule, we’ll explain what’s missing before you spend anything.</p>
       </details>
       <p class="fine">These are places to check. The features available in your account determine whether we can do the setup.</p>
-      <a href="/plan/?offer=sales-follow-up&amp;intent=setup" data-cta="software-fit">Check my software for free →</a>
+      <a href="/plan/?offer=sales-follow-up&amp;intent=setup" data-cta="software-fit">Free software check →</a>
     </div>
   </div>
 </section>
@@ -284,17 +287,17 @@
     <div>
       <span class="kicker">If you want us to set it up</span>
       <h2 id="scope-heading">What the <span data-fact="setup">$2,000</span> covers</h2>
-      <p>We confirm the software, agree on timing and put the scope in writing before you commit. Your office makes the calls. Nothing goes out automatically.</p>
+      <p>After your free check, reply if you want us to do the work. We confirm your software can handle it and give you a written scope with a start date and a handoff date. You decide whether to sign. Your office makes the calls. Nothing goes out automatically.</p>
       <p>You can ask to pay <span data-fact="setup-half">$1,000</span> when we start and <span data-fact="setup-half">$1,000</span> after we review ten leads together and finish training. <a href="/pricing/?offer=sales-follow-up#payments" data-cta="calls-payments">See payment terms</a>.</p>
       <p class="fine">Run it yourself or pay <span data-fact="setup-care">$500</span> a month for us to check and repair the list and rule. Software and usage stay on your own accounts. We <a href="/services/builds/instant-lead-response/">quote custom code and new connections separately</a>.</p>
     </div>
     <div>
       <ol class="call-test">
         <li><h3>Build one shared list</h3><p>In the system you use today, each open call has an owner and a due date. One rule flags missed deadlines.</p></li>
-        <li><h3>Test ten recent estimates</h3><p>With the estimator out of the exercise, the backup should find the caller and deadline on every open item. We check an overdue call together and resolve any gaps before handoff.</p></li>
+        <li><h3>Test ten recent estimates</h3><p>With the estimator out of the exercise, the backup should find the caller and deadline on every open item. We check an overdue call together. If the test fails, we fix the list or rule and repeat the test before handoff.</p></li>
         <li><h3>Let the office run it</h3><p>During training, the backup logs a call, changes a deadline and closes an estimate. A closed job should drop off the call list.</p></li>
       </ol>
-      <a class="btn btn--primary" href="/plan/?offer=sales-follow-up&amp;intent=setup" data-cta="scope-fit">Check my setup for free <span aria-hidden="true">→</span></a>
+      <a class="btn btn--primary" href="/plan/?offer=sales-follow-up&amp;intent=setup" data-cta="scope-fit">Free software check <span aria-hidden="true">→</span></a>
       <p class="fine">No payment or customer records needed to start.</p>
     </div>
   </div>
@@ -304,7 +307,7 @@
     <div><span class="kicker">Who does the work</span>
       <h2 id="call-work">Meet the team behind the list.</h2>
       <p>Christopher Myers scopes the work and signs off. Our team sets it up with your office. We work with businesses in <a href="/denver/">Denver</a> and <a href="/phoenix/">Phoenix</a> and remotely across the U.S.</p>
-      <p>ASU News followed our team into a collector car shop in Tempe to explore how mechanics find rare parts. Christopher also teaches at ASU.</p>
+      <p>ASU News followed our team to Sports &amp; Collector Car Center in Tempe to explore how mechanics find rare parts. Christopher also teaches at ASU.</p>
       <a href="/#asu-home" data-cta="calls-film">Watch the ASU News film · 1:52 →</a>
     </div>
     <div class="call-record">
@@ -320,9 +323,9 @@
 </section>
 <section class="call-row call-close" aria-labelledby="call-close-title">
   <div class="wrap call-columns">
-    <div><span class="kicker">Free written recommendation</span><h2 id="call-close-title">Where would your office look first?</h2></div>
-    <div><p>Tell us where your estimates live and what happens when someone’s out. Within 24 hours we’ll email you the first change we’d try.</p>
-    <div class="wf-cta"><a href="/plan/?offer=sales-follow-up" data-cta="calls-last" class="btn btn--primary">Get my free plan <span aria-hidden="true">→</span></a><a href="/book/?offer=sales-follow-up" data-cta="calls-talk">Talk it through in 30 minutes →</a></div></div>
+    <div><span class="kicker">Free software check</span><h2 id="call-close-title">Where would your office look first?</h2></div>
+    <div><p>Tell us where you keep estimates. We’ll email you within 24 hours with the first change we’d try and whether the setup makes sense.</p>
+    <div class="wf-cta"><a href="/plan/?offer=sales-follow-up&amp;intent=setup" data-cta="calls-last" class="btn btn--primary">Free software check <span aria-hidden="true">→</span></a><a href="/book/?offer=sales-follow-up" data-cta="calls-talk">Talk it through in 30 minutes →</a></div></div>
   </div>
 </section>
 </main>
@@ -386,7 +389,7 @@
       <div class="foot__col">
         <h2>Contact</h2>
         <ul>
-          <li><a data-cta="footer" href="/plan/?offer=sales-follow-up">Get my free plan</a></li>
+          <li><a data-cta="footer" href="/plan/?offer=sales-follow-up&amp;intent=setup">Free software check</a></li>
           <li><a data-cta="footer" href="/book/?offer=sales-follow-up">Book a free assessment</a></li>
           <li><a href="mailto:cmyers@mainandmachine.com">cmyers@mainandmachine.com</a></li>
           <li><a href="tel:+19283636639">928-363-6639</a></li>

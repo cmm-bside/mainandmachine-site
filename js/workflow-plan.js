@@ -7,27 +7,6 @@
   var RECEIPT = 'mm:workflow-plan:receipt';
   var PENDING = 'mm:workflow-plan:pending';
   var CONTEXT = 'mm:workflow-plan:booking';
-  var topics = {
-    'sales-follow-up': {
-      name: 'Sales Follow-Up', title: 'Who makes ', accent: 'the next call?',
-      purpose: 'Get a free plan by email within 24 hours. We’ll show you how to track who owes each customer a call and when.',
-      back: 'Back to the sample call list'
-    },
-    'estimate-assistant': {
-      name: 'Estimate Assistant', title: 'What changed on ', accent: 'the last quote?',
-      purpose: 'We’ll email you a practical way to check a revised estimate before it goes back to the customer. Expect it within 24 hours.',
-      question: 'How did the estimator learn about the change and revise the price?',
-      hint: '“The customer added two rooms by phone. Our estimator had already measured the job and sent the first quote.”',
-      back: 'Back to the sample estimate'
-    },
-    'field-report-assistant': {
-      name: 'Field Report Assistant', title: 'What’s missing from ', accent: 'the report?',
-      purpose: 'Tell us what holds up a report. Within 24 hours, we’ll email you a check your team can try before leaving the job site.',
-      question: 'How do photos and notes get to the person who reviews the report?',
-      hint: '“Our reviewer needed a photo of the entrance. The inspector was already on the way to the next job.”',
-      back: 'Back to the sample field report'
-    }
-  };
   var actionNotes = {
     'call-logged': 'You logged a call in the example.',
     'call-scheduled': 'You scheduled a follow-up in the example.',
@@ -56,7 +35,7 @@
     var last = demo && Array.isArray(demo.history) && demo.history[demo.history.length - 1];
     return last && last.job;
   }
-  function hasTopic(key) { return Object.prototype.hasOwnProperty.call(topics, key); }
+  function hasTopic(key) { return ['sales-follow-up', 'estimate-assistant', 'field-report-assistant'].includes(key); }
   function setBookingTopic(link, offer, payments, intent) {
     if (!link) return;
     var url = new URL(link.href, location.href);
@@ -114,8 +93,8 @@
         });
         if (saved.context.offer === 'sales-follow-up') {
           var fit = saved.context.intent === 'setup';
-          document.getElementById('plan-status-title').textContent = fit ? 'We’ll check the fit.' : 'We’ll review your follow-up.';
-          document.getElementById('plan-receipt-type').textContent = fit ? 'Free software fit check' : 'Free Sales Follow-Up plan';
+          document.getElementById('plan-status-title').textContent = fit ? 'We’ll check your software.' : 'We’ll review your follow-up.';
+          document.getElementById('plan-receipt-type').textContent = fit ? 'Free software check' : 'Free Sales Follow-Up plan';
           document.getElementById('plan-receipt-due').textContent = 'Expect our email by';
           document.getElementById('plan-receipt-result').textContent = fit
             ? 'Christopher Myers will review your answers and email you within 24 hours. We’ll explain whether the $2,000 setup looks like a fit, what we still need to check or what to try instead.'
@@ -147,7 +126,7 @@
   var sales = choice.offer === 'sales-follow-up';
   var setup = sales && choice.intent === 'setup';
   var pay = document.getElementById('plan-payments');
-  var topic = hasTopic(choice.offer) ? topics[choice.offer] : null;
+
   function updateExample() {
     var context = pending ? choice : intakeContext();
     var example = pending && read(EXAMPLE);
@@ -155,49 +134,22 @@
     note.textContent = exampleNote(context, pending ? (example && example.requestId === pending.requestId ? example.job : null) : exampleJob());
     note.hidden = !note.textContent;
   }
-  if (topic) {
-    document.getElementById('plan-topic').textContent = 'Free plan · ' + topic.name;
-    var heading = document.getElementById('plan-title');
-    var emphasis = document.createElement('span');
-    emphasis.className = 'accent-tx';
-    emphasis.textContent = topic.accent;
-    heading.textContent = topic.title;
-    heading.appendChild(emphasis);
-    document.getElementById('plan-purpose').textContent = topic.purpose;
-    if (!sales) {
-      document.getElementById('workflow-label').textContent = topic.question;
-      document.getElementById('workflow-hint').textContent = topic.hint;
-    }
-    document.getElementById('plan-example').hidden = false;
-    var returnLink = document.getElementById('plan-return');
-    returnLink.href = sales ? '/sales-follow-up/' : '/services/#' + choice.offer;
-    returnLink.textContent = '← ' + topic.back;
+  if (hasTopic(choice.offer)) {
     updateExample();
     window.addEventListener('pageshow', updateExample);
   }
   var switchLink = document.getElementById('sales-switch');
-  var submitLabel = function () { return setup ? 'Get my free fit check →' : 'Get my free plan →'; };
+  var submitLabel = function () { return setup ? 'Get my free software check' : 'Get my free plan →'; };
   function salesCopy() {
-    document.title = (setup ? 'Free Software Fit Check' : 'Free Follow-Up Plan') + ' | Main & Machine';
-    document.getElementById('plan-topic').textContent = setup ? 'Free software fit check' : 'Free plan · Sales Follow-Up';
-    var heading = document.getElementById('plan-title');
-    heading.textContent = setup ? 'Can your software ' : topic.title;
-    emphasis.textContent = setup ? 'track calls?' : topic.accent;
-    heading.appendChild(emphasis);
-    document.getElementById('plan-purpose').textContent = setup
-      ? 'We’ll email you within 24 hours about whether the $2,000 setup fits your system. The check is free. You’re not placing an order.'
-      : topic.purpose;
-    document.getElementById('plan-promise').textContent = setup
-      ? 'Christopher Myers reviews your answers. We’ll tell you what we still need to check. If the setup won’t work, we’ll suggest another way to track calls.'
-      : 'Christopher Myers reviews your answers. If a change to your current process is enough, we’ll say so. No call or purchase required.';
-    document.getElementById('plan-step-title-2').textContent = setup ? 'Where should we send the fit check?' : 'Where should we send your plan?';
-    document.getElementById('plan-use').textContent = setup ? 'This is a free review. You’re not ordering the setup.' : 'We’ll use these details to prepare and email your plan.';
+    document.getElementById('plan-step-title-2').textContent = setup ? 'Where should we send the software check?' : 'Where should we send your plan?';
+    document.getElementById('plan-use').textContent = setup
+      ? 'No order today. If the setup fits, we’ll agree on dates and scope in writing. You can ask to pay $1,000 to start and $1,000 after review and training.'
+      : 'We’ll use these details to prepare and email your plan.';
     document.getElementById('plan-faq-title').textContent = setup ? 'What would we set up?' : 'Try it on five estimates.';
     document.getElementById('plan-handoff').textContent = setup
       ? 'If you hire us, we’ll set up a shared call list that flags overdue calls in one existing system. We’ll test ten recent leads and show the office how to take over when the estimator is out. Your staff makes the calls.'
       : 'Pick five open estimates. Can the person covering for your estimator tell who should call next and when? Our email will suggest a change to try. Use it yourself or reply if you’d like help.';
     submit.textContent = submitLabel();
-    switchLink.textContent = setup ? 'Prefer a free plan you can try yourself? →' : 'Considering the $2,000 setup? Check your software first →';
   }
   var options = document.getElementById('sales-options');
   var problemName = 'sales-problem', methodName = 'sales-method';
@@ -226,13 +178,7 @@
     document.getElementById('tools').value = methodText;
   }
   if (sales) {
-    document.getElementById('main').classList.add('sales-plan');
-    options.hidden = options.disabled = false;
-    document.getElementById('workflow').parentElement.hidden = true;
-    document.getElementById('plan-context').hidden = true;
-    document.getElementById('plan-reminder').hidden = true;
-    document.getElementById('tools').required = true;
-    document.getElementById('sales-alternative').hidden = !!pending;
+    if (options.querySelector('input:checked')) begin();
     document.querySelector('.plan-summary .plan-eyebrow').textContent = 'What you’d like to fix';
     document.getElementById('sales-summary-label').hidden = false;
     document.getElementById('plan-step-title-1').textContent = 'Your follow-up';
@@ -252,6 +198,7 @@
       try { window.history.replaceState(window.history.state, '', switchLink.href); } catch (_) { return; }
       event.preventDefault();
       setup = !setup;
+      window.mmPlanView.intro(setup);
       salesCopy();
       updateBooking();
       document.getElementById('plan-title').scrollIntoView({block:'center'});
@@ -259,7 +206,7 @@
   }
   if (choice.offer || choice.payments) {
     document.getElementById('plan-payment').hidden = false;
-    pay.checked = !!choice.payments;
+    if (!window.mmPlanView) pay.checked = !!choice.payments;
     var updateBooking = function () {
       setBookingTopic(document.querySelector('[data-cta="plan-header-book"]'), choice.offer, pay.checked, setup ? 'setup' : '');
       if (sales) {
@@ -401,7 +348,7 @@
       issue('expired');
       notice('This request can no longer be retried safely. Please contact us with reference ' + frozen.requestId + ' before sending another request.', true); contact.hidden = false; submit.disabled = true; return;
     }
-    sending = true; lock(true); submit.disabled = true; submit.textContent = setup ? 'Requesting your fit check…' : 'Sending your workflow…';
+    sending = true; lock(true); submit.disabled = true; submit.textContent = setup ? 'Requesting your software check…' : 'Sending your workflow…';
     contact.hidden = true; notice('Sending your request. Please keep this page open.', false);
     var controller = new AbortController();
     var timeout = setTimeout(function () { controller.abort(); }, 20000);
@@ -427,7 +374,7 @@
         }
         // Storage or navigation restrictions never turn an accepted receipt
         // into an uncertain-send message, or permit a second conversion.
-        notice('Your request is confirmed. Your ' + (setup ? 'fit check' : 'plan') + ' is due within 24 hours. Reference: ' + data.requestId + '. ' + emailNotice(data.emailStatus) + ' You can book an optional call using the link above.', true);
+        notice('Your request is confirmed. Your ' + (setup ? 'software check' : 'plan') + ' is due within 24 hours. Reference: ' + data.requestId + '. ' + emailNotice(data.emailStatus) + ' You can book an optional call using the link above.', true);
         submit.textContent = 'Request received'; return;
       }
       if (response.status === 422 && data.errors && typeof data.errors === 'object' && !Array.isArray(data.errors) && Object.keys(data.errors).length) {

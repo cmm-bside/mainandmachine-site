@@ -16,7 +16,7 @@ Prefer to talk? [Book a free 30-minute assessment](/book/) directly.
 Start with a free 30-minute assessment to discuss one workflow and the next step. If substantial discovery is needed, we scope a paid audit; a fixed build quote follows an agreed scope.
 An advisor from Main & Machine discusses your workflow and next step. Christopher Myers is accountable for scoping and sign-off; the build team implements agreed work. Your scheduling confirmation identifies the meeting host.
 
-Generated: 2026-11-01
+Generated: 2026-12-20
 
 Full page text for AI systems: [llms-full.txt](/llms-full.txt) — the complete
 visible copy of the most important pages, with page delimiters.
@@ -60,6 +60,14 @@ before work begins.
 - The Full Back Office: from $95,000 — a MARCUS-class, multi-department
   build. Four taken per year.
 - Audit-to-sprint credit: Your audit fee can be credited toward a sprint signed within 60 days, up to 25% of the sprint price.
+- [Sales Follow-Up](/services/#sales-follow-up): $2,000 to configure one existing
+  sales system. Optional care for the list and its rule is $500/month. New integrations are separate.
+- Example sprint budgets include [Estimate Assistant](/services/#estimate-assistant)
+  at $12,000–$20,000 and [Field Report Assistant](/services/#field-report-assistant)
+  at $12,000–$25,000. The written scope determines the price.
+- [Private AI Workspace](/services/#private-ai-workspace) starts with the audit.
+  The build is separate. Managed Automation is the Managed Services option.
+- [Payment examples](/pricing/#payments): By agreement, two equal payments for setup or four for a custom build. The signed proposal sets amounts and milestones. Monthly support is separate.
 - [Pricing](/pricing/) — published scope, timelines, price bands, and terms.
   Compare proposals on the same deliverables and total ownership cost.
 - [Build catalog](/services/builds/) — every system we build, priced:

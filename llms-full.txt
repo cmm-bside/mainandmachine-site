@@ -17,32 +17,31 @@ AI & automation for small businesses
 
 We connect your existing software to prepare paperwork, draft customer replies, and update approved records. Your team reviews the work and stays in control.
 
-For established teams of 5–100 where recurring paperwork and manual handoffs keep work waiting.
+For businesses with 5–100 people.
 
-Implementation Sprint · One defined workflow $12,000–$45,000 4 to 12 weeks [See scope & pricing](/pricing/)
+Sales Follow-Up · One existing system $2,000 setup
+Implementation Sprint · One defined workflow $12,000–$45,000 4 to 12 weeks [Compare projects and payment options](/pricing/)
 
 [Get my free plan](/plan/)
 [See a sample plan](/plan/sample/)
 
 A free initial recommendation for one task, reviewed by Christopher Myers and emailed within 24 hours. No call or purchase required.
 
-Illustrative connected workflow Example data
+Featured in ASU News [Explore the story](/work/#asu-news)
 
-Client file · Review required
+Featured in ASU News Film · 1:52
 
-## A client file, checked and routed.
+[Watch the ASU News film 1:52](https://www.youtube.com/watch?v=BG-DRSJN3KM)
 
-CRM record : Matched to the incoming request
+ASU News · November 23rd, 2026
 
-Document store : Checked against the agreed document checklist
+## Practical AI, featured in ASU News.
 
-Review channel : Routed to the assigned reviewer
+ASU News follows Main & Machine’s work with Arizona small businesses, from a classic car shop to a local restaurant.
 
-Proposed CRM update : Waiting for approval
+[Explore the story](/work/#asu-news)[Read ASU’s article](https://news.asu.edu/20261123-business-and-entrepreneurship-students-help-small-businesses-explore-how-ai-can-improve)
 
-Needs attention: one required document is missing The reviewer checks the file and decides what happens next.
-
-One prepared item from an illustrative intake-to-handoff workflow. Connections, checks, and review rules depend on the agreed scope. Not a live product or client result.
+Photo: Charlie Leight/ASU News [Watch on YouTube](https://www.youtube.com/watch?v=BG-DRSJN3KM)
 
 Sound familiar?
 
@@ -67,6 +66,25 @@ What we build for you
 ## One recurring job. A system your team can run.
 
 Christopher Myers scopes the work and signs off. Our build team implements it against the acceptance criteria agreed in writing.
+The example shows one prepared item as your reviewer would receive it.
+
+Illustrative connected workflow Example data
+
+Client file · Review required
+
+## A client file, checked and routed.
+
+CRM record : Matched to the incoming request
+
+Document store : Checked against the agreed document checklist
+
+Review channel : Routed to the assigned reviewer
+
+Proposed CRM update : Waiting for approval
+
+Needs attention: one required document is missing The reviewer checks the file and decides what happens next.
+
+One prepared item from an illustrative intake-to-handoff workflow. Connections, checks, and review rules depend on the agreed scope. Not a live product or client result.
 
 -
 
@@ -108,10 +126,10 @@ When the investment fits
 
 ## Repeated work. A meaningful cost.
 
-A build makes sense when recurring preparation, delays, or rework cost enough to justify it—and your current tools cannot solve the problem.
-Compare the full cost with the whole job, including checking and corrections. Recovered time creates capacity; cash savings require an expense to change.
-Existing capture features, routing rules, or reminders may be enough. If so, we’ll recommend the simpler fix.
-[Check the scope, costs, and fit](/pricing/#worth-building)
+A build makes sense when the cost of delays or rework justifies it and your current tools can’t solve the problem.
+Count the time it takes to check and correct the work. If you save an hour, what will your team do with it?
+If your sales software already tracks open estimates, our [Sales Follow-Up setup](/services/#sales-follow-up) gives the team a daily call list for $2,000 .
+[See how paying in stages works](/pricing/#payments)
 
 Implementation Sprint $12,000–$45,000
 One agreed workflow · 4 to 12 weeks
@@ -255,7 +273,7 @@ Illustrative scenario and proposed steps only. No client data or measured result
 ========================================================================
 PAGE: AI Services for Small Business | Main & Machine
 URL: https://www.mainandmachine.com/services/
-SUMMARY: Find the right-sized fix for recurring paperwork and handoffs. Compare audits, implementation, and optional support. Start with a free workflow plan.
+SUMMARY: Compare sales follow-up, estimating, field reports, private AI workspaces and ongoing support. See example costs and how to pay in stages.
 ========================================================================
 
 - [Main & Machine](/)
@@ -266,9 +284,106 @@ AI services for small business
 
 # Fix the handoff that keeps holding you up.
 
-We build AI and automation into the tools your team already uses: prepared invoice records, customer reply drafts, and approved updates between systems. Christopher Myers scopes the work and signs off; our build team implements, tests, and hands it over.
+Some teams need a better way to use software they already own. Others need us to build something. Christopher Myers reviews the work with you before you decide what’s worth paying for.
 [Get my free plan →](/plan/)[Prefer to talk? Book a free call →](/book/)
 Reviewed by Christopher Myers · Emailed within 24 hours · No call required
+
+Services & pricing
+
+## Which job takes too long?
+
+Choose a job your team does often. The examples below show what we’d change and what your staff would still decide. You can [ask about paying in stages](/pricing/#payments).
+
+01 / One-time setup
+
+### Sales Follow-Up
+
+$2,000
+
+#### Which estimates need a call today?
+
+We first check that your sales software can do this. If it can, we set up a daily list showing who owes each customer a call and when. We add a rule to flag overdue work, test the list against ten recent leads and train your team.
+
+You can run it yourself or pay $500 a month for us to check and repair the list and its rule. If your software needs a new connection or custom code, we’ll [quote that work separately](/services/builds/instant-lead-response/) before you commit.
+
+[Discuss sales follow-up](/book/?offer=sales-follow-up) [See payment examples](/pricing/#payments)
+
+Monday’s call list · Sample data
+
+These jobs are invented. Select one to see who owes the customer an answer.
+
+Oak Street New inquiry
+Friday’s request still shows no reply. Maya checks the call log before calling the owner at nine.
+
+Lake Avenue Scope changed
+The owner called to add two rooms. Ben needs to hold the original quote and get the revised price from the estimator.
+
+Pine Court Follow-up due
+Jo promised to call today. She can see the last estimate and the question the customer left about the start date.
+
+02 / Example sprint budget
+
+### Estimate Assistant
+
+$12,000–$20,000
+
+#### What changed since the last quote?
+
+The customer added two rooms after the first visit. We build a tool that compares the new request with the original scope and drafts an estimate using your approved prices. Your estimator checks quantities and approves the quote before it goes out.
+
+For a first conversation, use a sample estimate and a revision with customer details removed.
+
+[Discuss estimating](/book/?offer=estimate-assistant) [See payment examples](/pricing/#payments)
+
+03 / Example sprint budget
+
+### Field Report Assistant
+
+$12,000–$25,000
+
+#### Can the reviewer finish the report today?
+
+Your inspector’s notes and photos go into the report format you already use. The draft flags missing evidence so the reviewer can ask for it while the visit is still fresh. Your team makes the findings and signs the report.
+
+Start with one report format and a few examples with client and site details removed.
+
+[Discuss field reports](/book/?offer=field-report-assistant) [See payment examples](/pricing/#payments)
+
+04 / Audit only
+
+### Private AI Workspace
+
+$3,500–$8,500
+
+#### Who should be able to see that answer?
+
+We map which documents each role can use, where the data can go and which actions need approval. You get a written plan for a private workspace, including how to test those limits.
+
+This price covers the [AI Readiness Audit](/services/ai-readiness-audit/). We quote the build separately and identify any hardware, software and usage costs.
+
+[Discuss a private workspace](/book/?offer=private-ai-workspace)
+
+05 / Optional support
+
+### Managed Automation
+
+From $1,500/month
+
+#### Who fixes the workflow when a vendor changes something?
+
+For systems we’ve built, we monitor the connections, repair failures and make an agreed set of improvements. Each month you get a plain-language report on what changed and what still needs attention.
+
+This is our [Managed Services](/services/managed-ai-services/) option. You can also run the system yourself.
+
+[Discuss ongoing support](/book/?offer=managed-automation)
+
+Your proposal spells out the price and scope before work starts. Budget separately for software subscriptions and usage. [Compare all prices and payment examples](/pricing/).
+
+Custom projects
+
+## How a build works.
+
+If we can define the work together, we can quote a sprint directly. An audit helps when you still need to decide what to build. Support after launch is optional.
 
 ## AI Readiness Audit
 
@@ -522,7 +637,7 @@ Scope before software
 
 ### Choose a defined workflow
 
-First check whether an existing feature or a process change can do the job. Custom work needs enough recurring volume, delay, or rework to justify the full cost, plus a named owner. Then define the inputs, outputs, systems, and exceptions. The written quote fixes scope and price.
+First check whether an existing feature or a process change can do the job. Custom work needs enough recurring volume, delay, or rework to justify the full cost, plus a named owner. Then define the inputs, outputs, systems, and exceptions. The written quote fixes scope and price. You can [ask about paying in stages](/pricing/#payments).
 
 ### Test inside the real operation
 
@@ -754,7 +869,7 @@ Main & Machine
 ========================================================================
 PAGE: AI Consulting Pricing: Published Ranges, Fixed Scope
 URL: https://www.mainandmachine.com/pricing/
-SUMMARY: Compare AI implementation pricing and scope. Check when custom work earns its cost, what your team contributes, and what to budget after launch.
+SUMMARY: Compare setup, custom AI builds and ongoing support. See example costs for sales follow-up, estimates and field reports, plus sample payment schedules.
 ========================================================================
 
 - [Main & Machine](/)
@@ -765,9 +880,51 @@ Pricing
 
 # Know what you’re paying to fix.
 
-A sprint delivers one working system inside your existing tools, with testing, documentation, training, and ownership. Compare the scopes below, then check the full cost against the recurring work it would fix. Scope and fixed price are agreed before paid work begins.
+You can ask to pay in stages. On a $12,000 build, your first payment could be $3,000 . We put the full price and the payment schedule in writing before you decide.
 
-[Investigate if needed $3,500–$8,500](#audit)[Build your workflow $12,000–$45,000](#sprint)[Add ongoing support From $1,500/month](#managed)
+[See payment examples ↓](#payments)[Compare audits, sprints and support ↓](#pricing)
+
+[Sales Follow-Up One sales system $2,000](/services/#sales-follow-up)
+[Estimate Assistant Custom build $12,000–$20,000](/services/#estimate-assistant)
+[Field Report Assistant Custom build $12,000–$25,000](/services/#field-report-assistant)
+[Private AI Workspace Audit only $3,500–$8,500](/services/#private-ai-workspace)
+[Managed Automation Optional support From $1,500/month](/services/#managed-automation)
+
+Select a service to see what’s included. Sales Follow-Up uses features in one existing system. Optional upkeep for the list and its rule costs $500 a month. The two assistant ranges are examples within our [custom sprint pricing](#sprint). The workspace audit covers planning only.
+
+Payment examples
+
+## Pay in stages.
+
+Say we’re building an estimating tool. Before your second payment, you could give us a revised order and see how the draft quote changes.
+
+Two payments
+
+### Sales Follow-Up
+
+When we start : $1,000
+
+After we review ten leads together and finish training : $1,000
+
+Setup total $2,000
+
+Four payments
+
+### Custom build
+
+When we start : $3,000
+
+You approve a working example : $3,000
+
+Your team confirms the build passes the agreed tests : $3,000
+
+The system is live and your team accepts the handoff : $3,000
+
+Build total $12,000
+
+Both examples keep the project total the same. The build example assumes no audit credit. If you qualify, we subtract the [audit credit](#audit) before dividing the balance. The signed proposal sets the amounts and when each payment is due. Software and optional support are separate.
+
+[Discuss a payment schedule](/book/?offer=payments)[Get my free written plan](/plan/)
 
 Before you buy a build
 
@@ -944,19 +1101,22 @@ Fair questions
 01 How much does AI implementation cost for a small business?
 The AI Readiness Audit runs $3,500–$8,500 and takes 2 to 4 weeks. An AI Implementation Sprint runs $12,000–$45,000, quoted fixed in writing before work begins. Managed Services runs from $1,500 a month with no lock-in, and a Full Back Office build starts at $95,000. For a practical comparison of scope, pricing models, and total cost, see [What an AI Consultant Costs in 2026](/guides/ai-consultant-cost/); for the monthly costs after the build, see [What AI Automation Costs to Run](/guides/what-ai-automation-costs-to-run/).
 
-02 Is there a guarantee?
+02 Do I have to pay the full price up front?
+You can ask for a payment schedule tied to the work. We agree on the full price, what you’ll review and when each payment is due before we start. Your signed proposal sets the terms.
+
+03 Is there a guarantee?
 Yes, on delivery: if a scoped workflow is not live in your operation within 90 days, we keep building at no charge until it is. The scope is fixed in writing before work begins, so the guarantee is against a spec both sides can read. We do not guarantee ROI numbers — nobody honestly can — but we do guarantee the thing you paid for shows up and runs.
 
-03 Does the audit fee count toward a build?
+04 Does the audit fee count toward a build?
 Yes. Your audit fee can be credited toward an Implementation Sprint signed within 60 days of the audit, up to 25% of the sprint price. The cap means some audit fees may remain uncredited. Your proposal shows the credit and the remaining amount. The credit is the smaller of your audit fee and one quarter of the sprint price.
 
-04 What does the AI Readiness Audit include?
+05 What does the AI Readiness Audit include?
 A workflow map of your real operations, the handful of places AI actually pays, a phased plan you own outright, and a straight read on whether to build at all. It takes 2 to 4 weeks.
 
-05 Why fixed prices instead of hourly?
+06 Why fixed prices instead of hourly?
 Because that is how you would want to be treated. The exact price is quoted in writing before work begins and does not move after we start. You will not sit through three discovery calls to learn what something costs. If you are comparing firms, the ten questions in [How to Choose an AI Consultant](/guides/how-to-choose-an-ai-consultant/) include this one — and [a scope a vendor can’t inflate](/guides/how-to-scope-an-ai-project/) keeps the number fixed after you choose.
 
-06 What happens after the 90 days?
+07 What happens after the 90 days?
 Your team is trained to run what we built, and you own all of it. If you want us to keep watching, Managed Services covers monitoring and maintenance as models and vendors shift: from $1,500 a month, cancel any month it stops earning its keep, and pay annually for 12 months at the price of 10. Whether to keep a retainer, name an internal owner, or hire is worked through in [AI Consultant vs. In-House Hire](/guides/ai-consultant-vs-in-house/).
 
 ### Want exact numbers?
@@ -1164,6 +1324,11 @@ Don’t take the bio’s word for it
 ## Experienced judgment. Hands-on builders.
 
 Around twenty-five AI-native technologists, including students and recent graduates, build under one accountable operator. Christopher Myers brings 20 years backing Main Street: he scopes the work, owns the judgment calls, and signs off. The build team implements the systems. You should know both who does the work and who is responsible for the result.
+
+Featured in ASU News
+ASU News follows our students and graduates working with Arizona small businesses to explore practical uses of AI.
+
+[Meet the team through the story](/work/#asu-news)
 
 Christopher Myers
 
@@ -1965,12 +2130,12 @@ The build catalog
 
 # Start where the work gets stuck.
 
-A waiting inquiry, a missing document, or the same record entered twice: start with a recurring problem your team can describe. These are capabilities to use within an agreed workflow. They are not separate products or a shopping list of things every business needs.
+A waiting inquiry, a missing document, or the same record entered twice: start with a recurring problem your team can describe. This catalog covers custom work. If all you need is a daily list in your current sales system, see [Sales Follow-Up](/services/#sales-follow-up).
 
 [Get my free plan →](/plan/)
 [Prefer to talk? Book a free call →](/book/)
 
-Priced through Three services
+Custom work Pricing
 
 Audits $3,500–$8,500
 
@@ -2919,13 +3084,13 @@ Reading time 4 min
 
 Compare Scope + total cost
 
-Our range $3,500–$45,000
+Our range $2,000–$45,000
 
 ## What does an AI consultant cost in 2026?
 
 There is no useful single rate for advice, a working automation, and a whole back office. Price the deliverable first. At Main & Machine, an [AI Readiness Audit](/services/ai-readiness-audit/) is $3,500–$8,500 over 2 to 4 weeks; an [AI Implementation Sprint](/services/ai-implementation/) is $12,000–$45,000 over 4 to 12 weeks. We agree the scope and quote a fixed price in writing before work begins.
 
-Those are our published prices, not a survey of the market. Use the questions below to compare any proposal, including ours. Two quotes are only comparable when they promise the same work.
+If your sales software already has the features you need, our [Sales Follow-Up setup](/services/#sales-follow-up) costs $2,000 for one system. You can also [ask to pay in stages](/pricing/#payments). Compare the full price and what you’ll get to review before each payment.
 
 ## How should you compare an hourly quote with a fixed price?
 
@@ -3480,10 +3645,88 @@ URL: https://www.mainandmachine.com/guides/
   Assess private AI by its data flows, access, filter limits, and operating costs. Read the architecture and qualified results from our lender deployment.
 
 ========================================================================
-INDEX: The Ampersand — all 45 essays
+INDEX: The Ampersand — all 84 essays
 URL: https://www.mainandmachine.com/blog/
 ========================================================================
 
+- [Agentic AI Operations That Actually Reduce Work](/blog/agentic-ai-operations/) — 2026-12-19
+  Agentic AI operations reduce manual work and speed decisions when they use clean data, clear limits, human accountability, and oversight at scale safely.
+- [Custom AI Agent Review: What to Test First](/blog/custom-ai-agent-review/) — 2026-12-17
+  A custom AI agent review should expose workflow fit, data risks, human controls, and measurable payback before you commit budget to a build in advance.
+- [Future Business AI Agents That Actually Work](/blog/future-business-ai-agents-that-actually-work/) — 2026-12-15
+  Future business AI agents will run real workflows, not just chats. See where they create value, where people stay accountable, and how to deploy safely.
+- [How to Deploy AI Safely in Your Business](/blog/how-to-deploy-ai-safely/) — 2026-12-13
+  Learn how to deploy AI safely with clear ownership, data controls, testing, and rollout rules that protect customers, staff, and operations reliably.
+- [Can AI Improve Lead Response Without Losing Control?](/blog/can-ai-improve-lead-response/) — 2026-12-11
+  Can AI improve lead response? See where automation saves time, where people must stay involved, and what a working intake system requires in practice.
+- [How to Protect AI Data in Business Workflows](/blog/how-to-protect-ai-data-business-workflows/) — 2026-12-09
+  Protect AI data with access controls, approved tools, retention rules, and human review. Build AI workflows that reduce risk without stopping work each day.
+- [AI Copilots Versus AI Agents: What Businesses Need](/blog/ai-copilots-versus-ai-agents/) — 2026-12-07
+  AI copilots versus AI agents: learn which model fits your workflows, where human approval belongs, and how to measure business value before you build systems.
+- [A Managed AI Services Comparison for SMBs](/blog/managed-ai-services-comparison-smbs/) — 2026-12-05
+  Use this managed AI services comparison to assess scope, security, pricing, ownership, and support before committing your operating budget for teams.
+- [AI Automation Success Examples That Cut Real Work](/blog/ai-automation-success-examples/) — 2026-12-03
+  AI automation success examples show where small and mid-size businesses cut manual work, speed decisions, and keep people accountable for results daily.
+- [How to Connect Business Software Without Chaos](/blog/how-to-connect-business-software/) — 2026-12-01
+  Learn how to connect business software around real workflows, protect data, set human approvals, and measure whether automation reduces operating cost today.
+- [AI Operating Model Guide for Real Businesses](/blog/ai-operating-model-guide/) — 2026-11-29
+  This AI operating model guide helps small and mid-size businesses assign ownership, govern data, and put useful AI workflows into production with control.
+- [Does AI Need Clean Data? A Practical Answer](/blog/does-ai-need-clean-data/) — 2026-11-27
+  Does AI need clean data? Yes, but not perfect data. See which errors block automation, what to fix first, and when good enough is enough for operations.
+- [How to Prioritize AI Projects That Pay Back](/blog/how-to-prioritize-ai-projects/) — 2026-11-25
+  Learn how to prioritize AI projects by cost, volume, risk, and adoption so your team deploys working systems with a visible return in 90 days, safely.
+- [Workflow Automation Versus RPA: Which Fits?](/blog/workflow-automation-versus-rpa/) — 2026-11-23
+  Workflow automation versus RPA: compare costs, fit, controls, and maintenance to choose the right way to reduce repetitive work in your business now.
+- [7 Agentic AI Trends That Matter for SMBs](/blog/agentic-ai-trends/) — 2026-11-21
+  Agentic AI trends are moving from chat demos to controlled business workflows. Learn what SMB leaders should build, govern, and measure first in 2026.
+- [AI Data Retention: What Your Business Should Keep](/blog/ai-data-retention/) — 2026-11-19
+  AI data retention is a business control, not a settings checkbox. Set clear rules for prompts, logs, customer files, access, and deletion by each system.
+- [Is AI Safe for Data? Only With Real Controls](/blog/is-ai-safe-for-data/) — 2026-11-17
+  Is AI safe for data? Yes, when access, retention, vendors, and human review are built into the workflow before it handles real customer records securely.
+- [AI Deployment That Works in Real Operations](/blog/ai-deployment-real-operations/) — 2026-11-15
+  AI deployment for small and mid-size businesses: how to build secure, accountable systems that cut manual work and deliver measurable operating value.
+- [12 Best AI Tools for Operations That Do Real Work](/blog/best-ai-tools-for-operations/) — 2026-11-13
+  Compare the best AI tools for operations by workflow fit, controls, cost, and adoption, then build systems your team can run and trust every day at scale.
+- [What an AI Support Retainer Should Actually Cover](/blog/what-ai-support-retainer-should-cover/) — 2026-11-11
+  An AI support retainer keeps your systems useful after launch, with monitoring, fixes, training, and clear ownership for real operational results weekly.
+- [7 Best AI Workflows for Accounting Operations](/blog/best-ai-workflows-for-accounting/) — 2026-11-09
+  See the best AI workflows for accounting teams to reduce manual work, protect client data, and keep accountants accountable for every final client review.
+- [AI Orchestration That Fixes Real Operations](/blog/ai-orchestration-real-operations/) — 2026-11-07
+  AI orchestration connects tools, data, agents, and people into accountable workflows that reduce manual work while preserving human judgment at scale.
+- [How to Eliminate Duplicate Data Without Breaking Workflows](/blog/how-to-eliminate-duplicate-data/) — 2026-11-05
+  Learn how to eliminate duplicate data across business systems, set ownership rules, merge records safely, and prevent costly duplicates from returning.
+- [AI Adoption Outcomes That Show Up in Operations](/blog/ai-adoption-outcomes/) — 2026-11-03
+  AI adoption outcomes improve when companies redesign costly workflows, measure baseline performance, and keep people accountable for final decisions daily.
+- [7 Top AI Controls for Managers Who Need Proof](/blog/top-ai-controls-for-managers/) — 2026-11-01
+  Top AI controls for managers: set approval rules, protect business data, track results, and keep people accountable when workflows change at scale safely.
+- [Ecommerce AI That Cuts Work Without Losing Control](/blog/ecommerce-ai-cuts-work-without-losing-control/) — 2026-10-30
+  See where ecommerce AI delivers real operating gains, where it creates risk, and how to build systems your team can inspect and override every workday.
+- [How to Calculate Labor Savings Before You Automate](/blog/how-to-calculate-labor-savings/) — 2026-10-28
+  Learn how to calculate labor savings from AI automation using loaded labor cost, realistic adoption rates, and a clear baseline for leadership review.
+- [Which Workflows Need Human Review at Work?](/blog/which-workflows-need-human-review/) — 2026-10-26
+  Learn which workflows need human review, where automation can run alone, and how to set approval rules that protect revenue, customers, and accountability.
+- [AI Services That Fix Work, Not Just Slides](/blog/ai-services-that-fix-work-not-just-slides/) — 2026-10-24
+  AI services should reduce real operating costs, connect the tools you already use, and keep final decisions with accountable people - with clear proof.
+- [Standardize AI Outputs for Real Business Work](/blog/standardize-ai-outputs-real-business-work/) — 2026-10-22
+  Learn how to standardize AI outputs with clear schemas, review rules, and workflow controls that make AI useful, auditable, and safe at scale.
+- [Workflow Automation Results That Hit the P&L](/blog/workflow-automation-results/) — 2026-10-20
+  Workflow automation results should show up in hours returned, faster response, fewer errors, and clear ownership - not a slide deck or vague promises.
+- [Are AI Agents Reliable in Real Business Work?](/blog/are-ai-agents-reliable/) — 2026-10-18
+  Are AI agents reliable? Learn where they fail, how human controls work, and what small businesses need before putting agents into real workflows daily.
+- [AI Adoption Change Management That Sticks](/blog/ai-adoption-change-management/) — 2026-10-16
+  AI adoption change management turns working systems into daily habits. Set scope, train teams, protect judgment, and measure business results weekly.
+- [What Data Can AI Access in Your Business?](/blog/what-data-can-ai-access/) — 2026-10-14
+  What data can AI access in your business? Learn what stays in scope, what must be restricted, and how to set practical controls before safe deployment.
+- [Route AI Exceptions Without Losing Control](/blog/route-ai-exceptions/) — 2026-10-12
+  Route AI exceptions with clear rules, human review, and audit trails. Cut manual triage without letting automation make unaccountable decisions alone.
+- [AI Agents Versus Chatbots for Small Business](/blog/ai-agents-versus-chatbots-small-business/) — 2026-10-10
+  AI agents versus chatbots: learn the operational differences, costs, controls, and use cases that help small businesses choose systems that deliver value.
+- [Secure AI Connections That Work in Real Operations](/blog/secure-ai-connections-real-operations/) — 2026-10-08
+  Secure AI connections let your business automate real work without sending sensitive data into uncontrolled tools or removing people from decisions daily.
+- [Who Owns AI Decisions When Work Is Automated?](/blog/who-owns-ai-decisions/) — 2026-10-06
+  Who owns AI decisions when software starts moving work? Set authority, escalation rules, and audit trails before automation creates expensive mistakes.
+- [AI Workflow Ownership Model: Who Owns What?](/blog/ai-workflow-ownership-model/) — 2026-10-04
+  A practical AI workflow ownership model assigns decisions, data, exceptions, and maintenance before automation creates risk, rework, or costly confusion.
 - [How to Monitor Agent Accuracy Without Guesswork](/blog/how-to-monitor-agent-accuracy/) — 2026-10-02
   Learn how to monitor agent accuracy with clear test sets, risk-based review, drift alerts, and human controls that protect customers and operations daily.
 - [Secure AI Data Architecture That Holds Up](/blog/secure-ai-data-architecture/) — 2026-09-30

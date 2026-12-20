@@ -57,26 +57,34 @@ export function buildSlotsLine(COMPANY) {
 	return `${word} ${parseBookingQuarter(COMPANY.booking.quarter).label} build slots remain`;
 }
 
-/**
- * The JSON-LD `priceRange` on the ProfessionalService node: the audit floor to
- * the sprint ceiling, the widest band we actually quote.
- *
- * DERIVED, never stored. It is hardcoded in 39 hand-written pages and cannot be
- * stamped — it lives inside a JSON string, which has nowhere to hang a
- * data-fact span. So it gets the other half of the contract instead:
- * check-facts.mjs re-derives it here and fails the build on any page whose
- * priceRange disagrees. Before this, changing the sprint ceiling in
- * site-facts.json left all 39 copies stale with a green build — the one real
- * drift risk the 2026-08-08 fact sweep turned up.
- *
- * The "$3,500–$60,000" form deliberately spans TWO services (audit low →
- * sprint high) rather than restating one, which is why it is not just
- * services[n].price.
- */
+// Organization-level project range, from one-system configuration to
+// the top of a standard sprint. Monthly support and multi-department
+// engagements have separate prices.
 export function priceRange(COMPANY) {
-	const svc = (key) => COMPANY.services.find((s) => s.key === key);
-	const usd = (n) => "$" + n.toLocaleString("en-US");
-	return `${usd(svc("audit").priceLow)}–${usd(svc("sprint").priceHigh)}`;
+	const sprint = COMPANY.services.find(s => s.key === "sprint");
+	return usd(COMPANY.projectExamples.salesFollowUp.setupUSD) + "–" + usd(sprint.priceHigh);
+}
+
+const usd = (n) => "$" + n.toLocaleString("en-US");
+
+// Named examples within a sprint inherit its lower bound. The two payment
+// illustrations split existing totals, so they cannot drift when prices move.
+export function projectPrices(COMPANY) {
+	const { salesFollowUp, estimateAssistant, fieldReportAssistant } = COMPANY.projectExamples;
+	const { priceLow, priceHigh } = COMPANY.services.find(s => s.key === "sprint");
+	const range = (high) => {
+		if (!(high >= priceLow && high <= priceHigh)) throw new Error("Example outside sprint range");
+		return usd(priceLow) + "–" + usd(high);
+	};
+	return {
+		"setup": usd(salesFollowUp.setupUSD),
+		"setup-care": usd(salesFollowUp.optionalCareMonthlyUSD),
+		"estimate": range(estimateAssistant.sprintHighUSD),
+		"field-report": range(fieldReportAssistant.sprintHighUSD),
+		"setup-half": usd(salesFollowUp.setupUSD / 2),
+		"build-total": usd(priceLow),
+		"build-quarter": usd(priceLow / 4),
+	};
 }
 
 /**
@@ -91,9 +99,10 @@ export function phoneForms(COMPANY) {
 
 export function factValues(COMPANY) {
 	const svc = (key) => COMPANY.services.find((s) => s.key === key);
-	const usd = (n) => "$" + n.toLocaleString("en-US");
 
 	return {
+		...projectPrices(COMPANY),
+		"project-range": priceRange(COMPANY),
 		"price-audit": svc("audit").price,
 		"price-sprint": svc("sprint").price,
 		"price-managed": svc("managed").price,

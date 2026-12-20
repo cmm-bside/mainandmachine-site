@@ -67,6 +67,22 @@ export const COMPANY = {
       "note": "A MARCUS-class, multi-department build. Four taken per year."
     }
   ],
+  "projectExamples": {
+    "salesFollowUp": {
+      "setupUSD": 2000,
+      "optionalCareMonthlyUSD": 500,
+      "scope": "Configuration in one existing sales system, without custom development or new integrations."
+    },
+    "estimateAssistant": {
+      "sprintHighUSD": 20000
+    },
+    "fieldReportAssistant": {
+      "sprintHighUSD": 25000
+    },
+    "privateAIWorkspace": "Readiness audit first. Implementation quoted separately.",
+    "managedAutomation": "Managed Services for systems we built.",
+    "paymentExamples": "By agreement, two equal payments for setup or four for a custom build. The signed proposal sets amounts and milestones. Monthly support is separate."
+  },
   "_namedOffers_note": "The customer-facing NAME layer, per audit/NAMING-MEMO-2026-08-01.md. These are NOT the SKUs: the SKU names in `services` above are what appears in H3s, JSON-LD Service nodes, page titles and invoices, and they do not change. These names live in taglines and running prose only, so the layer is reversible by deleting this object and the data-fact spans that read it. check-facts.mjs fails the build if a rendered name differs from the string here.",
   "namedOffers": {
     "audit": "The Blueprint",

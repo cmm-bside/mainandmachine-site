@@ -90,6 +90,26 @@ await context.addInitScript(() => {
 	};
 });
 
+// New offer links pass only fixed labels into the booking form and calendar.
+const offerPage = await context.newPage();
+for (const [slug, label] of Object.entries({
+    "sales-follow-up": "Sales Follow-Up",
+    "estimate-assistant": "Estimate Assistant",
+    "field-report-assistant": "Field Report Assistant",
+    "private-ai-workspace": "Private AI Workspace",
+    "managed-automation": "Managed Automation",
+    payments: "Paying in stages",
+    constructor: "",
+})) {
+    await offerPage.goto(`http://127.0.0.1:${PORT}/book/?offer=${slug}`, {waitUntil:"domcontentloaded"});
+    const interest = await offerPage.locator("#interest").inputValue();
+    const question = await offerPage.locator("#cal-workflows").inputValue();
+    const expected = slug === "payments" ? "Can we pay in stages?" : `I’d like to discuss ${label}.`;
+    check(`booking context for ${slug}`, interest === (label ? "Service: " + label : "") &&
+        question === (label ? expected : ""), "Unexpected booking context");
+}
+await offerPage.close();
+
 const page = await context.newPage();
 await page.goto(`http://127.0.0.1:${PORT}/book/?service=sprint&industry=retail&team=25&utm_source=funnel-test`, { waitUntil: "load" });
 

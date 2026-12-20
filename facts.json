@@ -62,6 +62,22 @@
       "note": "A MARCUS-class, multi-department build. Four taken per year."
     }
   ],
+  "projectExamples": {
+    "salesFollowUp": {
+      "setupUSD": 2000,
+      "optionalCareMonthlyUSD": 500,
+      "scope": "Configuration in one existing sales system, without custom development or new integrations."
+    },
+    "estimateAssistant": {
+      "sprintHighUSD": 20000
+    },
+    "fieldReportAssistant": {
+      "sprintHighUSD": 25000
+    },
+    "privateAIWorkspace": "Readiness audit first. Implementation quoted separately.",
+    "managedAutomation": "Managed Services for systems we built.",
+    "paymentExamples": "By agreement, two equal payments for setup or four for a custom build. The signed proposal sets amounts and milestones. Monthly support is separate."
+  },
   "namedOffers": {
     "audit": "The Blueprint",
     "sprint": "The 90-Day Build",

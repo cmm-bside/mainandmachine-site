@@ -16,11 +16,13 @@ import { ROOT, SITE_ORIGIN, STATIC_ROUTES, EXCLUDED_POST_SLUGS } from "./lib/con
 import { COMPANY } from "../src/data/company.mjs";
 import { MARCUS as MARCUS_PROOF } from "../src/data/proof.mjs";
 import { APPROVED_CLAIMS, claimText, marcusMeasuredSummary } from "../src/data/approved-claims.mjs";
+import { projectPrices } from "./lib/fact-values.mjs";
 import { applyPostEditorialOverrides } from "./lib/post-seo.mjs";
 
 // Artifact generation date; not an assertion of a new editorial review.
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
+const project = projectPrices(COMPANY);
 const [audit, sprint, managed] = COMPANY.services;
 // Named-offer layer, optional by design: with namedOffers deleted this
 // renders nothing and llms.txt goes back to SKU names only.
@@ -100,6 +102,14 @@ before work begins.
 - The Full Back Office: from $95,000 — a MARCUS-class, multi-department
   build. Four taken per year.
 - Audit-to-sprint credit: ${COMPANY.rollover}
+- [Sales Follow-Up](/services/#sales-follow-up): ${project.setup} to configure one existing
+  sales system. Optional care for the list and its rule is ${project["setup-care"]}/month. New integrations are separate.
+- Example sprint budgets include [Estimate Assistant](/services/#estimate-assistant)
+  at ${project.estimate} and [Field Report Assistant](/services/#field-report-assistant)
+  at ${project["field-report"]}. The written scope determines the price.
+- [Private AI Workspace](/services/#private-ai-workspace) starts with the audit.
+  The build is separate. Managed Automation is the Managed Services option.
+- [Payment examples](/pricing/#payments): ${COMPANY.projectExamples.paymentExamples}
 - [Pricing](/pricing/) — published scope, timelines, price bands, and terms.
   Compare proposals on the same deliverables and total ownership cost.
 - [Build catalog](/services/builds/) — every system we build, priced:

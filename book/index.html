@@ -45,7 +45,7 @@
       "logo": "https://www.mainandmachine.com/icon-512.png",
       "email": "cmyers@mainandmachine.com",
       "telephone": "+1-928-363-6639",
-      "priceRange": "$3,500–$45,000",
+      "priceRange": "$2,000–$45,000",
       "areaServed": [
         {
           "@type": "City",
@@ -575,6 +575,15 @@
   try {
     var qp = new URLSearchParams(window.location.search);
     var SVC = { audit: 'AI Readiness Audit', sprint: 'Implementation Sprint', managed: 'Managed Services' };
+    // Fixed labels only. Both booking paths retain the selected project.
+    var OFFERS = {
+      'sales-follow-up': 'Sales Follow-Up',
+      'estimate-assistant': 'Estimate Assistant',
+      'field-report-assistant': 'Field Report Assistant',
+      'private-ai-workspace': 'Private AI Workspace',
+      'managed-automation': 'Managed Automation',
+      payments: 'Paying in stages'
+    };
     var IND = {
       'professional-services': 'Professional services',
       'retail': 'Retail & e-commerce',
@@ -609,7 +618,8 @@
     function label(map, key) {
       return (key && Object.prototype.hasOwnProperty.call(map, key)) ? map[key] : '';
     }
-    var svc = label(SVC, (qp.get('service') || '').trim().toLowerCase());
+    var offer = label(OFFERS, (qp.get('offer') || '').trim().toLowerCase());
+    var svc = offer || label(SVC, (qp.get('service') || '').trim().toLowerCase());
     var indKey = (qp.get('industry') || '').trim().toLowerCase();
     var ind = label(IND, indKey);
     var phase = label(PHASE, (qp.get('phase') || '').trim().toLowerCase());
@@ -668,6 +678,7 @@
       if (phase) sentence = 'Took the AI-Ready Score: ' + phase + ' phase.';
       else if (ind && team) sentence = 'Ran the calculator: ' + label(IND_PROSE, indKey) + ', ~' + team + ' people.';
       else if (ind) sentence = 'Ran the calculator: ' + label(IND_PROSE, indKey) + '.';
+      else if (offer) sentence = offer === OFFERS.payments ? 'Can we pay in stages?' : 'I’d like to discuss ' + offer + '.';
       if (sentence) calQ.value = sentence;
     }
   } catch (e) { /* query parsing is best-effort */ }

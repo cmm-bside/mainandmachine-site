@@ -32,7 +32,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { COMPANY, LOCAL_SCRATCH_DIRS, ROOT } from "./lib/config.mjs";
-import { priceRange, phoneForms } from "./lib/fact-values.mjs";
+import { priceRange, phoneForms, projectPrices } from "./lib/fact-values.mjs";
 
 let failures = 0;
 let warnings = 0;
@@ -46,6 +46,7 @@ const svc = (key) => COMPANY.services.find((s) => s.key === key);
 
 // Every price string the site is allowed to state about itself.
 const CANONICAL_PRICES = new Set([
+	...Object.values(projectPrices(COMPANY)),
 	...COMPANY.services.flatMap((s) => [
 		s.price,
 		usd(s.priceLow),

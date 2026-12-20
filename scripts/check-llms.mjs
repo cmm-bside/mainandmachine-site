@@ -8,6 +8,7 @@
 //      explicitly whitelisted market-context figure. A stale price (facts
 //      edited, llms.txt not regenerated) fails on both counts.
 // Runs in build:static after llms:build (so generated /blog/* exists).
+import { projectPrices } from "./lib/fact-values.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, PROXIED_ROUTES } from "./lib/config.mjs";
@@ -63,6 +64,7 @@ const MARKET_CONTEXT = [
   "$1,500",    // Managed Services floor
 ];
 const allowed = new Set([
+  ...Object.values(projectPrices(COMPANY)),
   audit.price, sprint.price, COMPANY.audience.revenue,
   ...audit.price.split("–"), ...sprint.price.split("–"),
   ...COMPANY.audience.revenue.split("–"),

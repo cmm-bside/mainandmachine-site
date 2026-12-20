@@ -1,0 +1,59 @@
+/* A small price list on /pricing/, with the matching scopes on /services/. */
+.home-offer > .home-sprint { margin-top: 12px; }
+.project-guide, .project-row, .project-rates { scroll-margin-top: 96px; }
+.project-links { display: flex; align-items: center; flex-wrap: wrap; column-gap: 28px; row-gap: 6px; margin-top: 18px; }
+.project-links a:not(.btn) { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font-size: 16px; line-height: 1.4; font-weight: 600; }
+.project-rates { margin-top: 24px; border-block: 1px solid var(--ink); }
+.project-rates .project-rate { display: grid; grid-template-columns: 1.1fr 1fr minmax(220px, auto) 24px; gap: 22px; align-items: center; padding: 19px 4px; color: var(--ink); line-height: 1.4; text-decoration: none; }
+.project-rate + .project-rate { border-top: 1px solid var(--rule-strong); }
+.project-rate strong, .project-rate b { font-size: clamp(18px, 1.7vw, 22px); font-weight: 600; letter-spacing: -.02em; }
+.project-rate > span { color: var(--muted-on-light); font-size: 16px; }
+.project-rate b { text-align: right; font-variant-numeric: tabular-nums; }
+.project-rate > span:last-child { text-align: right; color: var(--accent-text); font-size: 21px; }
+.project-rate:is(:hover,:focus-visible) strong { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+.project-guide .head-block { margin-bottom: 36px; }
+.project-row { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; border-top: 1px solid var(--rule-strong); padding: clamp(28px,4vw,55px) 0; }
+.project-row:last-of-type { border-bottom: 1px solid var(--rule-strong); }
+.project-row:target { border-top-color: var(--accent); }
+.project-guide :is(.project-tag,.call-sheet__label) { font: 700 12px/1.5 var(--mono); color: var(--accent-text); text-transform: uppercase; letter-spacing: .045em; margin: 0 0 10px; }
+.project-guide h3 { font-size: clamp(25px, 2.4vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; margin: 0; }
+.project-amount { font-size: 21px; font-weight: 500; margin-top: 14px; }
+.project-copy h4 { font-size: 21px; line-height: 1.28; letter-spacing: -.015em; font-weight: 600; margin: 0 0 12px; }
+.project-copy > p { font-size: 17px; line-height: 1.6; }
+.project-guide .project-fine, .pagehero .project-fine { color: var(--muted-on-light); font-size: 15px; max-width: 88ch; line-height: 1.6; margin: 22px 0 0; }
+.project-guide .project-copy .project-fine { margin-top: 12px; }
+.call-sheet { background: var(--paper); border-top: 2px solid var(--accent); padding: 24px 26px 10px; margin-top: 24px; }
+.call-sheet .call-sheet__intro { font-size: 15px; line-height: 1.55; margin: 0 0 16px; }
+.call-sheet details { border-top: 1px solid var(--rule-strong); }
+.call-sheet summary { display: grid; grid-template-columns: 1fr auto 15px; align-items: center; gap: 14px; cursor: pointer; list-style: none; padding: 16px 0; font-size: 16px; }
+.call-sheet summary::-webkit-details-marker { display: none; }
+.call-sheet summary::after { content: '+'; color: var(--accent-text); font: 20px/1 var(--mono); }
+.call-sheet details[open] summary::after { content: '−'; transform: none; }
+.call-sheet summary span { font-size: 14px; color: var(--muted-on-light); }
+.call-sheet details > p { padding: 0; margin: 0 0 16px; line-height: 1.6; font-size: 16px; }
+.payment-ledgers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px, 3vw, 36px); }
+.payment-ledgers article { display: flex; flex-direction: column; padding: clamp(18px, 2.6vw, 36px); background: var(--paper); border-top: 3px solid var(--accent); }
+.payment-ledgers dl { flex: 1; display: flex; flex-direction: column; margin: 24px 0 0; }
+.payment-ledgers dl > div, .payment-total { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 14px 0; }
+.payment-ledgers dl > div { flex: 1; border-top: 1px solid var(--rule-strong); font-size: 16px; line-height: 1.45; }
+.payment-ledgers dd, .payment-total strong { font-variant-numeric: tabular-nums; font-weight: 600; margin: 0; }
+.payment-total { margin: 0; padding-bottom: 0; border-top: 1px solid var(--ink); font-size: 18px; }
+.payment-total strong { font-size: 24px; color: var(--accent-text); letter-spacing: -.03em; }
+@media (max-width: 800px) {
+  .project-row, .payment-ledgers { grid-template-columns: 1fr; gap: 24px; }
+  .project-amount { margin-top: 7px; }
+  .project-rates .project-rate { grid-template-columns: 1fr auto 16px; gap: 5px 14px; padding: 16px 0; }
+  .project-rate strong { grid-column: 1/3; }
+  .project-rate b { grid-area: 2/2; text-align: right; font-size: 16px; }
+  .project-rate > span:first-of-type { grid-area: 2/1; font-size: 14px; }
+  .project-rate > span:last-child { grid-area: 1/3/3/4; }
+}
+@media (max-width: 480px) {
+  .project-rates .project-rate { gap: 4px 8px; }
+  .project-rate b { font-size: 15px; }
+  .project-rate > span:first-of-type { font-size: 13px; }
+  .call-sheet { padding: 20px 16px 6px; }
+  .call-sheet summary { grid-template-columns: 1fr auto; gap: 4px; }
+  .call-sheet summary span { grid-area: 2/1; }
+  .call-sheet summary::after { grid-area: 1/2/3/3; }
+}

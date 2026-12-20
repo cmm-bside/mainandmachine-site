@@ -38,15 +38,6 @@
 .asu-story__copy h3 { margin: 0 0 20px; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -.025em; }
 .asu-story__copy > p:not(.asu-meta) { margin: 0 0 18px; font-size: 16px; line-height: 1.65; color: var(--ink-muted); }
 .asu-article-link { display: inline-block; font-size: 14px; font-weight: 700; margin-top: 4px; }
-.asu-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
-.asu-project { border: 1px solid var(--rule-strong); background: var(--paper-card); }
-.asu-project > img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.asu-project__body { padding: 28px; }
-.asu-project h3 { font-size: clamp(23px, 2.3vw, 30px); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 18px; }
-.asu-project__body > p:not(.asu-meta) { margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink-muted); }
-.asu-story__source { display: flex; justify-content: space-between; gap: 32px; border-top: 1px solid var(--rule-strong); padding-top: 20px; margin-top: 28px; color: var(--ink-muted); font-size: 12px; line-height: 1.65; }
-.asu-story__source p { margin: 0; max-width: 68ch; }
-.asu-story__source p:last-child { max-width: 30ch; }
 .asu-about { display: grid; grid-template-columns: 180px minmax(0, 1fr) 230px; gap: 24px; align-items: baseline; border-block: 1px solid var(--rule-strong); padding-block: 24px; margin: 32px 0; }
 .asu-about p { font-size: 16px; line-height: 1.6; margin: 0; }
 .asu-about a { font-size: 14px; font-weight: 700; }
@@ -63,14 +54,58 @@
   .asu-feature__credit { margin-inline: 20px; }
   .asu-video__play { width: 56px; height: 56px; font-size: 22px; }
   .asu-video__caption { left: 16px; right: 16px; bottom: 14px; font-size: 9px; }
-  .asu-projects { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
-  .asu-project__body { padding: 24px; }
-  .asu-story__source { display: block; }
-  .asu-story__source p + p { margin-top: 12px; max-width: none; }
   .asu-delivery-grid { margin-bottom: 32px; }
 }
 
 /* Comfortable touch targets without competing with the primary CTA. */
 .asu-links a, .asu-article-link, .asu-featured-line a { display: inline-flex; align-items: center; min-height: 44px; }
-.asu-project__credit { margin: 0; padding: 8px 28px; border-bottom: 1px solid var(--rule); color: var(--ink-muted); font-size: 11px; line-height: 1.6; }
 @media (min-width: 901px) { .asu-story .asu-video__play { width: 72px; height: 72px; } }
+
+/* Photo essays, with the same uncropped frame and byline on both pages. */
+.field-visits { padding-block:clamp(36px,5vw,72px); }
+.field-intro, .field-next { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; }
+.field-intro { margin-bottom:28px; }
+#main .field-intro h2 { font-size:clamp(32px,3.5vw,48px); line-height:1.1; letter-spacing:-.035em; margin:14px 0 0; text-wrap:balance; }
+.field-intro > a, .field-pair a { display:inline-flex; width:fit-content; gap:8px; align-items:center; min-height:44px; font-weight:700; line-height:1.4; text-underline-offset:4px; font-size:15px; }
+.field-intro > a span, .field-pair a span { color:var(--accent-text); }
+.field-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; }
+.field-pair article { display:flex; flex-direction:column; }
+.field-photo { min-width:0; margin:0; }
+.field-photo img { display:block; width:100%; height:auto; aspect-ratio:3/2; }
+.field-photo figcaption { margin:7px 0 0; font-size:12px; line-height:1.5; color:var(--ink); }
+.field-pair .asu-meta { margin-top:20px; }
+.field-pair .asu-meta, .field-story .asu-meta { color:var(--accent-text); font:700 11px/1.5 var(--mono); letter-spacing:.02em; margin-bottom:10px; }
+.field-pair h3, .field-story h3 { margin:0; font-size:clamp(25px,2.15vw,32px); line-height:1.14; letter-spacing:-.025em; text-wrap:balance; }
+.field-pair p:not(.asu-meta), .field-story p:not(.asu-meta) { margin:14px 0 0; font-size:17px; line-height:1.6; color:var(--ink); max-width:62ch; }
+.field-pair p:not(.asu-meta) { margin-bottom:10px; }
+.field-pair a { margin-top:auto; }
+.field-story { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(28px,4vw,64px); border-top:1px solid var(--rule-strong); padding-block:clamp(32px,4vw,58px); scroll-margin-top:80px; }
+.field-story h3 { font-size:clamp(30px,2.7vw,40px); }
+.field-story:nth-of-type(even) .field-photo { order:1; }
+.field-example { margin-top:20px; border-block:1px solid var(--rule-strong); }
+.field-example summary { list-style:none; display:flex; justify-content:space-between; gap:16px; align-items:center; min-height:54px; padding:12px 0; font-weight:700; font-size:16px; line-height:1.45; cursor:pointer; }
+.field-example summary::-webkit-details-marker { display:none; }
+.field-example summary::after { content:'+'; font:22px/1 var(--mono); color:var(--accent-text); }
+.field-example[open] summary::after { content:'−'; transform:none; }
+.field-example summary:hover { color:var(--accent-text); }
+.field-example summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.field-example > div { background:var(--paper-card); padding:18px 20px; margin-bottom:16px; border-left:3px solid var(--accent); }
+.field-story .field-example p:not(.asu-meta) { font-size:16px; margin-top:10px; padding:0; }
+.field-example b { margin-right:6px; }
+.field-next { align-items:center; border-block:1px solid var(--rule-strong); padding-block:28px; margin:0 0 56px; }
+.field-next p { max-width:32ch; margin:0; font-size:clamp(23px,2vw,30px); line-height:1.2; letter-spacing:-.02em; font-weight:700; }
+#asu-film { scroll-margin-top:112px; }
+@media (max-width:900px) {
+  .field-story { grid-template-columns:1fr; gap:20px; }
+  .field-story .field-story__text, .field-story .field-photo { max-width:680px; width:100%; justify-self:center; }
+  .field-story:nth-of-type(even) .field-photo { order:0; }
+  .field-pair { gap:24px; }
+}
+@media (max-width:700px) {
+  .field-pair { grid-template-columns:1fr; gap:32px; }
+  .field-intro { gap:4px; margin-bottom:16px; }
+  .field-pair p:not(.asu-meta), .field-story p:not(.asu-meta) { font-size:16px; }
+  .field-story h3 { font-size:28px; }
+  .field-pair .asu-meta { margin-top:16px; }
+  .field-next { gap:20px; margin-bottom:36px; }
+}

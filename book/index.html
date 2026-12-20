@@ -1068,6 +1068,11 @@ function bookingProps(context) {
     launch.setAttribute('aria-expanded', 'true');
     if(!iframe) mountFrame();
     panel.focus({ preventScroll: true });
+    // The shared [id] scroll-margin-top keeps #calPanel below the sticky nav.
+    panel.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
   });
 
   // Typed (or edited) the qualifying answer? Rebuild the iframe with the new

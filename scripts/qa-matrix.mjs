@@ -379,6 +379,7 @@ const audit = (cfg) => {
 		else if (choice.open) add("booking", "alternative form is expanded before it is chosen");
 		if (!request?.contains(launch)) add("booking", "booking navigation anchor does not lead to the launcher");
 		if (!panel?.hidden || launch?.getAttribute("aria-expanded") !== "false" || document.querySelector("#calEmbed iframe")) add("booking", "calendar starts before deliberate activation");
+		if (panel && parseFloat(getComputedStyle(panel).scrollMarginTop) < document.querySelector(".nav").offsetHeight) add("booking", "calendar panel scroll offset does not clear the sticky header");
 	}
 
 	/* ---------- 6. heading widows (mutates: run last) ---------- */

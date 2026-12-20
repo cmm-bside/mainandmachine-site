@@ -32,6 +32,8 @@ const REQUIRED = [
   'id="assessForm"',
   "launch.addEventListener('click', function(){",
   'if(!iframe) mountFrame();',
+  'panel.focus(',
+  'panel.scrollIntoView(',
   '<noscript><p class="cal-fallback">',
   'href="https://calendly.com/cmyers-mainandmachine/30min" target="_blank" rel="noopener"',
 

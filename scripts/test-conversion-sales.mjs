@@ -41,13 +41,28 @@ test('mobile sales intake uses only visitor choices, preserves intent and retrie
         emailStatus: 'queued', deadlineAt: new Date(Date.now() + 86400000).toISOString(),
       } });
     }
-    if (request.method() !== 'GET' || !/^\/(?:plan\/(?:thanks\/)?|styles\.css|js\/[\w-]+\.js|fonts\/[\w.-]+)$/.test(url.pathname)) return route.abort();
+    if (request.method() !== 'GET' || !/^\/(?:sales-follow-up\/|plan\/(?:(?:sample|thanks)\/)?|styles\.css|js\/[\w-]+\.js|fonts\/[\w.-]+)$/.test(url.pathname)) return route.abort();
     const file = new URL('.' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : ''), root);
     return existsSync(file) ? route.fulfill({ body: readFileSync(file), contentType: file.pathname.endsWith('.html') ? 'text/html' : file.pathname.endsWith('.css') ? 'text/css' : file.pathname.endsWith('.js') ? 'text/javascript' : 'font/woff2' }) : route.abort();
   });
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
   page.on('pageerror', error => errors.push(error.message));
+  const sample = page.locator('[data-cta="sample-plan"].btn--primary');
+  await page.goto(origin + '/sales-follow-up/');
+  const reply = page.locator('[data-cta="calls-sample"]');
+  assert.equal(new URL(await reply.evaluate(a => a.href)).search, '?offer=sales-follow-up&intent=setup');
+  await reply.click();
+  assert.equal(await sample.textContent(), 'Get my free software check →');
+  assert.equal(await sample.locator('.arr').count(), 1);
+  await sample.click();
+  assert.equal(page.url(), origin + '/plan/?offer=sales-follow-up&intent=setup');
+  assert.equal(await page.textContent('#plan-title'), 'Can your software track calls?');
+  for (const query of ['', 'offer=sales-follow-up', 'offer=estimate-assistant&intent=setup',
+    'offer=payments&service=sales-follow-up&intent=setup']) {
+    await page.goto(origin + '/plan/sample/?' + query);
+    assert.equal(await sample.textContent(), 'Get my free plan →');
+  }
   const go = query => page.goto(origin + '/plan/' + query);
   const pick = (group, value) => page.check('input[name="sales-' + group + '"][value="' + value + '"]');
   const shown = id => page.locator('#' + id).isVisible();

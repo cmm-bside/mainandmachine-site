@@ -223,7 +223,7 @@ Sales Follow-Up · Invented example Your estimator is out. Maya promised the Oak
 Christopher Myers will email you within 24 hours. You’ll learn whether a saved view could do the job, what setup would take or what to try instead.
 
 [Free software check](/plan/?offer=sales-follow-up&intent=setup)
-[See a sample reply →](/plan/sample/?offer=sales-follow-up)
+[See a sample reply →](/plan/sample/?offer=sales-follow-up&intent=setup)
 
 No meeting or purchase required. [Try the Excel list ↓](#software)
 

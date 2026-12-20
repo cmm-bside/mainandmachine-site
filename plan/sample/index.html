@@ -346,6 +346,9 @@
   const params = new URLSearchParams(location.search);
   const offer = params.get('offer') === 'payments' ? params.get('service') : params.get('offer');
   if (!['sales-follow-up', 'estimate-assistant', 'field-report-assistant'].includes(offer)) return;
+  if (params.get('offer') === 'sales-follow-up' && params.get('intent') === 'setup') {
+    document.querySelector('[data-cta="sample-plan"].btn--primary').firstChild.nodeValue = 'Get my free software check ';
+  }
   const template = document.getElementById('sample-' + offer);
   const content = template.content.cloneNode(true);
   const headline = content.querySelector('[data-heading]');

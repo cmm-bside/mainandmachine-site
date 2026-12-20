@@ -11,6 +11,30 @@ blog artifacts (`blog/`, `blog-data/`, `images/blog/`, `sitemap.xml`,
 
 ---
 
+## Contractor pilot cleanup (2026-12-20)
+
+- [x] **Keep the software check selected.** The sample reply carries the setup
+      request through to “Can your software track calls?” Other samples still
+      offer the free plan.
+- [x] **Correct the construction page.** The first step links to the free
+      software check. The descriptions give the $2,000 setup price.
+- [x] **Show the calendar after activation.** The focused panel scrolls below
+      the sticky header and respects reduced motion. The calendar still waits
+      for a click or keyboard activation.
+- [x] **Remove the availability claim.** The utility bar keeps its plan link
+      and locations. Publishing no longer depends on a booking date.
+- [x] **Update the full footer.** Sales Follow-Up comes first under Services.
+      The setup price comes from the canonical facts.
+- [x] **Link Sales Follow-Up from the menu.** Custom builds stays available
+      in the footer and on the Services page.
+- [x] **Clarify the evidence and the call.** MARCUS at B:Side Capital is
+      first-party work. Only linked press names have underlines. Contact
+      allows for the named advisor who hosts the call.
+- [x] **Name common software.** The choice and summary show “Jobber, Housecall
+      Pro or similar” and keep the existing radio value.
+
+---
+
 ## PRIORITY 1 — Crawlability & indexing hygiene
 
 - [x] **Self-host blog images (no more beehiiv S3 hotlinks).** `fetch-blog-posts.mjs`

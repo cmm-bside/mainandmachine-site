@@ -90,7 +90,7 @@ test('mobile sales intake uses only visitor choices, preserves intent and retrie
   await pick('method', 'software');
   assert.equal(await page.locator('#sales-software').evaluate(el => el.required), false);
   await page.click('#plan-next');
-  assert.equal(await page.innerText('#plan-summary-tools'), 'Sales software');
+  assert.equal(await page.innerText('#plan-summary-tools'), 'Jobber, Housecall Pro or similar');
   await page.click('#plan-back');
   await pick('method', 'several');
   await page.click('#sales-switch');

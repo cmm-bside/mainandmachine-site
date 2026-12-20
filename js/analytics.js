@@ -77,7 +77,12 @@
   var JOURNEY_KEY = "mm:journey";
   var journey = {};
   var campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
-  function safeCampaign(v) { return typeof v === "string" && /^[a-z0-9._~-]{1,100}$/i.test(v); }
+  // Same public identifier policy as emails/intake-context.js.
+  function safeCampaign(v) {
+    return typeof v === "string" && /^[a-z0-9._~-]{1,100}$/i.test(v)
+      && /[a-z]/i.test(v) && !/(?:\d[._~-]*){10}/.test(v)
+      && !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(v);
+  }
   try {
     var stored = JSON.parse(sessionStorage.getItem(JOURNEY_KEY) || "{}");
     campaignKeys.forEach(function (key) { if (safeCampaign(stored[key])) journey[key] = stored[key]; });
@@ -86,19 +91,66 @@
     }
   } catch (_) { /* storage unavailable or invalid — current URL still works */ }
   var incoming = new URLSearchParams(location.search);
-  campaignKeys.forEach(function (key) {
-    var value = incoming.get(key);
-    if (!journey[key] && safeCampaign(value)) journey[key] = value;
-  });
+  // Capture one tagged arrival, never fill gaps with parts of a later campaign.
+  if (!campaignKeys.some(function (key) { return !!journey[key]; })) {
+    campaignKeys.forEach(function (key) {
+      var value = incoming.get(key);
+      if (safeCampaign(value)) journey[key] = value;
+    });
+  }
   if (incoming.get("ctx") === "score" && /^(map|prove|expand)$/.test(incoming.get("phase") || "")) {
     journey.ctx = "score"; journey.phase = incoming.get("phase");
   }
   try { sessionStorage.setItem(JOURNEY_KEY, JSON.stringify(journey)); } catch (_) { /* optional attribution */ }
+
+  // Campaign belongs to the tab. Service and payment questions belong only to
+  // the current link. Read the demo again on submit, including after Back/undo.
+  var actions = {
+    "sales-follow-up": ["call-logged", "call-scheduled", "estimate-won", "estimate-lost"],
+    "estimate-assistant": ["quote-revised", "quote-approved"],
+    "field-report-assistant": ["photo-added", "report-drafted"],
+    "private-ai-workspace": [],
+    "managed-automation": []
+  };
+  function intakeContext() {
+    var result = {};
+    campaignKeys.forEach(function (key) { if (journey[key]) result[key] = journey[key]; });
+    var params = new URLSearchParams(location.search);
+    var offer = (params.get("offer") || "").trim().toLowerCase();
+    if (offer === "payments") {
+      result.payments = true;
+      offer = (params.get("service") || "").trim().toLowerCase();
+    }
+    if (Object.prototype.hasOwnProperty.call(actions, offer)) {
+      result.offer = offer;
+      try {
+        var action = sessionStorage.getItem("mm:demo:v1:" + offer);
+        if (actions[offer].includes(action)) result.demoAction = action;
+      } catch (_) { /* storage is optional */ }
+    }
+    return result;
+  }
+  window.mmIntakeContext = intakeContext;
   function carryJourney(a) {
     if ((a.getAttribute("href") || "").charAt(0) === "#") return;
     var u;
     try { u = new URL(a.href, location.href); } catch (_) { return; }
     if (u.origin !== location.origin || !/^\/(book|score|plan)(?:\/|$)/.test(u.pathname)) return;
+    if (PAGE === "/pricing/" && (a.getAttribute("data-cta") === "payments-plan" || a.getAttribute("data-cta") === "pricing-payments")) {
+      var requested = intakeContext().offer;
+      if (requested) {
+        u.searchParams.set("service", requested);
+        if (a.getAttribute("data-cta") === "payments-plan" && requested !== "sales-follow-up") {
+          a.textContent = "Ask about project payments in my plan →";
+        }
+      }
+    }
+    if (/^\/(book|plan(?:\/sample)?)\/?$/.test(PAGE) && /^\/(book|plan(?:\/sample)?)\/?$/.test(u.pathname)
+        && !u.searchParams.has("offer") && !u.searchParams.has("service")) {
+      var selected = intakeContext();
+      if (selected.payments) u.searchParams.set("offer", "payments");
+      if (selected.offer) u.searchParams.set(selected.payments ? "service" : "offer", selected.offer);
+    }
     Object.keys(journey).forEach(function (key) {
       if (!u.searchParams.has(key)) u.searchParams.set(key, journey[key]);
     });
@@ -361,7 +413,7 @@
   // bat.bing.net is Microsoft's current CDN host for bat.js (the older
   // bat.bing.com also serves it); both are allowed in the CSP (_headers).
   (function () {
-    if (!/(^|\.)mainandmachine\.com$/.test(location.hostname)) return;
+    if (!/^(?:www\.)?mainandmachine\.com$/.test(location.hostname)) return;
     window.uetq = window.uetq || [];
     var o = { ti: "343267453", enableAutoSpaTracking: true };
     o.ts = new Date().getTime();

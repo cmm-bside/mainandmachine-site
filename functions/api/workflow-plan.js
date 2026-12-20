@@ -2,6 +2,7 @@
 // WORKFLOW_INTAKE D1 stores an intake before notifications are attempted.
 // RATE_LIMIT KV remains best-effort abuse protection, separate from intake data.
 import { WORKFLOW_TYPES } from "../../emails/workflow-plan.js";
+import { normalizeIntakeContext } from "../../emails/intake-context.js";
 import { findIntake, saveIntake, dispatchIntake, intakeReceipt, logIssue } from "../_lib/workflow-intake.js";
 
 const MAX_BODY_BYTES = 32 * 1024;
@@ -57,6 +58,11 @@ function validation(body, now) {
   data.submittedAt = body.submittedAt;
   if (!Number.isSafeInteger(body.startedAt) || body.startedAt <= 0 || body.startedAt > submittedMs) errors.startedAt = "Refresh the page and try again.";
   data.startedAt = body.startedAt;
+  const context = normalizeIntakeContext(body.context);
+  if (context) data.context = context;
+  if (context?.offer === "sales-follow-up" && !data.tools && !errors.tools) {
+    errors.tools = "Tell us which software you use, or enter “not sure”.";
+  }
   if (data.website) {
     try {
       const website = new URL(/^[a-z][a-z0-9+.-]*:/i.test(data.website) ? data.website : `https://${data.website}`);

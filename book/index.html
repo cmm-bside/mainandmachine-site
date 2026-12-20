@@ -187,7 +187,7 @@
 .advisor__portrait { object-fit: cover; border: 1px solid var(--hairline); background: var(--paper-2); display: block; filter: saturate(0); mix-blend-mode: multiply; }
 .advisor__tx .advisor__name { font-weight: 800; letter-spacing: -.01em; line-height: 1.15; margin: 0; color: var(--tx); }
 .advisor__tx p:not(.advisor__name) { color: var(--tx-mute); margin-top: 5px; line-height: 1.55; }
-.cal-q { max-width: 640px; }
+.cal-q { max-width: 640px; margin: 12px 0 16px; }
 .cal-panel { margin-top: var(--s-24); }
 .cal-panel[hidden] { display: none; }
 .cal-status { margin: var(--s-16) 0 0; color: var(--tx-mute); font-size: var(--t-sm); }
@@ -209,7 +209,7 @@
 @media (max-width: 560px) { .frow { grid-template-columns: 1fr; } }
 </style>
 <!-- The direct booking route stays usable when scripting is unavailable. -->
-<noscript><style>#calLaunch { display: none; }</style></noscript>
+<noscript><style>#calLaunch, .cal-q { display: none; }</style></noscript>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="/js/pa"></script>
 <script>
@@ -323,16 +323,14 @@
 
         <div class="formcard__body">
 
-          <p id="calPrivacy" class="cal-fallback">Choosing a time loads Calendly, our scheduling provider. Any optional workflow note you add is shared with Calendly. Prefer not to use it? <a data-cta="booking-written-plan" href="/plan/">Get a free plan by email instead</a>.</p>
-          <button class="btn btn--primary" type="button" aria-describedby="calPrivacy" id="calLaunch" aria-controls="calPanel" aria-expanded="false">Choose a time <span class="arr" aria-hidden="true">&#8594;</span></button>
-          <p class="cal-fallback">You can also <a href="https://calendly.com/cmyers-mainandmachine/30min" target="_blank" rel="noopener">open the calendar in a new tab</a>, or <a href="#book">request a reply within 24 hours</a>.</p>
-          <div class="cal-panel" id="calPanel" role="region" aria-label="Choose an assessment time" tabindex="-1" hidden>
+          <p id="calPrivacy" class="cal-fallback">Opening the calendar shares your note with Calendly. You can edit or clear it first, or <a data-cta="booking-written-plan" href="/plan/">get a free plan by email</a>.</p>
           <div class="field cal-q">
-            <label for="cal-workflows">What is eating your team’s time? <span class="opt">(optional — rides along with your booking)</span></label>
-            <input class="input" type="text" id="cal-workflows" aria-describedby="cal-workflows-note" placeholder="Intake, billing, quoting…" />
-            <p id="cal-workflows-note" class="signup__note">When you open the calendar, this note (up to 500 characters) is shared with Calendly to prepare your booking. You can edit or clear it first.</p>
-            <span class="field__hint">The advisor reads this before your call. One line is plenty.</span>
+            <label for="cal-workflows">What would you like to discuss? <span class="opt">(optional)</span></label>
+            <input class="input" type="text" id="cal-workflows" aria-describedby="calPrivacy" maxlength="500" placeholder="Intake, billing, quoting…" />
           </div>
+          <button class="btn btn--primary" type="button" aria-describedby="calPrivacy" id="calLaunch" aria-controls="calPanel" aria-expanded="false">Choose a time <span class="arr" aria-hidden="true">&#8594;</span></button>
+          <p class="cal-fallback">You can also <a href="https://calendly.com/cmyers-mainandmachine/30min" target="_blank" rel="noopener noreferrer">open the calendar in a new tab</a>, or <a href="#book">request a reply within 24 hours</a>.</p>
+          <div class="cal-panel" id="calPanel" role="region" aria-label="Choose an assessment time" tabindex="-1" hidden>
           <p class="cal-status" id="calStatus" role="status" aria-live="polite" aria-atomic="true"></p>
           <div class="cal-embed" id="calEmbed" data-cal-url="https://calendly.com/cmyers-mainandmachine/30min"></div>
           </div>
@@ -553,6 +551,7 @@
   </div>
 </footer>
 
+<script src="/js/analytics.js?v=12"></script>
 <!-- ============ FORM SUBMIT ============ -->
 <script>
 (function(){
@@ -619,6 +618,8 @@
       return (key && Object.prototype.hasOwnProperty.call(map, key)) ? map[key] : '';
     }
     var offer = label(OFFERS, (qp.get('offer') || '').trim().toLowerCase());
+    var paymentTopic = offer === OFFERS.payments ? label(OFFERS, (qp.get('service') || '').trim().toLowerCase()) : '';
+    if (paymentTopic === OFFERS.payments) paymentTopic = '';
     var svc = offer || label(SVC, (qp.get('service') || '').trim().toLowerCase());
     var indKey = (qp.get('industry') || '').trim().toLowerCase();
     var ind = label(IND, indKey);
@@ -635,6 +636,7 @@
 
     var parts = [];
     if (svc) parts.push('Service: ' + svc);
+    if (paymentTopic) parts.push('Project: ' + paymentTopic);
     if (ind) parts.push('Industry: ' + ind);
     if (team > 0) parts.push('Team: ~' + team + ' (from ROI calculator)');
     if (phase) parts.push('AI-Ready Score phase: ' + phase);
@@ -673,13 +675,15 @@
     // Ordering is load-bearing: this runs before the Calendly IIFE, so the
     // FIRST calUrl() already carries the sentence and no rebuild is needed.
     var calQ = document.getElementById('cal-workflows');
-    if (calQ && !calQ.value.trim()) {
+    if (calQ) {
       var sentence = '';
-      if (phase) sentence = 'Took the AI-Ready Score: ' + phase + ' phase.';
+      if (paymentTopic) sentence = 'Can we pay for ' + paymentTopic + ' in stages?';
+      else if (offer) sentence = offer === OFFERS.payments ? 'Can we pay in stages?' : 'I’d like to discuss ' + offer + '.';
+      else if (phase) sentence = 'Took the AI-Ready Score: ' + phase + ' phase.';
       else if (ind && team) sentence = 'Ran the calculator: ' + label(IND_PROSE, indKey) + ', ~' + team + ' people.';
       else if (ind) sentence = 'Ran the calculator: ' + label(IND_PROSE, indKey) + '.';
-      else if (offer) sentence = offer === OFFERS.payments ? 'Can we pay in stages?' : 'I’d like to discuss ' + offer + '.';
-      if (sentence) calQ.value = sentence;
+      if (offer) calQ.setAttribute('data-topic', sentence);
+      if (sentence && !calQ.value.trim()) calQ.value = sentence;
     }
   } catch (e) { /* query parsing is best-effort */ }
 
@@ -687,10 +691,10 @@
   // call in this tab. No contact details or workflow text are put in the first-party page URL.
   try {
     var planContext = JSON.parse(sessionStorage.getItem('mm:workflow-plan:booking') || 'null');
-    if (planContext && typeof planContext.workflow === 'string' && Date.now() - planContext.at < 7 * 86400000) {
+    if (qp.get('from') === 'plan' && planContext && typeof planContext.workflow === 'string' && Date.now() - planContext.at < 7 * 86400000) {
       var planSentence = 'Workflow plan ' + planContext.requestId + '. ' + planContext.workflow.slice(0, 4000) + (planContext.tools ? '\nTools: ' + String(planContext.tools).slice(0, 600) : '');
-      var planCal = document.getElementById('cal-workflows');
-      if (planCal && !planCal.value.trim()) planCal.value = planSentence;
+      // Never auto-send a private workflow description through a third-party URL.
+      if (calQ && !calQ.value.trim()) calQ.value = 'I’d like to discuss my workflow plan.';
       var planFallback = document.getElementById('workflows');
       if (planFallback && !planFallback.value.trim()) planFallback.value = planSentence;
     }
@@ -777,6 +781,10 @@
       interest: val('interest'),
       ts: val('ts')
     };
+    if (typeof window.mmIntakeContext === 'function') {
+      var context = window.mmIntakeContext();
+      if (Object.keys(context).length) payload.context = context;
+    }
 
     submitting = true;
     var origLabel = submitBtn.innerHTML;
@@ -965,16 +973,22 @@
   // Campaign attribution uses only short identifiers, never arbitrary query
   // values or contact fields. Main navigation preserves these through browsing.
   var campaign = new URLSearchParams();
-  var campaignQuery = new URLSearchParams(location.search);
+  var firstTouch = typeof window.mmIntakeContext === 'function' ? window.mmIntakeContext() : {};
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function(key){
-    var value = campaignQuery.get(key) || '';
-    if(/^[a-z0-9._~-]{1,100}$/i.test(value)) campaign.set(key, value);
+    if(firstTouch[key]) campaign.set(key, firstTouch[key]);
   });
   document.querySelectorAll('.cal-fallback a[href]').forEach(function(a){
     if(a.href.indexOf(base) !== 0) return;
     var direct = new URL(a.href);
     campaign.forEach(function(value, key){ direct.searchParams.set(key, value); });
+    // Only the public service label belongs on a copyable external link.
+    if(qEl && qEl.getAttribute('data-topic')) direct.searchParams.set('a1', qEl.getAttribute('data-topic'));
     a.href = direct.toString();
+    a.addEventListener('click', function(){
+      try {
+        if(typeof window.plausible === 'function') window.plausible('calendly_external_click', {props:{page:'/book/'}});
+      } catch (_) { /* allow the link to open even if measurement fails */ }
+    });
   });
   function calUrl(){
     var p = new URLSearchParams({
@@ -1091,7 +1105,7 @@
     // to us, so an unchecked handler lets a hostile frame or opener forge
     // "booked". Strict equality against the exact string — not indexOf, not a
     // regex — so evil-calendly.com and calendly.com.attacker.net cannot match.
-    if(e.origin !== 'https://calendly.com') return;
+    if(e.origin !== 'https://calendly.com' || !iframe || e.source !== iframe.contentWindow) return;
     // Shape check before use: e.data may be a string, null, or a structured
     // clone from an unrelated library sharing the frame.
     if(!e.data || typeof e.data !== 'object') return;
@@ -1158,7 +1172,6 @@
 <script defer src="/js/reveal.js?v=53" data-reveal-targets=".bookhero__grid > *,.formcard,.rail > .panel,.faq > *,.faq__list details,.foot__top > *"></script>
 
 <script defer src="/js/nav.js?v=11"></script>
-<script defer src="/js/analytics.js?v=11"></script>
 <script>
 // Old form anchors still reveal the chosen alternative, including without a
 // pointer. Native details remains usable when JavaScript is unavailable.

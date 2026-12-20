@@ -293,6 +293,45 @@
       <p class="sample-plan__next"><strong>Your next step:</strong> bring one workflow you want to improve. We’ll help identify a useful first move. Request a free workflow plan at <strong>mainandmachine.com/plan/</strong>, or book a conversation if you prefer.</p>
       <p class="sample-plan__note">Illustrative scenario and proposed steps only. No client data or measured results. Scope and pricing require confirmation.</p>
     </article>
+    <template id="sample-sales-follow-up" data-name="Sales Follow-Up">
+      <span data-heading>Five estimates. <span class="accent-tx">Who calls next?</span></span>
+      <p class="sample-plan__example">Invented example · Sales Follow-Up</p>
+      <p class="sample-plan__scenario">A contractor records every estimate in one system. Only the estimator knows when the customer expects a call. On Monday the estimator is out.</p>
+      <div class="sample-plan__grid">
+        <section class="sample-plan__section"><h2><span>Start here</span>Open the last five estimates.</h2><p>Ask someone covering the phones to find the person responsible and the next call date for each estimate. Count how often they need to ask the estimator.</p></section>
+        <section class="sample-plan__section"><h2><span>One small change</span>Save a shared view.</h2><p>Show open estimates with calls due today or earlier. Include the customer, the person responsible and the next call date. If the dates are missing, agree on who records them first.</p></section>
+        <section class="sample-plan__section"><h2><span>Who checks the work</span>Give the backup one job.</h2><p>Ask a colleague to find a promised call, record the outcome and either choose the next date or close the estimate. Your staff makes each call.</p></section>
+        <section class="sample-plan__section"><h2><span>What to measure</span>Check again on Friday.</h2><p>Count the calls made on time and the estimates that still needed a conversation to figure out who was responsible. Check for requests that arrived outside the sales system.</p></section>
+      </div>
+      <p class="sample-plan__next"><strong>When we can help</strong></p><p>If your team can cover the calls with a saved view, keep it. If you need help, we’ll check compatibility first. A <span data-fact="setup">$2,000</span> setup covers one list, one overdue rule, a test with ten leads and training.</p>
+      <p class="sample-plan__note"><a href="/services/#sales-follow-up">Try the call list →</a> · Request a free plan at mainandmachine.com/plan/</p>
+    </template>
+    <template id="sample-estimate-assistant" data-name="Estimate Assistant">
+      <span data-heading>Did the extra rooms <span class="accent-tx">make the quote?</span></span>
+      <p class="sample-plan__example">Invented example · Estimate Assistant</p>
+      <p class="sample-plan__scenario">A customer added two rooms by phone after the estimator sent the original quote. The office has both versions.</p>
+      <div class="sample-plan__grid">
+        <section class="sample-plan__section"><h2><span>Start here</span>Check five revised quotes.</h2><p>Ask the person who took each call to describe the change. Have the estimator find the same change in the version the customer received.</p></section>
+        <section class="sample-plan__section"><h2><span>One small change</span>Record one change per line.</h2><p>For the next week, use a field you already have. Note who requested each change, the original quantity, the new quantity and when the customer confirmed it.</p></section>
+        <section class="sample-plan__section"><h2><span>Who checks the work</span>Check the price.</h2><p>Compare the revised quantities and rates with your price list. If the customer’s request falls outside the standard rate, hold the quote for a decision.</p></section>
+        <section class="sample-plan__section"><h2><span>What to measure</span>Review the corrections.</h2><p>How many changes needed another call? Compare the time spent checking a revision with the time spent rebuilding it.</p></section>
+      </div>
+      <p class="sample-plan__next"><strong>When we can help</strong></p><p>If a shared change note solves it, keep it. If staff still have to retype quantities, we can test a revision with the customer details removed and scope a draft your estimator can check.</p>
+      <p class="sample-plan__note"><a href="/services/#estimate-assistant">Try the sample quote →</a> · Request a free plan at mainandmachine.com/plan/</p>
+    </template>
+    <template id="sample-field-report-assistant" data-name="Field Report Assistant">
+      <span data-heading>Can the inspector <span class="accent-tx">leave the site?</span></span>
+      <p class="sample-plan__example">Invented example · Field Report Assistant</p>
+      <p class="sample-plan__scenario">The reviewer has the notes and a photo of the entrance. The report also needs a close-up of a dent in the frame. The inspector has already left.</p>
+      <div class="sample-plan__grid">
+        <section class="sample-plan__section"><h2><span>Start here</span>Pick one report format.</h2><p>Ask the reviewer which missing photos held up the last five reports. Put those views on a short checklist.</p></section>
+        <section class="sample-plan__section"><h2><span>One small change</span>Test the next five visits.</h2><p>Before leaving each site, mark each required view captured, missing or inapplicable. Record the reason whenever the reviewer needs to make a decision.</p></section>
+        <section class="sample-plan__section"><h2><span>Who checks the work</span>Match photos to notes.</h2><p>Ask the inspector to link each photo to the observation it supports. The reviewer checks the evidence and signs off on the findings.</p></section>
+        <section class="sample-plan__section"><h2><span>What to measure</span>Count return trips.</h2><p>Track requests for missing evidence, trips back to a site and the time the reviewer spent finishing the corrected draft.</p></section>
+      </div>
+      <p class="sample-plan__next"><strong>When we can help</strong></p><p>Keep the checklist if it solves the problem. If a reviewer still has to match dozens of photos to notes, we can scope a tool that assembles the draft and flags gaps for review.</p>
+      <p class="sample-plan__note"><a href="/services/#field-report-assistant">Try the sample report →</a> · Request a free plan at mainandmachine.com/plan/</p>
+    </template>
     <div class="sample-plan-actions">
       <a data-cta="sample-plan" class="btn btn--primary" href="/plan/">Get my free plan <span class="arr" aria-hidden="true">&#8594;</span></a>
       <a data-cta="sample-plan" class="btn btn--secondary" href="/book/">Prefer to talk? Book a free assessment</a>
@@ -302,6 +341,22 @@
 <footer class="plan-footer"><div class="wrap plan-footer__inner"><div><strong>Main &amp; Machine</strong><span>Denver · Phoenix · Serving the US</span><a href="mailto:cmyers@mainandmachine.com">cmyers@mainandmachine.com</a></div><nav aria-label="Footer"><a href="/about/">About us</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><small>© 2026 Main &amp; Machine</small></div></footer>
 
 <script defer src="/js/nav.js?v=11"></script>
-<script defer src="/js/analytics.js?v=11"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const offer = params.get('offer') === 'payments' ? params.get('service') : params.get('offer');
+  if (!['sales-follow-up', 'estimate-assistant', 'field-report-assistant'].includes(offer)) return;
+  const template = document.getElementById('sample-' + offer);
+  const content = template.content.cloneNode(true);
+  const headline = content.querySelector('[data-heading]');
+  const title = document.getElementById('plan-title');
+  title.replaceChildren(...headline.childNodes);
+  headline.remove();
+  while (title.nextElementSibling) title.nextElementSibling.remove();
+  title.after(content);
+  document.title = 'Sample plan for ' + template.dataset.name + ' | Main & Machine';
+})();
+</script>
+<script defer src="/js/analytics.js?v=12"></script>
 </body>
 </html>

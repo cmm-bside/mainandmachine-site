@@ -1,6 +1,7 @@
 // Transactional emails for the website Workflow Plan. No Foundry dependency.
 // Keep the payload deterministic: provider idempotency compares the whole batch.
 import { escapeHtml } from "./lib.js";
+import { intakeContextRows } from "./intake-context.js";
 import { COMPANY } from "../src/data/company.mjs";
 
 export const WORKFLOW_TYPES = Object.freeze({
@@ -30,7 +31,8 @@ function rows(data, deadlineAt, internal) {
   return [
     ["Request ID", data.requestId],
     ["Plan due", `${workflowPlanStamp(deadlineAt)} (${deadlineAt})`],
-    ["Workflow", WORKFLOW_TYPES[data.workflowType]],
+    ...(!data.context?.offer || data.workflowType !== "other" ? [["Workflow", WORKFLOW_TYPES[data.workflowType]]] : []),
+    ...intakeContextRows(data.context, internal),
     ["What you described", data.workflow],
     ["Current tools", data.tools || "Not provided"],
     ["How often", data.frequency || "Not provided"],
@@ -70,7 +72,7 @@ export function buildWorkflowPlanEmails(data, { from, notifyTo }) {
   return [
     {
       from, to: notifyTo, reply_to: data.email,
-      subject: `Workflow Plan request — ${data.company} — ${data.requestId}`,
+      subject: `Workflow Plan request — ${data.requestId}`,
       html: shell("New Workflow Plan request", internalIntro, internalRows, internalEnding),
       text: `New Workflow Plan request\n\n${internalIntro}\n\n${asText(internalRows)}\n\n${internalEnding}`,
     },

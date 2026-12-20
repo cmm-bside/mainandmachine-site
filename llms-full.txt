@@ -13,27 +13,48 @@ SUMMARY: AI and automation built into your existing business tools. Prepare pape
 
 AI & automation for small businesses
 
-# We automate the admin work your team keeps repeating.
+# We automate the work your team keeps repeating.
 
-We connect your existing software to prepare paperwork, draft customer replies, and update approved records. Your team reviews the work and stays in control.
-
-For businesses with 5–100 people.
-
-Sales Follow-Up · One existing system $2,000 setup
-Implementation Sprint · One defined workflow $12,000–$45,000 4 to 12 weeks [Compare projects and payment options](/pricing/)
+We build tools that flag overdue calls, revise estimates and draft field reports for your team to review.
 
 [Get my free plan](/plan/)
-[See a sample plan](/plan/sample/)
+[See a sample plan](/plan/sample/?offer=sales-follow-up)
 
-A free initial recommendation for one task, reviewed by Christopher Myers and emailed within 24 hours. No call or purchase required.
+Christopher Myers reviews your plan.
+By email within 24 hours. No call or purchase required.
 
-Featured in ASU News [Explore the story](/work/#asu-news)
+[Watch our founder on ASU News · 1:52](#asu-home)
+
+Sales Follow-Up · Invented example Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.
+
+[See what’s included ↓](/services/#sales-follow-up)
+
+[One-time setup Sales Follow-Up $2,000](/services/#sales-follow-up)
+[Custom build · 4 to 12 weeks Implementation Sprint $12,000–$45,000](/pricing/)
+
+How it works
+
+## Which decisions stay with you?
+
+Start with a job your team handles every week. Try the example, then see how it would fit the tools you already use.
+
+### Sales Follow-Up
+
+Your software flags an overdue estimate. Your team decides who calls and when.
+
+### Estimate Assistant
+
+A change to the job updates the draft. Your estimator checks quantities and approves the price.
+
+### Field Report Assistant
+
+The draft flags a missing photo. Your reviewer makes the findings and signs the report.
 
 Featured in ASU News Film · 1:52
 
 [Watch the ASU News film 1:52](https://www.youtube.com/watch?v=BG-DRSJN3KM)
 
-ASU News · November 23rd, 2026
+ASU News · November 23, 2026
 
 ## Practical AI, featured in ASU News.
 
@@ -42,24 +63,6 @@ ASU News follows Main & Machine’s work with Arizona small businesses, from a c
 [Explore the story](/work/#asu-news)[Read ASU’s article](https://news.asu.edu/20261123-business-and-entrepreneurship-students-help-small-businesses-explore-how-ai-can-improve)
 
 Photo: Charlie Leight/ASU News [Watch on YouTube](https://www.youtube.com/watch?v=BG-DRSJN3KM)
-
-Sound familiar?
-
-## The cost is what gets held up.
-
-Customers wait. Paperwork piles up. Experienced people stop their own work to hold the process together.
-
-### Every reply starts from scratch.
-
-Your team searches for the same information before answering the next customer.
-
-### The invoice needs another check.
-
-Someone opens the attachment, finds the supplier, and re-enters the details.
-
-### You are the connection between tools.
-
-When records disagree or a handoff stalls, the work comes back to you.
 
 What we build for you
 
@@ -178,6 +181,8 @@ Describe one recurring task and the tools involved. We’ll email a practical fi
 Free. Reviewed by Christopher Myers.
 No call or purchase required.
 
+[Return to the example](/services/)
+
 [See a sample plan](/plan/sample/)
 
 What happens next
@@ -267,6 +272,84 @@ Your next step: bring one workflow you want to improve. We’ll help identify a 
 
 Illustrative scenario and proposed steps only. No client data or measured results. Scope and pricing require confirmation.
 
+Five estimates. Who calls next?
+Invented example · Sales Follow-Up
+
+A contractor records every estimate in one system. Only the estimator knows when the customer expects a call. On Monday the estimator is out.
+
+## Start here Open the last five estimates.
+
+Ask someone covering the phones to find the person responsible and the next call date for each estimate. Count how often they need to ask the estimator.
+
+## One small change Save a shared view.
+
+Show open estimates with calls due today or earlier. Include the customer, the person responsible and the next call date. If the dates are missing, agree on who records them first.
+
+## Who checks the work Give the backup one job.
+
+Ask a colleague to find a promised call, record the outcome and either choose the next date or close the estimate. Your staff makes each call.
+
+## What to measure Check again on Friday.
+
+Count the calls made on time and the estimates that still needed a conversation to figure out who was responsible. Check for requests that arrived outside the sales system.
+
+When we can help
+If your team can cover the calls with a saved view, keep it. If you need help, we’ll check compatibility first. A $2,000 setup covers one list, one overdue rule, a test with ten leads and training.
+
+[Try the call list →](/services/#sales-follow-up) · Request a free plan at mainandmachine.com/plan/
+
+Did the extra rooms make the quote?
+Invented example · Estimate Assistant
+
+A customer added two rooms by phone after the estimator sent the original quote. The office has both versions.
+
+## Start here Check five revised quotes.
+
+Ask the person who took each call to describe the change. Have the estimator find the same change in the version the customer received.
+
+## One small change Record one change per line.
+
+For the next week, use a field you already have. Note who requested each change, the original quantity, the new quantity and when the customer confirmed it.
+
+## Who checks the work Check the price.
+
+Compare the revised quantities and rates with your price list. If the customer’s request falls outside the standard rate, hold the quote for a decision.
+
+## What to measure Review the corrections.
+
+How many changes needed another call? Compare the time spent checking a revision with the time spent rebuilding it.
+
+When we can help
+If a shared change note solves it, keep it. If staff still have to retype quantities, we can test a revision with the customer details removed and scope a draft your estimator can check.
+
+[Try the sample quote →](/services/#estimate-assistant) · Request a free plan at mainandmachine.com/plan/
+
+Can the inspector leave the site?
+Invented example · Field Report Assistant
+
+The reviewer has the notes and a photo of the entrance. The report also needs a close-up of a dent in the frame. The inspector has already left.
+
+## Start here Pick one report format.
+
+Ask the reviewer which missing photos held up the last five reports. Put those views on a short checklist.
+
+## One small change Test the next five visits.
+
+Before leaving each site, mark each required view captured, missing or inapplicable. Record the reason whenever the reviewer needs to make a decision.
+
+## Who checks the work Match photos to notes.
+
+Ask the inspector to link each photo to the observation it supports. The reviewer checks the evidence and signs off on the findings.
+
+## What to measure Count return trips.
+
+Track requests for missing evidence, trips back to a site and the time the reviewer spent finishing the corrected draft.
+
+When we can help
+Keep the checklist if it solves the problem. If a reviewer still has to match dozens of photos to notes, we can scope a tool that assembles the draft and flags gaps for review.
+
+[Try the sample report →](/services/#field-report-assistant) · Request a free plan at mainandmachine.com/plan/
+
 [Get my free plan](/plan/)
 [Prefer to talk? Book a free assessment](/book/)
 
@@ -294,60 +377,112 @@ Services & pricing
 
 Choose a job your team does often. The examples below show what we’d change and what your staff would still decide. You can [ask about paying in stages](/pricing/#payments).
 
-01 / One-time setup
+[Sales Follow-Up ↓](#sales-follow-up)[Estimate Assistant ↓](#estimate-assistant)[Field Report Assistant ↓](#field-report-assistant)
 
-### Sales Follow-Up
+Sales Follow-Up
 
-$2,000
+### Which estimates need a call today?
 
-#### Which estimates need a call today?
+When your estimator is out, the office still needs to know who’s waiting. We set up one shared call list in your sales software.
 
-We first check that your sales software can do this. If it can, we set up a daily list showing who owes each customer a call and when. We add a rule to flag overdue work, test the list against ten recent leads and train your team.
+Start with a free written recommendation.
 
-You can run it yourself or pay $500 a month for us to check and repair the list and its rule. If your software needs a new connection or custom code, we’ll [quote that work separately](/services/builds/instant-lead-response/) before you commit.
+Sales Follow-Up · Invented example Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.
 
-[Discuss sales follow-up](/book/?offer=sales-follow-up) [See payment examples](/pricing/#payments)
+[See what’s included ↓](/services/#sales-follow-up-scope)
 
-Monday’s call list · Sample data
+#### What you get for free
 
-These jobs are invented. Select one to see who owes the customer an answer.
+Christopher Myers reviews your request and emails a written recommendation within 24 hours. No call or purchase required.
 
-Oak Street New inquiry
-Friday’s request still shows no reply. Maya checks the call log before calling the owner at nine.
+[Read a sample plan →](/plan/sample/?offer=sales-follow-up)
 
-Lake Avenue Scope changed
-The owner called to add two rooms. Ben needs to hold the original quote and get the revised price from the estimator.
+Setup if you hire us $2,000
 
-Pine Court Follow-up due
-Jo promised to call today. She can see the last estimate and the question the customer left about the start date.
+Start with one written recommendation.
+The plan is free.
 
-02 / Example sprint budget
+[Get my free plan](/plan/?offer=sales-follow-up)
 
-### Estimate Assistant
+#### Check five estimates first.
 
-$12,000–$20,000
+Open the last five estimates you sent. Can someone covering for your estimator find the next call, the person responsible and the date? If a saved view or a clearer assignment solves it, that’s what we’ll recommend.
 
-#### What changed since the last quote?
+#### What the setup covers
 
-The customer added two rooms after the first visit. We build a tool that compares the new request with the original scope and drafts an estimate using your approved prices. Your estimator checks quantities and approves the quote before it goes out.
+We check compatibility before you commit. In one existing system, we configure a shared list and one overdue rule, test ten recent leads and train the team. The person covering can find a call, reschedule it or close the estimate. Your staff makes the calls.
 
-For a first conversation, use a sample estimate and a revision with customer details removed.
+Run it yourself or choose $500 a month for us to check and repair the list and rule. You pay software and usage costs through your own accounts. We [quote new connections and custom code separately](/services/builds/instant-lead-response/).
 
-[Discuss estimating](/book/?offer=estimate-assistant) [See payment examples](/pricing/#payments)
+[Get my free plan →](/plan/?offer=sales-follow-up)[Discuss sales follow-up](/book/?offer=sales-follow-up) [See payment examples](/pricing/?offer=sales-follow-up#payments)
 
-03 / Example sprint budget
+Estimate Assistant
 
-### Field Report Assistant
+### What changed since the last quote?
 
-$12,000–$25,000
+The customer added two rooms. We build a tool that compares the new request with the original scope and drafts a revised estimate using your approved prices.
 
-#### Can the reviewer finish the report today?
+Estimate Assistant · Invented example At $650 per room, adding two rooms to a two-room job changes the draft from $1,300 to $2,600. The estimator checks the scope before approving the quote.
 
-Your inspector’s notes and photos go into the report format you already use. The draft flags missing evidence so the reviewer can ask for it while the visit is still fresh. Your team makes the findings and signs the report.
+[See what’s included ↓](/services/#estimate-assistant-scope)
 
-Start with one report format and a few examples with client and site details removed.
+#### What you get for free
 
-[Discuss field reports](/book/?offer=field-report-assistant) [See payment examples](/pricing/#payments)
+Christopher Myers reviews your request and emails a written recommendation within 24 hours. No call or purchase required.
+
+[Read a sample plan →](/plan/sample/?offer=estimate-assistant)
+
+Example build budget $12,000–$20,000
+
+Start with one written recommendation.
+The plan is free.
+
+[Get my free plan](/plan/?offer=estimate-assistant)
+
+#### Start with one change.
+
+Pick a recent estimate and a revision. How long did it take to find the original scope, update the quantities and check each price?
+
+#### What the build covers
+
+We agree on a quote format and price source, then test the draft against past changes. Your estimator checks the quantities, exceptions and final price. Your team decides when to send it.
+We confirm the scope and fixed price in writing first. You pay software and model usage through your own accounts.
+
+[Get my free plan →](/plan/?offer=estimate-assistant)[Discuss estimating](/book/?offer=estimate-assistant) [See payment examples](/pricing/?offer=estimate-assistant#payments)
+
+Field Report Assistant
+
+### Which photo is still missing?
+
+Your inspector’s notes and photos go into the report format you already use. The draft flags missing evidence while the inspector is still on site.
+
+Field Report Assistant · Invented example The site report includes the inspector’s note about a dent and a wide shot of the door. The reviewer needs a close-up of the frame before signing off.
+
+[See what’s included ↓](/services/#field-report-assistant-scope)
+
+#### What you get for free
+
+Christopher Myers reviews your request and emails a written recommendation within 24 hours. No call or purchase required.
+
+[Read a sample plan →](/plan/sample/?offer=field-report-assistant)
+
+Example build budget $12,000–$25,000
+
+Start with one written recommendation.
+The plan is free.
+
+[Get my free plan](/plan/?offer=field-report-assistant)
+
+#### Start with one report.
+
+Think of the last report you had to send back. What was missing? Could the inspector have caught it before leaving the site?
+
+#### What the build covers
+
+We agree on a report format, a checklist of required evidence and who reviews the draft. We test missing photos and incomplete notes. Your staff makes the findings and signs the report.
+We confirm the scope and fixed price in writing first. You pay software and model usage through your own accounts.
+
+[Get my free plan →](/plan/?offer=field-report-assistant)[Discuss field reports](/book/?offer=field-report-assistant) [See payment examples](/pricing/?offer=field-report-assistant#payments)
 
 04 / Audit only
 
@@ -878,25 +1013,158 @@ SUMMARY: Compare setup, custom AI builds and ongoing support. See example costs 
 
 Pricing
 
-# Know what you’re paying to fix.
+# What will it cost to fix?
 
-You can ask to pay in stages. On a $12,000 build, your first payment could be $3,000 . We put the full price and the payment schedule in writing before you decide.
+For $2,000 , we set up a shared call list so the office can cover for an estimator who’s out. We check that your software supports it before you commit.
 
-[See payment examples ↓](#payments)[Compare audits, sprints and support ↓](#pricing)
+[Get my free plan](/plan/?offer=sales-follow-up)
+[See the Sales Follow-Up setup](/services/#sales-follow-up)
 
-[Sales Follow-Up One sales system $2,000](/services/#sales-follow-up)
-[Estimate Assistant Custom build $12,000–$20,000](/services/#estimate-assistant)
-[Field Report Assistant Custom build $12,000–$25,000](/services/#field-report-assistant)
-[Private AI Workspace Audit only $3,500–$8,500](/services/#private-ai-workspace)
-[Managed Automation Optional support From $1,500/month](/services/#managed-automation)
+Project What you get Project price
 
-Select a service to see what’s included. Sales Follow-Up uses features in one existing system. Optional upkeep for the list and its rule costs $500 a month. The two assistant ranges are examples within our [custom sprint pricing](#sprint). The workspace audit covers planning only.
+## Sales Follow-Up One-time setup
 
-Payment examples
+Your list shows who owes each customer a call. One rule flags overdue calls. We test the list against ten recent leads and train your team.
 
-## Pay in stages.
+$2,000
 
-Say we’re building an estimating tool. Before your second payment, you could give us a revised order and see how the draft quote changes.
+## AI Readiness Audit 2 to 4 weeks
+
+A written assessment of what’s worth building and what it could cost. A [Private AI Workspace](/services/#private-ai-workspace) audit covers planning only.
+
+$3,500–$8,500
+
+## Implementation Sprint 4 to 12 weeks
+
+One custom workflow, tested in your business. Your team gets training and instructions. You own the finished work.
+
+$12,000–$45,000
+
+## Examples within the sprint range
+
+### Estimate Assistant
+
+Draft a revised quote from the customer’s changes and your price list. Your estimator approves it. [Plan a quoting workflow](/plan/?offer=estimate-assistant)
+
+$12,000–$20,000
+
+### Field Report Assistant
+
+Turn notes and photos into a draft that flags missing evidence for your reviewer. [Plan a reporting workflow](/plan/?offer=field-report-assistant)
+
+$12,000–$25,000
+
+New connections and custom code fall outside the setup price. We agree on scope and a fixed price in writing before work starts. You can request milestone payments at the same total.
+
+[Compare audits and builds](#pricing)
+[Optional support](#support)
+[See payment examples](#payments)
+
+Before you buy a build
+
+## Do you need a custom build?
+
+A reminder can flag an overdue call. If a change to an order has to update a quote in another system, the cost depends on how those systems work together.
+
+### Use what you already have when…
+
+A template, reminder, standard integration, or clearer handoff solves the problem. Start there for occasional paperwork or straightforward follow-up. A custom sprint is rarely the right price for a small convenience.
+
+### Consider custom work when…
+
+The same work keeps delaying quotes or invoices and your tools can’t handle the exceptions. Check that the time or cost you expect to save justifies building and running the system.
+
+If the value is still unclear, start with the [free written plan](/plan/). It can recommend a simpler fix or identify what to investigate before spending money.
+
+Optional assessment
+
+## AI Readiness Audit
+
+Find the right opportunity and define what is worth building.
+
+$3,500–$8,500
+2 to 4 weeks · fixed scope
+
+- A map of your current workflow
+
+- Ranked opportunities and costs
+
+- A phased plan you own
+
+[View audit scope →](/services/ai-readiness-audit/)
+Your audit fee can be credited toward a sprint signed within 60 days, up to 25% of the sprint price.
+
+Custom build
+
+## AI Implementation Sprint
+
+One recurring task implemented in your existing tools, with useful output, tested exceptions, and a trained team.
+
+$12,000–$45,000
+4 to 12 weeks · fixed scope
+
+- A working system in your operation
+
+- Testing and human approval points
+
+- Training and ownership at handoff
+
+[View implementation scope →](/services/ai-implementation/)
+Fixed quote in writing before work begins. If a scoped workflow is not live in your operation within 90 days, we keep building at no charge until it is.
+
+Optional monthly support
+
+## Who keeps it working?
+
+Your team can run the system after handoff. If you’d like us to maintain it, the price depends on what we built.
+
+For the one-time setup
+
+### Sales Follow-Up Care
+
+Upkeep for the shared call list and the rule that flags overdue calls.
+
+$500 /month
+
+Optional · one existing sales system
+
+- Check and repair the shared list
+
+- Keep the overdue rule working
+
+[View the setup scope](/services/#sales-follow-up)
+You can maintain the list yourself. New integrations and custom development require a separate quote.
+
+For custom workflows
+
+### Managed Services
+
+Our [Managed Automation](/services/#managed-automation) option covers custom workflows we’ve built for your team.
+
+From $1,500/month
+Ongoing · optional support
+
+- Monitoring and maintenance
+
+- An agreed block of improvements
+
+- A plain-language monthly report
+
+[View ongoing support →](/services/managed-ai-services/)
+Optional, with no lock-in. Pay annually and the retainer runs 12 months for the price of 10; unused months are refunded if you leave.
+
+### Who pays for software and AI usage?
+
+Your accounts stay in your name. You pay vendors directly for subscriptions and usage, separate from our fees. A shared call list can work without AI.
+
+Christopher Myers reviews your free written plan for one task. You’ll get a recommendation by email within 24 hours. No call or purchase required.
+[Get my free written plan](/plan/)[Book a free 30-minute assessment](/book/)
+
+Optional payment schedules
+
+## Prefer to pay in stages?
+
+You can ask to split the same project price across milestones. For an estimating tool, you might review how a changed order affects a draft quote before the second payment.
 
 Two payments
 
@@ -922,84 +1190,9 @@ The system is live and your team accepts the handoff : $3,000
 
 Build total $12,000
 
-Both examples keep the project total the same. The build example assumes no audit credit. If you qualify, we subtract the [audit credit](#audit) before dividing the balance. The signed proposal sets the amounts and when each payment is due. Software and optional support are separate.
+These examples show payment timing only. The build assumes no audit credit. If you qualify, we subtract the [audit credit](#audit) before dividing the balance. Your signed proposal sets the amounts and due dates. Software and optional support are separate.
 
-[Discuss a payment schedule](/book/?offer=payments)[Get my free written plan](/plan/)
-
-Before you buy a build
-
-## The problem has to be big enough.
-
-Several systems and a frustrating task are not enough on their own. The question is whether a tested workflow can return enough useful capacity or reduce enough recurring cost to justify building and running it.
-
-### Use what you already have when…
-
-A template, reminder, standard integration, or clearer handoff solves the problem. Start there for occasional paperwork or straightforward follow-up. A custom sprint is rarely the right price for a small convenience.
-
-### Consider custom work when…
-
-The same bottleneck repeatedly holds up customer responses, billing, or delivery; existing features leave substantial work unresolved; and a named owner can supply examples, review the build, and run the process.
-
-If the value is still unclear, start with the [free written plan](/plan/). It can recommend a simpler fix or identify what to investigate before spending money.
-
-01 / Investigate if needed
-
-## AI Readiness Audit
-
-Find the right opportunity and define what is worth building.
-
-$3,500–$8,500
-2 to 4 weeks · fixed scope
-
-- A map of your current workflow
-
-- Ranked opportunities and costs
-
-- A phased plan you own
-
-[View audit scope →](/services/ai-readiness-audit/)
-Your audit fee can be credited toward a sprint signed within 60 days, up to 25% of the sprint price.
-
-02 / Build a defined workflow
-
-## AI Implementation Sprint
-
-One recurring task implemented in your existing tools, with useful output, tested exceptions, and a trained team.
-
-$12,000–$45,000
-4 to 12 weeks · fixed scope
-
-- A working system in your operation
-
-- Testing and human approval points
-
-- Training and ownership at handoff
-
-[View implementation scope →](/services/ai-implementation/)
-Fixed quote in writing before work begins. If a scoped workflow is not live in your operation within 90 days, we keep building at no charge until it is.
-
-03 / Add optional support
-
-## Managed Services
-
-Keep the delivered system maintained as your tools and business change.
-
-From $1,500/month
-Ongoing · optional support
-
-- Monitoring and maintenance
-
-- An agreed block of improvements
-
-- A plain-language monthly report
-
-[View ongoing support →](/services/managed-ai-services/)
-Optional, with no lock-in. Pay annually and the retainer runs 12 months for the price of 10; unused months are refunded if you leave.
-
-Ready to discuss your workflow? The free 30-minute assessment is a live conversation about fit and next steps. A defined workflow can go directly to sprint scoping.
-[Book a free assessment →](/book/)[No call? Get my free written workflow plan](/plan/)
-
-The free written plan is an initial recommendation on one task, reviewed by Christopher Myers and emailed within 24 hours. No call or purchase required; it is not a paid audit or a fixed implementation quote.
+[Ask about setup payments in my plan](/plan/?offer=payments&service=sales-follow-up)[Discuss a payment schedule](/book/?offer=payments)
 
 Illustrative sprint scopes
 
@@ -2476,16 +2669,12 @@ Christopher Myers
 
 Founder & Chairman. Accountable for the scope and the build.
 
-Choosing a time loads Calendly, our scheduling provider. Any optional workflow note you add is shared with Calendly. Prefer not to use it? [Get a free plan by email instead](/plan/).
+Opening the calendar shares your note with Calendly. You can edit or clear it first, or [get a free plan by email](/plan/).
+
+What would you like to discuss? (optional)
 
 Choose a time
 You can also [open the calendar in a new tab](https://calendly.com/cmyers-mainandmachine/30min), or [request a reply within 24 hours](#book).
-
-What is eating your team’s time? (optional — rides along with your booking)
-
-When you open the calendar, this note (up to 500 characters) is shared with Calendly to prepare your booking. You can edit or clear it first.
-
-The advisor reads this before your call. One line is plenty.
 
 Choose a slot to book. Calendly sends your invite and confirmation.
 

@@ -255,6 +255,14 @@
 }
 </script>
 <script async src="/js/pa"></script><script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)};plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init({endpoint:"/api/event",formSubmissions:false});</script>
+<style>
+#plan-example:not([hidden]) { margin-top: 20px; border-top: 1px solid var(--rule-strong); }
+#plan-example .plan-entry__sample { margin: 0; }
+#plan-example:not([hidden]) + .plan-entry__sample { margin-top: 6px; }
+#plan-payment:not([hidden]) { display: flex; gap: 10px; align-items: center; font-size: 15px; line-height: 1.45; min-height: 44px; cursor: pointer; }
+#plan-payment input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+#plan-summary-tools { overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -263,9 +271,10 @@
 <main id="main" tabindex="-1" class="plan-page plan-simple">
 <section class="section paper plan-entry" aria-labelledby="plan-title"><div class="wrap plan-entry__grid">
  <div class="plan-entry__intro">
-  <span class="kicker">Free workflow plan</span><h1 id="plan-title">What does your team <span class="accent-tx">keep doing by hand?</span></h1>
-  <p class="lead">Describe one recurring task and the tools involved. We’ll email a practical first step within 24 hours, with the facts to check before spending more.</p>
+  <span id="plan-topic" class="kicker">Free workflow plan</span><h1 id="plan-title">What does your team <span class="accent-tx">keep doing by hand?</span></h1>
+  <p id="plan-purpose" class="lead">Describe one recurring task and the tools involved. We’ll email a practical first step within 24 hours, with the facts to check before spending more.</p>
   <p class="plan-entry__promise">Free. Reviewed by Christopher Myers.<br>No call or purchase required.</p>
+  <div id="plan-example" hidden><p class="plan-fine" id="plan-action" hidden></p><p class="plan-entry__sample"><a id="plan-return" href="/services/">Return to the example</a></p></div>
   <p class="plan-entry__sample"><a href="/plan/sample/" data-cta="plan-sample">See a sample plan <span aria-hidden="true">↗</span></a></p>
  </div>
  <div class="plan-form-card" id="start">
@@ -274,14 +283,15 @@
    <ol class="plan-progress" aria-label="Request steps"><li id="plan-progress-1" aria-current="step"><span>1</span>Your task</li><li id="plan-progress-2"><span>2</span>Your details</li></ol>
    <div id="plan-step-1">
     <h2 id="plan-step-title-1" class="plan-visually-hidden" tabindex="-1">Your task</h2>
-    <div class="plan-field"><label for="workflow">What happens, where does it get stuck, and what does it hold up?</label><textarea id="workflow" name="workflow" rows="4" required minlength="20" maxlength="4000" aria-describedby="workflow-hint workflow-error"></textarea><p class="plan-hint" id="workflow-hint">Example: “Our office manager opens supplier invoices, checks the records, and copies the details into accounting every week. Missing information holds up approval.”</p><p class="plan-error" id="workflow-error" hidden></p></div>
-    <details id="plan-context" class="plan-extra"><summary>Add more context <span>Optional</span></summary><div class="plan-field"><label for="tools">Which tools are involved?</label><input id="tools" name="tools" type="text" maxlength="600" aria-describedby="tools-hint tools-error"/><p class="plan-hint" id="tools-hint">For example: Outlook, QuickBooks, or a spreadsheet. In your task description, you can also add how often this happens and the time spent checking or correcting it.</p><p class="plan-error" id="tools-error" hidden></p></div></details>
+    <div class="plan-field"><label id="workflow-label" for="workflow">What happens, where does it get stuck, and what does it hold up?</label><textarea id="workflow" name="workflow" rows="4" required minlength="20" maxlength="4000" aria-describedby="workflow-hint workflow-error"></textarea><p class="plan-hint" id="workflow-hint">Example: “Our office manager opens supplier invoices, checks the records, and copies the details into accounting every week. Missing information holds up approval.”</p><p class="plan-error" id="workflow-error" hidden></p></div>
+    <details id="plan-context" class="plan-extra"><summary>Add more context <span>Optional</span></summary><div class="plan-field"><label id="tools-label" for="tools">Which tools are involved?</label><input id="tools" name="tools" type="text" maxlength="600" aria-describedby="tools-hint tools-error"/><p class="plan-hint" id="tools-hint">For example: Outlook, QuickBooks, or a spreadsheet. In your task description, you can also add how often this happens and the time spent checking or correcting it.</p><p class="plan-error" id="tools-error" hidden></p></div></details>
+    <label id="plan-payment" hidden><input type="checkbox" id="plan-payments" /> I have a question about paying in stages.</label>
     <p class="plan-fine">Please leave out passwords and sensitive customer information.</p>
     <button class="btn btn--primary plan-next" id="plan-next" type="button">Next: where to send it <span class="arr" aria-hidden="true">→</span></button>
    </div>
    <div id="plan-step-2" hidden>
     <h2 id="plan-step-title-2" tabindex="-1">Where should we send your plan?</h2>
-    <div class="plan-summary"><span class="plan-eyebrow">Your task</span><p id="plan-summary-text"></p></div>
+    <div class="plan-summary"><span class="plan-eyebrow">Your task</span><p id="plan-summary-text"></p><p id="plan-summary-tools" hidden></p></div>
     <div class="plan-field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="name-error"/><p class="plan-error" id="name-error" hidden></p></div>
     <div class="plan-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="email-error"/><p class="plan-error" id="email-error" hidden></p></div>
     <div class="plan-field"><label for="company">Business name</label><input id="company" name="company" autocomplete="organization" required minlength="2" maxlength="160" aria-describedby="company-error"/><p class="plan-error" id="company-error" hidden></p></div>
@@ -308,7 +318,7 @@
 
 
 <script defer src="/js/nav.js?v=11"></script>
-<script defer src="/js/analytics.js?v=11"></script>
-<script defer src="/js/workflow-plan.js?v=4"></script>
+<script defer src="/js/analytics.js?v=12"></script>
+<script defer src="/js/workflow-plan.js?v=5"></script>
 </body>
 </html>

@@ -19,6 +19,7 @@ import { validateSubmission, validateDetails, validateEstimate, makeReferenceId,
 import { renderAutoresponderHtml, renderAutoresponderText } from "../../emails/assessment-autoresponder.js";
 import { renderInternalHtml, renderInternalText, internalSubject, renderDetailsHtml, renderDetailsText, detailsSubject } from "../../emails/assessment-internal.js";
 import { renderEstimateHtml, renderEstimateText, estimateSubject } from "../../emails/estimate.js";
+import { normalizeIntakeContext } from "../../emails/intake-context.js";
 
 const DEFAULT_FROM = "Main & Machine <hello@mainandmachine.com>";
 const DEFAULT_NOTIFY = "cmyers@mainandmachine.com,akester@mainandmachine.com";
@@ -76,6 +77,7 @@ export async function onRequestPost(context) {
   if (!ok) {
     return json({ ok: false, error: "Please check the highlighted fields.", errors }, 422);
   }
+  data.context = normalizeIntakeContext(body.context);
 
   // --- rate limit (best-effort; only if KV bound) ---
   if (env.RATE_LIMIT) {
@@ -105,8 +107,8 @@ export async function onRequestPost(context) {
   const from = env.MAIL_FROM || DEFAULT_FROM;
   const notifyTo = (env.LEAD_NOTIFY_TO || DEFAULT_NOTIFY).split(",").map((s) => s.trim()).filter(Boolean);
 
-  // Log the lead so the reference id is real and traceable (visible in CF logs / tail).
-  console.log(`[assessment] ${referenceId} ${stamp} — ${data.company} (${data.name} <${data.email}>)`);
+  // Keep customer details and acquisition labels out of diagnostic logs.
+  console.log(`[assessment] ${referenceId} ${stamp}`);
 
   // name + email ride along so the autoresponder can prefill the scheduler.
   const emailData = { firstName: firstNameOf(data.name), referenceId, name: data.name, email: data.email };
@@ -118,7 +120,7 @@ export async function onRequestPost(context) {
       from,
       to: notifyTo,
       reply_to: data.email,
-      subject: internalSubject(data),
+      subject: internalSubject(meta),
       html: renderInternalHtml(data, meta),
       text: renderInternalText(data, meta),
     });
@@ -135,15 +137,15 @@ export async function onRequestPost(context) {
 
     // The internal notification is the one that must land — it's the actual lead.
     if (internalRes.status === "rejected") {
-      console.error("internal email failed", internalRes.reason);
+      console.error("internal email failed", referenceId);
       return json({ ok: false, error: "We couldn't submit that just now. Please try again." }, 502);
     }
     if (autoRes.status === "rejected") {
       // Lead is captured; autoresponder is a nicety. Log but still succeed.
-      console.error("autoresponder failed (lead still captured)", autoRes.reason);
+      console.error("autoresponder failed (lead still captured)", referenceId);
     }
-  } catch (e) {
-    console.error("send error", e);
+  } catch {
+    console.error("send error", referenceId);
     return json({ ok: false, error: "We couldn't submit that just now. Please try again." }, 502);
   }
 

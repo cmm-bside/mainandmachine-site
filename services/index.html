@@ -29,6 +29,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/spacemono-latin-400.woff2" crossorigin />
 <link rel="stylesheet" href="/styles.css?v=161" />
 <link rel="stylesheet" href="/project-guide.css?v=1" />
+<link rel="stylesheet" href="/workflow-demos.css?v=1" />
+<script defer src="/js/workflow-demos.js?v=1"></script>
 <link rel="alternate" type="application/rss+xml" title="The Ampersand" href="https://www.mainandmachine.com/blog/rss.xml" />
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text facts for AI systems" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1511'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='52' font-weight='700' text-anchor='middle' fill='%23EFE8D9'%3EM%3Ctspan fill='%23C86953'%3E%26amp;%3C/tspan%3EM%3C/text%3E%3C/svg%3E" />
@@ -361,61 +363,96 @@
       <div><span class="kicker">Services &amp; pricing</span><h2 class="h2 mt-s" id="project-heading">Which job takes too long?</h2></div>
       <p>Choose a job your team does often. The examples below show what we’d change and what your staff would still decide. You can <a href="/pricing/#payments">ask about paying in stages</a>.</p>
     </div>
-    <article class="project-row" id="sales-follow-up">
-      <header>
-        <p class="project-tag">01 / One-time setup</p>
-        <h3>Sales Follow-Up</h3>
-        <p class="project-amount"><span data-fact="setup">$2,000</span></p>
-      </header>
-      <div class="project-copy">
-        <h4>Which estimates need a call today?</h4>
-        <p>We first check that your sales software can do this. If it can, we set up a daily list showing who owes each customer a call and when. We add a rule to flag overdue work, test the list against ten recent leads and train your team.</p>
-        <p class="project-fine">You can run it yourself or pay <span data-fact="setup-care">$500</span> a month for us to check and repair the list and its rule. If your software needs a new connection or custom code, we’ll <a href="/services/builds/instant-lead-response/">quote that work separately</a> before you commit.</p>
-        <div class="project-links"><a data-cta="services-sales-follow-up" href="/book/?offer=sales-follow-up">Discuss sales follow-up <span aria-hidden="true">&#8594;</span></a> <a href="/pricing/#payments">See payment examples</a></div>
-        <div class="call-sheet">
-  <p class="call-sheet__label">Monday’s call list · Sample data</p>
-  <p class="call-sheet__intro">These jobs are invented. Select one to see who owes the customer an answer.</p>
-  <details>
-    <summary><strong>Oak Street</strong> <span>New inquiry</span></summary>
-    <p>Friday’s request still shows no reply. Maya checks the call log before calling the owner at nine.</p>
-  </details>
-  <details>
-    <summary><strong>Lake Avenue</strong> <span>Scope changed</span></summary>
-    <p>The owner called to add two rooms. Ben needs to hold the original quote and get the revised price from the estimator.</p>
-  </details>
-  <details>
-    <summary><strong>Pine Court</strong> <span>Follow-up due</span></summary>
-    <p>Jo promised to call today. She can see the last estimate and the question the customer left about the start date.</p>
-  </details>
-</div>
+    <nav class="wf-jump" aria-label="Try a workflow"><a href="#sales-follow-up">Sales Follow-Up ↓</a><a href="#estimate-assistant">Estimate Assistant ↓</a><a href="#field-report-assistant">Field Report Assistant ↓</a></nav>
+    <article class="wf-service" id="sales-follow-up" aria-labelledby="sales-follow-up-title">
+      <div class="wf-grid">
+        <div class="wf-copy">
+          <span class="kicker">Sales Follow-Up</span>
+          <h3 id="sales-follow-up-title">Which estimates <span>need a call today?</span></h3>
+          <p class="wf-lead">When your estimator is out, the office still needs to know who’s waiting. We set up one shared call list in your sales software.</p>
+          <p class="wf-first">Start with a free written recommendation.</p>
+        </div>
+        <div class="wf-sheet" data-demo="sales-follow-up" aria-label="Sales Follow-Up example" role="region">
+          <div class="wf-fallback"><strong>Sales Follow-Up · Invented example</strong><p>Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.</p>
+          <a href="/services/#sales-follow-up-scope">See what’s included ↓</a></div>
+        </div>
+        <div class="wf-next">
+          <h4>What you get for free</h4>
+          <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> reviews your request and emails a written recommendation within 24 hours. No call or purchase required.</p></div>
+          <a href="/plan/sample/?offer=sales-follow-up" data-cta="services-sales-follow-up-sample">Read a sample plan →</a>
+        </div>
+      </div>
+      <div class="wf-offer">
+        <div><small>Setup if you hire us</small><strong data-fact="setup">$2,000</strong></div>
+        <p>Start with one written recommendation.<br><strong>The plan is free.</strong></p>
+        <a class="btn btn--primary" href="/plan/?offer=sales-follow-up" data-cta="services-sales-follow-up-plan">Get my free plan <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="wf-scope" id="sales-follow-up-scope">
+        <div><h4>Check five estimates first.</h4>
+<p>Open the last five estimates you sent. Can someone covering for your estimator find the next call, the person responsible and the date? If a saved view or a clearer assignment solves it, that’s what we’ll recommend.</p></div>
+        <div><h4>What the setup covers</h4>
+<p>We check compatibility before you commit. In one existing system, we configure a shared list and one overdue rule, test ten recent leads and train the team. The person covering can find a call, reschedule it or close the estimate. Your staff makes the calls.</p>
+<p>Run it yourself or choose <span data-fact="setup-care">$500</span> a month for us to check and repair the list and rule. You pay software and usage costs through your own accounts. We <a href="/services/builds/instant-lead-response/">quote new connections and custom code separately</a>.</p>
+          <div class="project-links"><a href="/plan/?offer=sales-follow-up" data-cta="scope-sales-follow-up">Get my free plan →</a><a data-cta="services-sales-follow-up" href="/book/?offer=sales-follow-up">Discuss sales follow-up <span aria-hidden="true">→</span></a> <a href="/pricing/?offer=sales-follow-up#payments">See payment examples</a></div>
+        </div>
       </div>
     </article>
-    <article class="project-row" id="estimate-assistant">
-      <header>
-        <p class="project-tag">02 / Example sprint budget</p>
-        <h3>Estimate Assistant</h3>
-        <p class="project-amount"><span data-fact="estimate">$12,000–$20,000</span></p>
-      </header>
-      <div class="project-copy">
-        <h4>What changed since the last quote?</h4>
-        <p>The customer added two rooms after the first visit. We build a tool that compares the new request with the original scope and drafts an estimate using your approved prices. Your estimator checks quantities and approves the quote before it goes out.</p>
-        <p class="project-fine">For a first conversation, use a sample estimate and a revision with customer details removed.</p>
-        <div class="project-links"><a data-cta="services-estimate-assistant" href="/book/?offer=estimate-assistant">Discuss estimating <span aria-hidden="true">&#8594;</span></a> <a href="/pricing/#payments">See payment examples</a></div>
-
+    <article class="wf-service" id="estimate-assistant" aria-labelledby="estimate-assistant-title">
+      <div class="wf-grid">
+        <div class="wf-copy">
+          <span class="kicker">Estimate Assistant</span>
+          <h3 id="estimate-assistant-title">What changed <span>since the last quote?</span></h3>
+          <p class="wf-lead">The customer added two rooms. We build a tool that compares the new request with the original scope and drafts a revised estimate using your approved prices.</p>
+        </div>
+        <div class="wf-sheet" data-demo="estimate-assistant" aria-label="Estimate Assistant example" role="region">
+          <div class="wf-fallback"><strong>Estimate Assistant · Invented example</strong><p>At $650 per room, adding two rooms to a two-room job changes the draft from $1,300 to $2,600. The estimator checks the scope before approving the quote.</p>
+          <a href="/services/#estimate-assistant-scope">See what’s included ↓</a></div>
+        </div>
+        <div class="wf-next">
+          <h4>What you get for free</h4>
+          <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> reviews your request and emails a written recommendation within 24 hours. No call or purchase required.</p></div>
+          <a href="/plan/sample/?offer=estimate-assistant" data-cta="services-estimate-assistant-sample">Read a sample plan →</a>
+        </div>
+      </div>
+      <div class="wf-offer">
+        <div><small>Example build budget</small><strong data-fact="estimate">$12,000–$20,000</strong></div>
+        <p>Start with one written recommendation.<br><strong>The plan is free.</strong></p>
+        <a class="btn btn--primary" href="/plan/?offer=estimate-assistant" data-cta="services-estimate-assistant-plan">Get my free plan <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="wf-scope" id="estimate-assistant-scope">
+        <div><h4>Start with one change.</h4><p>Pick a recent estimate and a revision. How long did it take to find the original scope, update the quantities and check each price?</p></div>
+        <div><h4>What the build covers</h4><p>We agree on a quote format and price source, then test the draft against past changes. Your estimator checks the quantities, exceptions and final price. Your team decides when to send it.</p><p>We confirm the scope and fixed price in writing first. You pay software and model usage through your own accounts.</p>
+          <div class="project-links"><a href="/plan/?offer=estimate-assistant" data-cta="scope-estimate-assistant">Get my free plan →</a><a data-cta="services-estimate-assistant" href="/book/?offer=estimate-assistant">Discuss estimating <span aria-hidden="true">→</span></a> <a href="/pricing/?offer=estimate-assistant#payments">See payment examples</a></div>
+        </div>
       </div>
     </article>
-    <article class="project-row" id="field-report-assistant">
-      <header>
-        <p class="project-tag">03 / Example sprint budget</p>
-        <h3>Field Report Assistant</h3>
-        <p class="project-amount"><span data-fact="field-report">$12,000–$25,000</span></p>
-      </header>
-      <div class="project-copy">
-        <h4>Can the reviewer finish the report today?</h4>
-        <p>Your inspector’s notes and photos go into the report format you already use. The draft flags missing evidence so the reviewer can ask for it while the visit is still fresh. Your team makes the findings and signs the report.</p>
-        <p class="project-fine">Start with one report format and a few examples with client and site details removed.</p>
-        <div class="project-links"><a data-cta="services-field-report-assistant" href="/book/?offer=field-report-assistant">Discuss field reports <span aria-hidden="true">&#8594;</span></a> <a href="/pricing/#payments">See payment examples</a></div>
-
+    <article class="wf-service" id="field-report-assistant" aria-labelledby="field-report-assistant-title">
+      <div class="wf-grid">
+        <div class="wf-copy">
+          <span class="kicker">Field Report Assistant</span>
+          <h3 id="field-report-assistant-title">Which photo <span>is still missing?</span></h3>
+          <p class="wf-lead">Your inspector’s notes and photos go into the report format you already use. The draft flags missing evidence while the inspector is still on site.</p>
+        </div>
+        <div class="wf-sheet" data-demo="field-report-assistant" aria-label="Field Report Assistant example" role="region">
+          <div class="wf-fallback"><strong>Field Report Assistant · Invented example</strong><p>The site report includes the inspector’s note about a dent and a wide shot of the door. The reviewer needs a close-up of the frame before signing off.</p>
+          <a href="/services/#field-report-assistant-scope">See what’s included ↓</a></div>
+        </div>
+        <div class="wf-next">
+          <h4>What you get for free</h4>
+          <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> reviews your request and emails a written recommendation within 24 hours. No call or purchase required.</p></div>
+          <a href="/plan/sample/?offer=field-report-assistant" data-cta="services-field-report-assistant-sample">Read a sample plan →</a>
+        </div>
+      </div>
+      <div class="wf-offer">
+        <div><small>Example build budget</small><strong data-fact="field-report">$12,000–$25,000</strong></div>
+        <p>Start with one written recommendation.<br><strong>The plan is free.</strong></p>
+        <a class="btn btn--primary" href="/plan/?offer=field-report-assistant" data-cta="services-field-report-assistant-plan">Get my free plan <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="wf-scope" id="field-report-assistant-scope">
+        <div><h4>Start with one report.</h4><p>Think of the last report you had to send back. What was missing? Could the inspector have caught it before leaving the site?</p></div>
+        <div><h4>What the build covers</h4><p>We agree on a report format, a checklist of required evidence and who reviews the draft. We test missing photos and incomplete notes. Your staff makes the findings and signs the report.</p><p>We confirm the scope and fixed price in writing first. You pay software and model usage through your own accounts.</p>
+          <div class="project-links"><a href="/plan/?offer=field-report-assistant" data-cta="scope-field-report-assistant">Get my free plan →</a><a data-cta="services-field-report-assistant" href="/book/?offer=field-report-assistant">Discuss field reports <span aria-hidden="true">→</span></a> <a href="/pricing/?offer=field-report-assistant#payments">See payment examples</a></div>
+        </div>
       </div>
     </article>
     <article class="project-row" id="private-ai-workspace">
@@ -555,6 +592,6 @@
 <script defer src="/js/reveal.js?v=53" data-reveal-targets=".head-block,.diffs > .diff,.final .wrap > *,.foot__top > *"></script>
 
 <script defer src="/js/nav.js?v=11"></script>
-<script defer src="/js/analytics.js?v=11"></script>
+<script defer src="/js/analytics.js?v=12"></script>
 </body>
 </html>

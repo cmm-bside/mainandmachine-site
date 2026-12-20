@@ -31,6 +31,8 @@
 <link rel="stylesheet" href="/styles.css?v=161" />
 <link rel="stylesheet" href="/asu-feature.css?v=1" />
 <link rel="stylesheet" href="/project-guide.css?v=1" />
+<link rel="stylesheet" href="/workflow-demos.css?v=1" />
+<script defer src="/js/workflow-demos.js?v=1"></script>
 <link rel="alternate" type="application/rss+xml" title="The Ampersand" href="https://www.mainandmachine.com/blog/rss.xml" />
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text facts for AI systems" />
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
@@ -252,50 +254,74 @@
   </div>
 </header>
 <main id="main" tabindex="-1" class="home-upgrade home-simple home-buyer">
-<section class="section paper home-hero" aria-labelledby="home-title">
-  <div class="wrap home-hero__grid">
-    <div class="home-intro">
+<section class="wf-home paper" aria-labelledby="home-title">
+  <div class="wrap wf-grid">
+    <div class="wf-copy">
       <span class="kicker">AI &amp; automation for small businesses</span>
-      <h1 id="home-title">We automate the admin work <span class="accent-tx">your team keeps repeating.</span></h1>
-      <p class="lead">We connect your existing software to prepare paperwork, draft customer replies, and update approved records. Your team reviews the work and stays in control.</p>
-      <p class="home-fit">For businesses with 5–100 people.</p>
-      <p class="home-offer"><span>Sales Follow-Up · One existing system</span><strong><span data-fact="setup">$2,000</span> setup</strong>
-        <span class="home-sprint">Implementation Sprint · One defined workflow</span><strong><span data-fact="price-sprint">$12,000–$45,000</span> <span aria-hidden="true">·</span> <span data-fact="timeline-sprint">4 to 12 weeks</span></strong><a data-cta="hero-pricing" href="/pricing/">Compare projects and payment options <span aria-hidden="true">&#8594;</span></a></p>
-      <div class="home-actions">
-        <a data-cta="hero" class="btn btn--primary btn--lg" href="/plan/">Get my free plan <span class="arr" aria-hidden="true">&#8594;</span></a>
-        <a data-cta="hero-sample" class="home-text-link" href="/plan/sample/">See a sample plan <span aria-hidden="true">&#8594;</span></a>
+      <h1 id="home-title">We automate the <br>work your team <br><span>keeps repeating.</span></h1>
+      <p class="wf-lead">We build tools that flag overdue calls, revise estimates and draft field reports for your team to review.</p>
+      <div class="wf-cta">
+        <a data-cta="hero" class="btn btn--primary btn--lg" href="/plan/">Get my free plan <span class="arr" aria-hidden="true">→</span></a>
+        <a data-cta="hero-sample" href="/plan/sample/?offer=sales-follow-up">See a sample plan <span aria-hidden="true">→</span></a>
       </div>
-      <p class="home-note">A free initial recommendation for one task, reviewed by Christopher Myers and emailed within 24 hours. No call or purchase required.</p>
-      <p class="asu-featured-line">Featured in <strong>ASU News</strong><a href="/work/#asu-news">Explore the story <span aria-hidden="true">&#8594;</span></a></p>
+      <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> reviews your plan.<br>By email within 24 hours. No call or purchase required.</p></div>
+      <a class="wf-watch" href="#asu-home"><span aria-hidden="true">▷</span> <span>Watch our founder on <strong>ASU News</strong> · 1:52</span> <span aria-hidden="true">↓</span></a>
     </div>
-    <article class="asu-feature" aria-labelledby="asu-home-title">
+    <div class="wf-panel" data-home-demo>
+      <div class="wf-tabs" role="group" aria-label="Choose a working example" hidden></div>
+      <div class="wf-sheet" data-demo="sales-follow-up" aria-label="Sales Follow-Up example" role="region">
+          <div class="wf-fallback"><strong>Sales Follow-Up · Invented example</strong><p>Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.</p>
+          <a href="/services/#sales-follow-up">See what’s included ↓</a></div>
+        </div>
+    </div>
+  </div>
+  <div class="wf-prices"><div class="wrap">
+    <a href="/services/#sales-follow-up"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+      <span><small>One-time setup</small>Sales Follow-Up</span><b data-fact="setup">$2,000</b><span aria-hidden="true">→</span></a>
+    <a data-cta="hero-pricing" href="/pricing/"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7 12 2l10 5v10l-10 5-10-5Z M2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"/></svg>
+      <span><small>Custom build · <span data-fact="timeline-sprint">4 to 12 weeks</span></small>Implementation Sprint</span><b data-fact="price-sprint">$12,000–$45,000</b><span aria-hidden="true">→</span></a>
+  </div></div>
+</section>
+<section class="section paper-2 paper-texture home-work" id="work" aria-labelledby="home-work-title"><div class="wrap">
+  <div class="home-section-head"><div><span class="kicker">How it works</span><h2 id="home-work-title">Which decisions<br>stay with you?</h2></div><p>Start with a job your team handles every week. Try the example, then see how it would fit the tools you already use.</p></div>
+  <div class="home-task-grid wf-machines">
+    <article class="home-task">
+      <img src="/images/editorial/ai-lead-response-automation-640.webp" alt="An inquiry goes through a timer to the person responsible for calling." width="640" height="427" loading="lazy" decoding="async" />
+      <h3><a href="/services/#sales-follow-up">Sales Follow-Up <span aria-hidden="true">→</span></a></h3>
+      <p>Your software flags an overdue estimate. Your team decides who calls and when.</p>
+    </article>
+    <article class="home-task">
+      <img src="/images/editorial/what-a-construction-estimator-should-never-automate-640.webp" alt="Construction plans and materials become an itemized estimate for review." width="640" height="427" loading="lazy" decoding="async" />
+      <h3><a href="/services/#estimate-assistant">Estimate Assistant <span aria-hidden="true">→</span></a></h3>
+      <p>A change to the job updates the draft. Your estimator checks quantities and approves the price.</p>
+    </article>
+    <article class="home-task">
+      <img src="/images/editorial/ai-workflow-automation-for-operations-640.webp" alt="A field record moves through a document scanner to a review desk." width="640" height="427" loading="lazy" decoding="async" />
+      <h3><a href="/services/#field-report-assistant">Field Report Assistant <span aria-hidden="true">→</span></a></h3>
+      <p>The draft flags a missing photo. Your reviewer makes the findings and signs the report.</p>
+    </article>
+  </div>
+</div></section>
+<section id="asu-home" class="paper wf-film" aria-labelledby="asu-home-title">
+  <div class="wrap"><article class="asu-feature" aria-labelledby="asu-home-title">
       <div class="asu-feature__bar"><span>Featured in ASU News</span><span>Film · 1:52</span></div>
       <div class="asu-video" data-asu-video>
         <a class="asu-video__poster" href="https://www.youtube.com/watch?v=BG-DRSJN3KM" aria-label="Play ASU News video about Main and Machine, 1 minute 52 seconds">
-          <img src="/images/asu-team.webp" alt="Christopher Myers working with ASU students" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />
+          <img src="/images/asu-team.webp" alt="Christopher Myers working with ASU students" width="1200" height="675" loading="lazy" decoding="async" />
           <span class="asu-video__play" aria-hidden="true">&#9654;</span>
           <span class="asu-video__caption" aria-hidden="true">Watch the ASU News film <span>1:52</span></span>
         </a>
         <span class="asu-video__status" role="status" aria-live="polite"></span>
       </div>
       <div class="asu-feature__body">
-        <p class="asu-meta">ASU News · November 23rd, 2026</p>
+        <p class="asu-meta">ASU News · November 23, 2026</p>
         <h2 id="asu-home-title">Practical AI,<br>featured in ASU News.</h2>
         <p>ASU News follows Main &amp; Machine’s work with Arizona small businesses, from a classic car shop to a local restaurant.</p>
         <div class="asu-links"><a href="/work/#asu-news">Explore the story <span aria-hidden="true">&#8594;</span></a><a href="https://news.asu.edu/20261123-business-and-entrepreneurship-students-help-small-businesses-explore-how-ai-can-improve">Read ASU’s article <span aria-hidden="true">&#8599;</span></a></div>
       </div>
       <div class="asu-feature__credit"><span>Photo: Charlie Leight/ASU News</span><a href="https://www.youtube.com/watch?v=BG-DRSJN3KM">Watch on YouTube <span aria-hidden="true">&#8599;</span></a></div>
-    </article>
-  </div>
+    </article></div>
 </section>
-<section class="section paper-2 paper-texture home-work" id="work" aria-labelledby="home-work-title"><div class="wrap">
-  <div class="home-section-head"><div><span class="kicker">Sound familiar?</span><h2 id="home-work-title">The cost is what<br>gets held up.</h2></div><p>Customers wait. Paperwork piles up. Experienced people stop their own work to hold the process together.</p></div>
-  <div class="home-task-grid">
-    <article class="home-task"><span class="home-usecase__number" aria-hidden="true">01</span><h3>Every reply starts from scratch.</h3><p>Your team searches for the same information before answering the next customer.</p></article>
-    <article class="home-task"><span class="home-usecase__number" aria-hidden="true">02</span><h3>The invoice needs another check.</h3><p>Someone opens the attachment, finds the supplier, and re-enters the details.</p></article>
-    <article class="home-task"><span class="home-usecase__number" aria-hidden="true">03</span><h3>You are the connection between tools.</h3><p>When records disagree or a handoff stalls, the work comes back to you.</p></article>
-  </div>
-</div></section>
 <section class="section paper buyer-delivery" aria-labelledby="home-delivery-title"><div class="wrap">
   <div class="asu-delivery-grid"><div class="asu-delivery-intro"><span class="kicker">What we build for you</span><h2 id="home-delivery-title">One recurring job.<br>A system your team can run.</h2><p>Christopher Myers scopes the work and signs off. Our build team implements it against the acceptance criteria agreed in writing.</p><p>The example shows one prepared item as your reviewer would receive it.</p></div>    <figure class="prepared-record" aria-labelledby="prepared-record-title">
       <figcaption><span>Illustrative connected workflow</span><span>Example data</span></figcaption>
@@ -407,6 +433,6 @@
 <script defer src="/js/reveal.js?v=53"></script>
 
 <script defer src="/js/nav.js?v=11"></script>
-<script defer src="/js/analytics.js?v=11"></script>
+<script defer src="/js/analytics.js?v=12"></script>
 </body>
 </html>

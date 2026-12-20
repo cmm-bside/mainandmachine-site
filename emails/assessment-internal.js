@@ -3,14 +3,19 @@
 // straight to the lead. Table-based + inline styles for consistency/safety.
 
 import { escapeHtml, FIELDS, DETAIL_FIELDS, contactVia } from "./lib.js";
+import { intakeContextRows } from "./intake-context.js";
 
 const SITE_ORIGIN = "https://www.mainandmachine.com";
 
 // Which fields to show as a readable summary, in order. We render every submitted
 // field; empty optional fields show an em-dash.
 function rows(data, fields = FIELDS) {
-  return fields.map((f) => {
-    let val = data[f.key];
+  const values = fields.map(f => ({ key: f.key, label: f.label, value: data[f.key] }));
+  if (fields === FIELDS) {
+    for (const [label, value] of intakeContextRows(data.context, true)) values.push({ label, value });
+  }
+  return values.map((f) => {
+    let val = f.value;
     if (f.key === "website" && val) {
       const href = /^https?:\/\//i.test(val) ? val : `https://${val}`;
       val = `<a href="${escapeHtml(href)}" style="color:#B83E22; text-decoration:none;">${escapeHtml(data[f.key])}</a>`;
@@ -104,6 +109,7 @@ export function renderInternalText(data, meta) {
     `Submitted: ${meta.stamp}`,
     "",
     ...FIELDS.map((f) => `${f.label}: ${data[f.key] || "—"}`),
+    ...intakeContextRows(data.context, true).map(([label, value]) => `${label}: ${value}`),
     "",
     "Reply to this email to reach the lead directly (Reply-To is set to their address).",
     `Submitted via ${SITE_ORIGIN}/book/`,
@@ -111,8 +117,8 @@ export function renderInternalText(data, meta) {
   return out.join("\n");
 }
 
-export function internalSubject(data) {
-  return `New assessment request — ${data.company} (${data.name})`;
+export function internalSubject(meta) {
+  return /^MM-\d{4}-\d{4}$/.test(meta.referenceId) ? `New assessment request — ${meta.referenceId}` : "New assessment request";
 }
 
 // --- Stage-2 follow-up: optional prep details, appended to an existing lead. ---

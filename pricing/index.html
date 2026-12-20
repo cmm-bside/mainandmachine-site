@@ -374,13 +374,50 @@
   plausible.init({ endpoint: "/api/event", formSubmissions: false })
 </script>
 <style>
+.price-sheet { margin-top: 38px; border-top: 2px solid var(--ink); }
+.funnel-pricing :is(.price-sheet, .price-support, .funnel-offer, #pricing) { scroll-margin-top: 96px; }
+.price-labels, .price-line { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 2.05fr) minmax(184px, .84fr); align-items: center; gap: clamp(20px,3vw,44px); padding: 22px 18px; }
+.price-labels, .price-samples > h2, .price-line small { color: var(--muted-on-light); font: 400 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.price-labels { padding-block: 12px; }
+.price-labels span:last-child { text-align: right; }
+.price-line { border-top: 1px solid var(--rule-strong); }
+.price-line :is(h2,h3), .price-line strong { margin: 0; font: 700 clamp(19px,1.75vw,23px)/1.2 var(--sans); letter-spacing: -.03em; }
+.price-line :is(h2,h3) a { color: var(--ink); text-decoration: none; }
+.price-line :is(h2,h3) a::after { content: ' →'; color: var(--accent-text); font-size: .82em; }
+.price-line :is(h2,h3) a:is(:focus-visible,:hover) { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+.price-line strong { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-line small { display: block; margin-top: 6px; }
+.price-sheet .price-line > p, .price-vendors > p { margin: 0; color: var(--tx-mute); font-size: 16px; line-height: 1.55; }
+.price-line p a[data-cta] { display: table; margin-top: 8px; font-weight: 600; }
+.price-line p a { color: var(--accent-text); text-underline-offset: 3px; }
+.price-samples { background: color-mix(in srgb, var(--paper-2) 48%, var(--cream)); border-block: 1px solid var(--rule-strong); }
+.price-samples > h2 { margin: 0; padding: 14px 18px; color: var(--accent-text); }
+.price-samples .price-line { padding-block: 18px; }
+.price-samples .price-line :is(h3,strong) { font-size: 19px; }
+.price-support { margin: clamp(52px,6vw,80px) 0 28px; }
+.price-support .lead { margin-top: 14px; }
+.price-vendors { margin-top: 24px; display: grid; grid-template-columns: 1fr 1.65fr; align-items: center; gap: 24px; padding: 24px 28px; border-left: 3px solid var(--accent); background: var(--paper-2); }
+.price-vendors h3 { margin: 0; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+@media (max-width: 820px) {
+  .price-labels { display: none; }
+  .price-line { grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: start; padding: 20px 14px; }
+  .price-line p { grid-area: 2/1/3/3; }
+  .price-vendors { grid-template-columns: 1fr; gap: 10px; padding: 20px; }
+}
+@media (max-width: 540px) {
+  .price-sheet { margin-top: 24px; }
+  .price-line { display: flex; flex-direction: column; gap: 9px; padding-inline: 0; }
+  .price-line strong { order: -1; color: var(--accent-text); }
+  .price-samples .price-line, .price-samples > h2 { padding-inline: 16px; }
+  .price-line small { margin-top: 4px; }
+}
 .funnel-intro { max-width: 780px; }
 .funnel-intro .h2 { max-width: 24ch; }
 .funnel-intro .lead { max-width: 62ch; }
-.funnel-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.funnel-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .funnel-offer { min-width: 0; display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--line); background: var(--paper-card); }
 .funnel-offer--start { border-top: 3px solid var(--accent); padding-top: 26px; }
-.funnel-offer h2 { font: 700 27px/1.15 var(--sans); letter-spacing: -.025em; margin: 0 0 14px; }
+.funnel-offer :is(h2,h3) { font: 700 27px/1.15 var(--sans); letter-spacing: -.025em; margin: 0 0 14px; }
 .funnel-offer .funnel-fit { font: 400 16px/1.6 var(--sans); color: var(--tx-mute); margin: 0 0 24px; }
 .funnel-offer .funnel-price { font: 750 27px/1.2 var(--sans); color: var(--tx); letter-spacing: -.025em; margin: 0 0 6px; }
 .funnel-offer .funnel-time { font: 400 14px/1.5 var(--sans); color: var(--tx-mute); margin: 0 0 24px; }
@@ -400,7 +437,7 @@
 .funnel-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; }
 .funnel-next p { max-width: 55ch; margin: 0; font-size: 16px; line-height: 1.6; color: var(--tx-mute); }
 @media (max-width: 900px) { .funnel-offers { grid-template-columns: 1fr; } .funnel-offer { padding: 24px; } .funnel-offer--start { padding-top: 22px; } .funnel-offer > .funnel-offer-link { margin-top: 0; } }
-@media (max-width: 700px) { .funnel-advanced, .funnel-evidence { grid-template-columns: 1fr; gap: 24px; } .funnel-advanced { padding: 24px; } .funnel-offer h2 { font-size: 26px; } .funnel-offer .funnel-fit { margin-bottom: 20px; } }
+@media (max-width: 700px) { .funnel-advanced, .funnel-evidence { grid-template-columns: 1fr; gap: 24px; } .funnel-advanced { padding: 24px; } .funnel-offer :is(h2,h3) { font-size: 26px; } .funnel-offer .funnel-fit { margin-bottom: 20px; } }
 </style>
 </head>
 <body class="funnel-pricing">
@@ -447,22 +484,111 @@
       <li><span aria-current="page">Pricing</span></li>
     </ol>
   </nav>
-<div class="funnel-intro"><span class="kicker">Pricing</span><h1 class="h2 mt-s">Know what you’re <span class="accent-tx">paying to fix.</span></h1><p class="lead mt-s">You can ask to pay in stages. On a <span data-fact="build-total">$12,000</span> build, your first payment could be <span data-fact="build-quarter">$3,000</span>. We put the full price and the payment schedule in writing before you decide.</p></div>
-<div class="project-links"><a href="#payments">See payment examples &#8595;</a><a href="#pricing">Compare audits, sprints and support &#8595;</a></div>
-<nav class="project-rates" id="projects" aria-label="Project prices and scopes">
-    <a class="project-rate" href="/services/#sales-follow-up"><strong>Sales Follow-Up</strong><span>One sales system</span><b><span data-fact="setup">$2,000</span></b><span aria-hidden="true">&#8594;</span></a>
-    <a class="project-rate" href="/services/#estimate-assistant"><strong>Estimate Assistant</strong><span>Custom build</span><b><span data-fact="estimate">$12,000–$20,000</span></b><span aria-hidden="true">&#8594;</span></a>
-    <a class="project-rate" href="/services/#field-report-assistant"><strong>Field Report Assistant</strong><span>Custom build</span><b><span data-fact="field-report">$12,000–$25,000</span></b><span aria-hidden="true">&#8594;</span></a>
-    <a class="project-rate" href="/services/#private-ai-workspace"><strong>Private AI Workspace</strong><span>Audit only</span><b><span data-fact="price-audit">$3,500–$8,500</span></b><span aria-hidden="true">&#8594;</span></a>
-    <a class="project-rate" href="/services/#managed-automation"><strong>Managed Automation</strong><span>Optional support</span><b><span data-fact="price-managed">From $1,500/month</span></b><span aria-hidden="true">&#8594;</span></a>
-</nav>
-<p class="project-fine">Select a service to see what’s included. Sales Follow-Up uses features in one existing system. Optional upkeep for the list and its rule costs <span data-fact="setup-care">$500</span> a month. The two assistant ranges are examples within our <a href="#sprint">custom sprint pricing</a>. The workspace audit covers planning only.</p>
+<div class="funnel-intro">
+  <span class="kicker">Pricing</span>
+  <h1 class="h2 mt-s">What will it cost <span class="accent-tx">to fix?</span></h1>
+  <p class="lead">For <strong data-fact="setup">$2,000</strong>, we set up a shared call list so the office can cover for an estimator who’s out. We check that your software supports it before you commit.</p>
+  <div class="project-links">
+    <a class="btn btn--primary" href="/plan/?offer=sales-follow-up" data-cta="pricing-sales-follow-up">Get my free plan <span class="arr" aria-hidden="true">&#8594;</span></a>
+    <a href="/services/#sales-follow-up">See the Sales Follow-Up setup <span aria-hidden="true">&#8594;</span></a>
+  </div>
+</div>
+<div id="projects" class="price-sheet" aria-label="Project prices and scopes" role="region">
+  <div class="price-labels" aria-hidden="true"><span>Project</span><span>What you get</span><span>Project price</span></div>
+  <div class="price-line">
+    <h2><a href="/services/#sales-follow-up">Sales Follow-Up</a><small>One-time setup</small></h2>
+    <p>Your list shows who owes each customer a call. One rule flags overdue calls. We test the list against ten recent leads and train your team.</p>
+    <strong data-fact="setup">$2,000</strong>
+  </div>
+  <div class="price-line">
+    <h2><a href="#audit">AI Readiness Audit</a><small data-fact="timeline-audit">2 to 4 weeks</small></h2>
+    <p>A written assessment of what’s worth building and what it could cost. A <a href="/services/#private-ai-workspace">Private AI Workspace</a> audit covers planning only.</p>
+    <strong data-fact="price-audit">$3,500–$8,500</strong>
+  </div>
+  <div class="price-line">
+    <h2><a href="#sprint">Implementation Sprint</a><small data-fact="timeline-sprint">4 to 12 weeks</small></h2>
+    <p>One custom workflow, tested in your business. Your team gets training and instructions. You own the finished work.</p>
+    <strong data-fact="price-sprint">$12,000–$45,000</strong>
+  </div>
+  <div class="price-samples">
+    <h2>Examples within the sprint range</h2>
+    <div class="price-line">
+      <h3><a href="/services/#estimate-assistant">Estimate Assistant</a></h3>
+      <p>Draft a revised quote from the customer’s changes and your price list. Your estimator approves it. <a href="/plan/?offer=estimate-assistant" data-cta="pricing-estimate-assistant">Plan a quoting workflow</a></p>
+      <strong data-fact="estimate">$12,000–$20,000</strong>
+    </div>
+    <div class="price-line">
+      <h3><a href="/services/#field-report-assistant">Field Report Assistant</a></h3>
+      <p>Turn notes and photos into a draft that flags missing evidence for your reviewer. <a href="/plan/?offer=field-report-assistant" data-cta="pricing-field-report-assistant">Plan a reporting workflow</a></p>
+      <strong data-fact="field-report">$12,000–$25,000</strong>
+    </div>
+  </div>
+</div>
+<p class="project-fine">New connections and custom code fall outside the setup price. We agree on scope and a fixed price in writing before work starts. You can request milestone payments at the same total.</p>
+<div class="project-links">
+  <a href="#pricing">Compare audits and builds <span aria-hidden="true">&#8595;</span></a>
+  <a href="#support">Optional support <span aria-hidden="true">&#8595;</span></a>
+  <a href="#payments">See payment examples <span aria-hidden="true">&#8595;</span></a>
+</div>
+</div></section>
+<section class="section paper-2" id="worth-building" aria-labelledby="worth-building-title"><div class="wrap">
+  <div class="head-block"><div><span class="kicker">Before you buy a build</span><h2 class="h2 mt-s" id="worth-building-title">Do you need a custom build?</h2></div><p>A reminder can flag an overdue call. If a change to an order has to update a quote in another system, the cost depends on how those systems work together.</p></div>
+  <div class="prose-2">
+    <div><h3>Use what you already have when…</h3><p>A template, reminder, standard integration, or clearer handoff solves the problem. Start there for occasional paperwork or straightforward follow-up. A custom sprint is rarely the right price for a small convenience.</p></div>
+    <div><h3>Consider custom work when…</h3><p>The same work keeps delaying quotes or invoices and your tools can’t handle the exceptions. Check that the time or cost you expect to save justifies building and running the system.</p></div>
+  </div>
+  <p class="scope-examples-note">If the value is still unclear, start with the <a href="/plan/" data-cta="pricing-fit-plan">free written plan</a>. It can recommend a simpler fix or identify what to investigate before spending money.</p>
+</div></section>
+<section class="section paper" id="pricing"><div class="wrap">
+<div class="funnel-offers">
+<article class="funnel-offer" id="audit">
+<span class="funnel-stage">Optional assessment</span><h2>AI Readiness Audit</h2><p class="funnel-fit">Find the right opportunity and define what is worth building.</p>
+<p class="funnel-price" data-fact="price-audit">$3,500–$8,500</p><p class="funnel-time"><span data-fact="timeline-audit">2 to 4 weeks</span> · fixed scope</p>
+<ul class="funnel-deliverables"><li>A map of your current workflow</li><li>Ranked opportunities and costs</li><li>A phased plan you own</li></ul>
+<a class="funnel-offer-link" href="/services/ai-readiness-audit/">View audit scope <span class="arr">&#8594;</span></a>
+<p class="funnel-terms"><span data-fact="rollover">Your audit fee can be credited toward a sprint signed within 60 days, up to 25% of the sprint price.</span></p></article>
+<article class="funnel-offer funnel-offer--build" id="sprint">
+<span class="funnel-stage">Custom build</span><h2>AI Implementation Sprint</h2><p class="funnel-fit">One recurring task implemented in your existing tools, with useful output, tested exceptions, and a trained team.</p>
+<p class="funnel-price" data-fact="price-sprint">$12,000–$45,000</p><p class="funnel-time"><span data-fact="timeline-sprint">4 to 12 weeks</span> · fixed scope</p>
+<ul class="funnel-deliverables"><li>A working system in your operation</li><li>Testing and human approval points</li><li>Training and ownership at handoff</li></ul>
+<a class="funnel-offer-link" href="/services/ai-implementation/">View implementation scope <span class="arr">&#8594;</span></a>
+<p class="funnel-terms">Fixed quote in writing before work begins. <span data-fact="guarantee">If a scoped workflow is not live in your operation within 90 days, we keep building at no charge until it is.</span></p></article>
+</div>
+<div class="price-support" id="support">
+  <span class="kicker">Optional monthly support</span>
+  <h2 class="h2 mt-s">Who keeps it working?</h2>
+  <p class="lead">Your team can run the system after handoff. If you’d like us to maintain it, the price depends on what we built.</p>
+</div>
+<div class="funnel-offers">
+<article class="funnel-offer" id="care">
+  <span class="funnel-stage">For the one-time setup</span>
+  <h3>Sales Follow-Up Care</h3>
+  <p class="funnel-fit">Upkeep for the shared call list and the rule that flags overdue calls.</p>
+  <p class="funnel-price"><span data-fact="setup-care">$500</span>/month</p>
+  <p class="funnel-time">Optional · one existing sales system</p>
+  <ul class="funnel-deliverables"><li>Check and repair the shared list</li><li>Keep the overdue rule working</li></ul>
+  <a class="funnel-offer-link" href="/services/#sales-follow-up">View the setup scope <span class="arr" aria-hidden="true">&#8594;</span></a>
+  <p class="funnel-terms">You can maintain the list yourself. New integrations and custom development require a separate quote.</p>
+</article>
+<article class="funnel-offer" id="managed">
+<span class="funnel-stage">For custom workflows</span><h3>Managed Services</h3><p class="funnel-fit">Our <a href="/services/#managed-automation">Managed Automation</a> option covers custom workflows we’ve built for your team.</p>
+<p class="funnel-price" data-fact="price-managed">From $1,500/month</p><p class="funnel-time"><span data-fact="timeline-managed">Ongoing</span> · optional support</p>
+<ul class="funnel-deliverables"><li>Monitoring and maintenance</li><li>An agreed block of improvements</li><li>A plain-language monthly report</li></ul>
+<a class="funnel-offer-link" href="/services/managed-ai-services/">View ongoing support <span class="arr">&#8594;</span></a>
+<p class="funnel-terms">Optional, with no lock-in. <span data-fact="annual-managed">Pay annually and the retainer runs 12 months for the price of 10; unused months are refunded if you leave.</span></p></article>
+</div>
+<div class="price-vendors">
+  <h3>Who pays for software and AI usage?</h3>
+  <p>Your accounts stay in your name. You pay vendors directly for subscriptions and usage, separate from our fees. A shared call list can work without AI.</p>
+</div>
+<div class="funnel-next"><p>Christopher Myers reviews your free written plan for one task. You’ll get a recommendation by email within 24 hours. No call or purchase required.</p><div class="funnel-next-options"><a href="/plan/" class="btn btn--primary" data-cta="pricing-no-call">Get my free written plan <span class="arr" aria-hidden="true">&#8594;</span></a><a data-cta="pricing-next-step" href="/book/">Book a free 30-minute assessment</a></div></div>
+
 </div></section>
 <section class="section paper-2 project-guide" aria-labelledby="payments-title" id="payments">
   <div class="wrap">
     <div class="head-block">
-      <div><span class="kicker">Payment examples</span><h2 class="h2 mt-s" id="payments-title">Pay in stages.</h2></div>
-      <p>Say we’re building an estimating tool. Before your second payment, you could give us a revised order and see how the draft quote changes.</p>
+      <div><span class="kicker">Optional payment schedules</span><h2 class="h2 mt-s" id="payments-title">Prefer to pay in stages?</h2></div>
+      <p>You can ask to split the same project price across milestones. For an estimating tool, you might review how a changed order affects a draft quote before the second payment.</p>
     </div>
     <div class="payment-ledgers">
       <article>
@@ -486,43 +612,11 @@
         <p class="payment-total">Build total <strong><span data-fact="build-total">$12,000</span></strong></p>
       </article>
     </div>
-    <p class="project-fine">Both examples keep the project total the same. The build example assumes no audit credit. If you qualify, we subtract the <a href="#audit">audit credit</a> before dividing the balance. The signed proposal sets the amounts and when each payment is due. Software and optional support are separate.</p>
-    <div class="project-links"><a class="btn btn--primary" href="/book/?offer=payments" data-cta="pricing-payments">Discuss a payment schedule <span aria-hidden="true">&#8594;</span></a><a href="/plan/" data-cta="payments-plan">Get my free written plan <span aria-hidden="true">&#8594;</span></a></div>
+    <p class="project-fine">These examples show payment timing only. The build assumes no audit credit. If you qualify, we subtract the <a href="#audit">audit credit</a> before dividing the balance. Your signed proposal sets the amounts and due dates. Software and optional support are separate.</p>
+    <div class="project-links"><a href="/plan/?offer=payments&amp;service=sales-follow-up" data-cta="payments-plan">Ask about setup payments in my plan <span aria-hidden="true">&#8594;</span></a><a href="/book/?offer=payments" data-cta="pricing-payments">Discuss a payment schedule <span aria-hidden="true">&#8594;</span></a></div>
   </div>
 </section>
-<section class="section paper" id="worth-building" aria-labelledby="worth-building-title"><div class="wrap">
-  <div class="head-block"><div><span class="kicker">Before you buy a build</span><h2 class="h2 mt-s" id="worth-building-title">The problem has to be big enough.</h2></div><p>Several systems and a frustrating task are not enough on their own. The question is whether a tested workflow can return enough useful capacity or reduce enough recurring cost to justify building and running it.</p></div>
-  <div class="prose-2">
-    <div><h3>Use what you already have when…</h3><p>A template, reminder, standard integration, or clearer handoff solves the problem. Start there for occasional paperwork or straightforward follow-up. A custom sprint is rarely the right price for a small convenience.</p></div>
-    <div><h3>Consider custom work when…</h3><p>The same bottleneck repeatedly holds up customer responses, billing, or delivery; existing features leave substantial work unresolved; and a named owner can supply examples, review the build, and run the process.</p></div>
-  </div>
-  <p class="scope-examples-note">If the value is still unclear, start with the <a href="/plan/" data-cta="pricing-fit-plan">free written plan</a>. It can recommend a simpler fix or identify what to investigate before spending money.</p>
-</div></section>
-<section class="section paper-2 paper-texture" id="pricing"><div class="wrap">
-<div class="funnel-offers">
-<article class="funnel-offer" id="audit">
-<span class="funnel-stage">01 / Investigate if needed</span><h2>AI Readiness Audit</h2><p class="funnel-fit">Find the right opportunity and define what is worth building.</p>
-<p class="funnel-price" data-fact="price-audit">$3,500–$8,500</p><p class="funnel-time"><span data-fact="timeline-audit">2 to 4 weeks</span> · fixed scope</p>
-<ul class="funnel-deliverables"><li>A map of your current workflow</li><li>Ranked opportunities and costs</li><li>A phased plan you own</li></ul>
-<a class="funnel-offer-link" href="/services/ai-readiness-audit/">View audit scope <span class="arr">&#8594;</span></a>
-<p class="funnel-terms"><span data-fact="rollover">Your audit fee can be credited toward a sprint signed within 60 days, up to 25% of the sprint price.</span></p></article>
-<article class="funnel-offer funnel-offer--build" id="sprint">
-<span class="funnel-stage">02 / Build a defined workflow</span><h2>AI Implementation Sprint</h2><p class="funnel-fit">One recurring task implemented in your existing tools, with useful output, tested exceptions, and a trained team.</p>
-<p class="funnel-price" data-fact="price-sprint">$12,000–$45,000</p><p class="funnel-time"><span data-fact="timeline-sprint">4 to 12 weeks</span> · fixed scope</p>
-<ul class="funnel-deliverables"><li>A working system in your operation</li><li>Testing and human approval points</li><li>Training and ownership at handoff</li></ul>
-<a class="funnel-offer-link" href="/services/ai-implementation/">View implementation scope <span class="arr">&#8594;</span></a>
-<p class="funnel-terms">Fixed quote in writing before work begins. <span data-fact="guarantee">If a scoped workflow is not live in your operation within 90 days, we keep building at no charge until it is.</span></p></article>
-<article class="funnel-offer" id="managed">
-<span class="funnel-stage">03 / Add optional support</span><h2>Managed Services</h2><p class="funnel-fit">Keep the delivered system maintained as your tools and business change.</p>
-<p class="funnel-price" data-fact="price-managed">From $1,500/month</p><p class="funnel-time"><span data-fact="timeline-managed">Ongoing</span> · optional support</p>
-<ul class="funnel-deliverables"><li>Monitoring and maintenance</li><li>An agreed block of improvements</li><li>A plain-language monthly report</li></ul>
-<a class="funnel-offer-link" href="/services/managed-ai-services/">View ongoing support <span class="arr">&#8594;</span></a>
-<p class="funnel-terms">Optional, with no lock-in. <span data-fact="annual-managed">Pay annually and the retainer runs 12 months for the price of 10; unused months are refunded if you leave.</span></p></article>
-</div>
-<div class="funnel-next"><p>Ready to discuss your workflow? The free 30-minute assessment is a live conversation about fit and next steps. A defined workflow can go directly to sprint scoping.</p><div class="funnel-next-options"><a data-cta="pricing-next-step" class="btn btn--primary" href="/book/">Book a free assessment <span class="arr">&#8594;</span></a><a href="/plan/" data-cta="pricing-no-call">No call? Get my free written workflow plan</a></div></div>
-<p class="mt-s">The free written plan is an initial recommendation on one task, reviewed by Christopher Myers and emailed within 24 hours. No call or purchase required; it is not a paid audit or a fixed implementation quote.</p>
-</div></section>
-<section class="section paper-2" id="scope-examples" aria-labelledby="scope-examples-title"><div class="wrap">
+<section class="section paper" id="scope-examples" aria-labelledby="scope-examples-title"><div class="wrap">
 <div class="head-block">
   <div><span class="kicker">Illustrative sprint scopes</span><h2 class="h2 mt-s" id="scope-examples-title">What moves a sprint up the range?</h2></div>
   <p>The published sprint range is <span data-fact="price-sprint">$12,000–$45,000</span>. These are illustrative scopes, not packages, client results, or guaranteed quotes. Integrations, data condition, exceptions, and approval requirements determine the fixed price agreed in writing.</p>
@@ -553,7 +647,7 @@
 </ul>
 <p class="scope-examples-note">Use these examples to compare scope, not as a quote. The written proposal confirms inclusions, exclusions, dependencies, milestones, and the delivery guarantee before paid work begins.</p>
 </div></section>
-<section class="section paper" id="backoffice"><div class="wrap"><div class="funnel-advanced">
+<section class="section paper-2" id="backoffice"><div class="wrap"><div class="funnel-advanced">
 <div><span class="kicker">Multi-department work</span><h2>The Full Back Office</h2><p>For a business connecting work across several departments. Scoped separately from a standard sprint.</p><p class="funnel-price" data-fact="price-backoffice">From $95,000</p><p><span data-fact="timeline-backoffice">One to two quarters</span>. Four taken per year. Quoted in writing after scoping.</p></div>
 <div><p>MARCUS shows this class of work: 14 agents across 7 departments for B:Side Capital, where our founder is CEO. The related-company deployment is documented with its methods and limits.</p><p>Private deployment where the data demands it, human approvals, and a trained team that owns the delivered system.</p><a href="/work/marcus/">Read the MARCUS implementation <span class="arr">&#8594;</span></a></div>
 </div></div></section>
@@ -714,6 +808,6 @@
 <script defer src="/js/reveal.js?v=53" data-reveal-targets=".pagehero__grid > *,.head-block,.svc__item,.closer,.faq > *,.faq__list details,.foot__top > *"></script>
 
 <script defer src="/js/nav.js?v=11"></script>
-<script defer src="/js/analytics.js?v=11"></script>
+<script defer src="/js/analytics.js?v=12"></script>
 </body>
 </html>

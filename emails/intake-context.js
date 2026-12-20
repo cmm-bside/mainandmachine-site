@@ -35,6 +35,7 @@ export function normalizeIntakeContext(raw) {
   }
   if (typeof raw.offer === "string" && Object.hasOwn(offers, raw.offer)) {
     context.offer = raw.offer;
+    if (raw.offer === "sales-follow-up" && raw.intent === "setup") context.intent = "setup";
     if (actions[raw.offer]?.includes(raw.demoAction)) context.demoAction = raw.demoAction;
   }
   if (typeof raw.payments === "boolean") context.payments = raw.payments;
@@ -47,6 +48,7 @@ export function intakeContextRows(raw, internal = false) {
   if (!context) return [];
   const rows = [];
   if (context.offer) rows.push(["Service", offers[context.offer]]);
+  if (context.intent === "setup") rows.push(["Setup question", "Will Sales Follow-Up work with my software? No purchase required."]);
   if (context.payments) rows.push(["Payment question", "Paying in stages"]);
   else if (internal && context.payments === false) rows.push(["Payment question", "No"]);
   if (internal) {

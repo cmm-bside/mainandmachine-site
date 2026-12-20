@@ -9,10 +9,8 @@
   var CONTEXT = 'mm:workflow-plan:booking';
   var topics = {
     'sales-follow-up': {
-      name: 'Sales Follow-Up', title: 'How do you track ', accent: 'the next call?',
-      purpose: 'Tell us how you handle open estimates. Within 24 hours, we’ll email you a way to spot overdue follow-ups with the tools you already use.',
-      question: 'When a customer asks for an estimate, how does your team decide who calls back and when?',
-      hint: '“The estimator promises a call on Friday. If he’s out on Friday, nobody in the office knows about it.”',
+      name: 'Sales Follow-Up', title: 'Who makes ', accent: 'the next call?',
+      purpose: 'Get a free plan by email within 24 hours. We’ll show you how to track who owes each customer a call and when.',
       back: 'Back to the sample call list'
     },
     'estimate-assistant': {
@@ -59,15 +57,17 @@
     return last && last.job;
   }
   function hasTopic(key) { return Object.prototype.hasOwnProperty.call(topics, key); }
-  function setBookingTopic(link, offer, payments) {
+  function setBookingTopic(link, offer, payments, intent) {
     if (!link) return;
     var url = new URL(link.href, location.href);
     url.searchParams.delete('offer');
     url.searchParams.delete('service');
+    url.searchParams.delete('intent');
     if (payments) url.searchParams.set('offer', 'payments');
     if (hasTopic(offer) || ['private-ai-workspace', 'managed-automation'].includes(offer)) {
       url.searchParams.set(payments ? 'service' : 'offer', offer);
     }
+    if (offer === 'sales-follow-up' && intent === 'setup') url.searchParams.set('intent', 'setup');
     link.href = url.href;
   }
   function intakeContext() {
@@ -78,13 +78,20 @@
     var key = (params.get(payments ? 'service' : 'offer') || '').trim().toLowerCase();
     var result = payments ? {payments:true} : {};
     if (hasTopic(key) || ['private-ai-workspace', 'managed-automation'].includes(key)) result.offer = key;
+    if (key === 'sales-follow-up' && params.get('intent') === 'setup') result.intent = 'setup';
     return result;
   }
   var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   function read(key) { try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (_) { return null; } }
   function save(key, value) { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* memory still allows a safe retry */ } }
   function remove(key) { try { sessionStorage.removeItem(key); } catch (_) {} }
-  function track(name, props) { try { if (typeof window.plausible === 'function') window.plausible(name, { props: props || {page: location.pathname} }); } catch (_) { /* analytics must never change submission state */ } }
+  function track(name, props) {
+    try {
+      props = props || {page: location.pathname};
+      if (typeof window.mmFunnelProps === 'function') props = window.mmFunnelProps(props, frozen ? (frozen.context || {}) : undefined);
+      if (typeof window.plausible === 'function') window.plausible(name, {props:props});
+    } catch (_) { /* analytics must never change submission state */ }
+  }
   function issue(reason) { track('workflow_plan_submit_issue', {page: location.pathname, reason: reason}); }
   function emailNotice(emailStatus) {
     return emailStatus === 'pending' ? 'Your request is saved. The acknowledgment email is delayed; you do not need to submit again.' : 'We’ve queued an acknowledgment email with your request summary.';
@@ -102,8 +109,21 @@
       var saved = read(CONTEXT);
       var book = document.getElementById('plan-book');
       if (book && saved && saved.requestId === receipt.requestId && saved.context) {
-        setBookingTopic(book, saved.context.offer, saved.context.payments === true);
-        setBookingTopic(document.querySelector('[data-cta="plan-header-book"]'), saved.context.offer, saved.context.payments === true);
+        [book, document.querySelector('[data-cta="plan-header-book"]'), document.getElementById('plan-receipt-sample')].forEach(function (link) {
+          setBookingTopic(link, saved.context.offer, saved.context.payments === true, saved.context.intent);
+        });
+        if (saved.context.offer === 'sales-follow-up') {
+          var fit = saved.context.intent === 'setup';
+          document.getElementById('plan-status-title').textContent = fit ? 'We’ll check the fit.' : 'We’ll review your follow-up.';
+          document.getElementById('plan-receipt-type').textContent = fit ? 'Free software fit check' : 'Free Sales Follow-Up plan';
+          document.getElementById('plan-receipt-due').textContent = 'Expect our email by';
+          document.getElementById('plan-receipt-result').textContent = fit
+            ? 'Christopher Myers will review your answers and email you within 24 hours. We’ll explain whether the $2,000 setup looks like a fit, what we still need to check or what to try instead.'
+            : 'Christopher Myers will review your answers. Within 24 hours, we’ll email you a way to show the office who owes each customer a call and when.';
+          document.getElementById('plan-receipt-next').textContent = fit
+            ? 'You haven’t ordered anything. If you’d like to discuss the setup, book a call or reply to our email.'
+            : 'You can try the plan yourself. If you’d like help, book a call or reply to our email.';
+        }
         var recap = document.getElementById('plan-recap');
         var example = read(EXAMPLE);
         var note = exampleNote(saved.context, example && example.requestId === receipt.requestId ? example.job : null);
@@ -121,14 +141,18 @@
   var back = document.getElementById('plan-back');
   var next = document.getElementById('plan-next');
   var fields = ['workflow','tools','name','email','company'];
-  var choice = intakeContext();
+  // A pending request keeps its original service even on a different arrival URL.
+  var pending = read(PENDING);
+  var choice = pending ? (pending.context || {}) : intakeContext();
   var sales = choice.offer === 'sales-follow-up';
+  var setup = sales && choice.intent === 'setup';
   var pay = document.getElementById('plan-payments');
   var topic = hasTopic(choice.offer) ? topics[choice.offer] : null;
   function updateExample() {
-    var context = intakeContext();
+    var context = pending ? choice : intakeContext();
+    var example = pending && read(EXAMPLE);
     var note = document.getElementById('plan-action');
-    note.textContent = exampleNote(context, exampleJob());
+    note.textContent = exampleNote(context, pending ? (example && example.requestId === pending.requestId ? example.job : null) : exampleJob());
     note.hidden = !note.textContent;
   }
   if (topic) {
@@ -140,27 +164,110 @@
     heading.textContent = topic.title;
     heading.appendChild(emphasis);
     document.getElementById('plan-purpose').textContent = topic.purpose;
-    document.getElementById('workflow-label').textContent = topic.question;
-    document.getElementById('workflow-hint').textContent = topic.hint;
+    if (!sales) {
+      document.getElementById('workflow-label').textContent = topic.question;
+      document.getElementById('workflow-hint').textContent = topic.hint;
+    }
     document.getElementById('plan-example').hidden = false;
     var returnLink = document.getElementById('plan-return');
-    returnLink.href = '/services/#' + choice.offer;
+    returnLink.href = sales ? '/sales-follow-up/' : '/services/#' + choice.offer;
     returnLink.textContent = '← ' + topic.back;
     updateExample();
     window.addEventListener('pageshow', updateExample);
   }
+  var switchLink = document.getElementById('sales-switch');
+  var submitLabel = function () { return setup ? 'Get my free fit check →' : 'Get my free plan →'; };
+  function salesCopy() {
+    document.title = (setup ? 'Free Software Fit Check' : 'Free Follow-Up Plan') + ' | Main & Machine';
+    document.getElementById('plan-topic').textContent = setup ? 'Free software fit check' : 'Free plan · Sales Follow-Up';
+    var heading = document.getElementById('plan-title');
+    heading.textContent = setup ? 'Can your software ' : topic.title;
+    emphasis.textContent = setup ? 'track calls?' : topic.accent;
+    heading.appendChild(emphasis);
+    document.getElementById('plan-purpose').textContent = setup
+      ? 'We’ll email you within 24 hours about whether the $2,000 setup fits your system. The check is free. You’re not placing an order.'
+      : topic.purpose;
+    document.getElementById('plan-promise').textContent = setup
+      ? 'Christopher Myers reviews your answers. We’ll tell you what we still need to check. If the setup won’t work, we’ll suggest another way to track calls.'
+      : 'Christopher Myers reviews your answers. If a change to your current process is enough, we’ll say so. No call or purchase required.';
+    document.getElementById('plan-step-title-2').textContent = setup ? 'Where should we send the fit check?' : 'Where should we send your plan?';
+    document.getElementById('plan-use').textContent = setup ? 'This is a free review. You’re not ordering the setup.' : 'We’ll use these details to prepare and email your plan.';
+    document.getElementById('plan-faq-title').textContent = setup ? 'What would we set up?' : 'Try it on five estimates.';
+    document.getElementById('plan-handoff').textContent = setup
+      ? 'If you hire us, we’ll set up a shared call list that flags overdue calls in one existing system. We’ll test ten recent leads and show the office how to take over when the estimator is out. Your staff makes the calls.'
+      : 'Pick five open estimates. Can the person covering for your estimator tell who should call next and when? Our email will suggest a change to try. Use it yourself or reply if you’d like help.';
+    submit.textContent = submitLabel();
+    switchLink.textContent = setup ? 'Prefer a free plan you can try yourself? →' : 'Considering the $2,000 setup? Check your software first →';
+  }
+  var options = document.getElementById('sales-options');
+  var problemName = 'sales-problem', methodName = 'sales-method';
+  function picked(group) { return options.querySelector('input[name="' + group + '"]:checked'); }
+  function other(group) { return document.getElementById(group + '-other'); }
+  function salesChoices() {
+    var problem = picked(problemName), method = picked(methodName);
+    [problemName, methodName].forEach(function (group) {
+      var selected = picked(group);
+      other(group).required = !!selected && selected.value === 'other';
+      document.getElementById(group + '-custom').hidden = !other(group).required;
+    });
+    var software = method && method.value === 'software';
+    document.getElementById('sales-software-field').hidden = !software;
+    document.getElementById('sales-privacy').hidden = !(software || other(problemName).required || other(methodName).required || document.getElementById('sales-more').open);
+    // Send the exact choice the visitor saw. The demo never supplies answers.
+    var problemText = problem ? problem.parentElement.textContent.trim() : '';
+    if (problem && problem.value === 'other') {
+      problemText = other(problemName).value.trim();
+      if (problemText && problemText.length < 20) problemText = 'Other follow-up issue\n' + problemText;
+    }
+    var methodText = !method ? '' : method.value === 'other' ? other(methodName).value.trim() : method.parentElement.textContent.trim();
+    if (software && value('sales-software')) methodText += ' (' + value('sales-software') + ')';
+    if (problemText && value('sales-notes')) problemText += '\n\n' + value('sales-notes');
+    document.getElementById('workflow').value = problemText;
+    document.getElementById('tools').value = methodText;
+  }
   if (sales) {
-    var tools = document.getElementById('tools');
-    document.getElementById('plan-context').replaceWith(tools.parentElement);
-    tools.required = true;
-    document.getElementById('tools-label').textContent = 'Where do you keep open estimates?';
-    document.getElementById('tools-hint').textContent = 'Name the software or tell us if you use email, a spreadsheet, paper or several places. “Not sure” is fine.';
+    document.getElementById('main').classList.add('sales-plan');
+    options.hidden = options.disabled = false;
+    document.getElementById('workflow').parentElement.hidden = true;
+    document.getElementById('plan-context').hidden = true;
+    document.getElementById('plan-reminder').hidden = true;
+    document.getElementById('tools').required = true;
+    document.getElementById('sales-alternative').hidden = !!pending;
+    document.querySelector('.plan-summary .plan-eyebrow').textContent = 'What you’d like to fix';
+    document.getElementById('sales-summary-label').hidden = false;
+    document.getElementById('plan-step-title-1').textContent = 'Your follow-up';
+    document.getElementById('sales-more').addEventListener('toggle', function () { if (!frozen) salesChoices(); });
+    options.addEventListener('input', function (event) {
+      if (frozen) return;
+      begin();
+      salesChoices();
+      if (event.target.name === problemName || event.target === other(problemName)) fieldError('workflow', '');
+      if (event.target.name === methodName || event.target === other(methodName)) fieldError('tools', '');
+    });
+    salesCopy();
+    if (!pending) salesChoices();
+    switchLink.addEventListener('click', function (event) {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (frozen || completed) { event.preventDefault(); return; }
+      try { window.history.replaceState(window.history.state, '', switchLink.href); } catch (_) { return; }
+      event.preventDefault();
+      setup = !setup;
+      salesCopy();
+      updateBooking();
+      document.getElementById('plan-title').scrollIntoView({block:'center'});
+    });
   }
   if (choice.offer || choice.payments) {
     document.getElementById('plan-payment').hidden = false;
     pay.checked = !!choice.payments;
     var updateBooking = function () {
-      setBookingTopic(document.querySelector('[data-cta="plan-header-book"]'), choice.offer, pay.checked);
+      setBookingTopic(document.querySelector('[data-cta="plan-header-book"]'), choice.offer, pay.checked, setup ? 'setup' : '');
+      if (sales) {
+        setBookingTopic(switchLink, choice.offer, pay.checked, setup ? '' : 'setup');
+        document.querySelectorAll('a[href*="/plan/sample/"]').forEach(function (link) {
+          setBookingTopic(link, choice.offer, pay.checked, setup ? 'setup' : '');
+        });
+      }
     };
     updateBooking();
     pay.addEventListener('change', updateBooking);
@@ -170,9 +277,17 @@
   function value(id) { var el = document.getElementById(id); return el && typeof el.value === 'string' ? el.value.trim() : ''; }
   function expandContext() { var details = document.getElementById('plan-context'); if (details) details.open = true; }
   function notice(message, focus) { status.textContent = message; status.hidden = false; if (focus) status.focus(); }
+  function salesGroup(id) { return sales ? (id === 'workflow' ? problemName : id === 'tools' ? methodName : '') : ''; }
+  function control(id) {
+    var group = salesGroup(id);
+    if (!group) return document.getElementById(id);
+    if (other(group).required) return other(group);
+    return picked(group) || options.querySelector('input[name="' + group + '"]');
+  }
   function fieldError(id, message) {
-    var el = document.getElementById(id), error = document.getElementById(id + '-error');
+    var el = control(id), error = document.getElementById((salesGroup(id) || id) + '-error');
     if (!el) return;
+    if (salesGroup(id)) el = el.closest('fieldset');
     if (message) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
     if (error) { error.textContent = message || ''; error.hidden = !message; }
   }
@@ -187,19 +302,24 @@
     var summary = document.getElementById('plan-summary-tools');
     summary.textContent = value('tools');
     summary.hidden = !summary.textContent;
-    if (focus) document.getElementById('plan-step-title-' + to).focus();
+    if (focus) {
+      document.getElementById('plan-step-title-' + to).focus();
+      if (sales) document.getElementById('start').scrollIntoView({block:'start'});
+    }
   }
   function errorsFor(part) {
     var errors = {};
     if (part === 1 || part === 'all') {
+      if (sales) salesChoices();
       if (value('workflow').length < 20) errors.workflow = 'Add a little more detail (at least 20 characters) so we can give you a useful recommendation.';
       if (value('workflow').length > 4000) errors.workflow = 'Keep your description under 4,000 characters.';
       if (value('tools').length > 600) errors.tools = 'Keep your tools list under 600 characters.';
-      if (sales && !value('tools')) errors.tools = 'Tell us where you keep estimates, or enter “Not sure”.';
+      if (sales && !value('workflow')) errors.workflow = picked(problemName) ? 'Tell us what happens with the estimate.' : 'Choose the problem you’d like to fix.';
+      if (sales && !value('tools')) errors.tools = picked(methodName) ? 'Tell us where you keep estimates.' : 'Choose one place, several places or “Not sure”.';
     }
     if (part === 2 || part === 'all') {
       if (value('name').length < 2) errors.name = 'Please enter your name.';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) errors.email = 'Enter a valid email so we can send your plan.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) errors.email = 'Enter a valid email so we can reply.';
       if (value('company').length < 2) errors.company = 'Please enter your business name.';
     }
     return errors;
@@ -210,15 +330,28 @@
     if (!first) return false;
     go(['workflow','tools'].includes(first) ? 1 : 2, false);
     if (first === 'tools') expandContext();
-    document.getElementById(first).focus();
+    control(first).focus();
     return true;
   }
   function lock(locked) {
     form.querySelectorAll('input,textarea,select').forEach(function (el) { el.disabled = locked; });
+    if (sales) document.getElementById('sales-alternative').hidden = locked;
     back.disabled = locked; next.disabled = locked;
   }
   function restore(payload) {
     fields.forEach(function (id) { var el = document.getElementById(id); if (el) el.value = typeof payload[id] === 'string' ? payload[id] : ''; });
+    // A rejected retry can be edited. Keep the complete text even when an
+    // older version used different presets, without guessing a radio choice.
+    if (sales) {
+      [[problemName, 'workflow'], [methodName, 'tools']].forEach(function (pair) {
+        if (!value(pair[1])) return;
+        var group = pair[0];
+        options.querySelector('input[name="' + group + '"][value="other"]').checked = true;
+        other(group).value = value(pair[1]);
+        other(group).required = true;
+        document.getElementById(group + '-custom').hidden = false;
+      });
+    }
     if (value('tools')) expandContext();
     // Keep the stored object intact: older requests can contain fields that no
     // longer have inputs. Reconstructing it would break provider idempotency.
@@ -226,7 +359,6 @@
     submit.textContent = 'Retry the same request →';
     notice('A previous send has not been confirmed in this tab. Your details are saved. Retry this same request to check its status without creating a duplicate.', false);
   }
-  var pending = read(PENDING);
   if (pending && UUID.test(pending.requestId || '') && Date.now() - Date.parse(pending.submittedAt) < 23 * 3600000) restore(pending);
   else if (pending) {
     // Preserve the only browser copy after the automatic-retry window closes.
@@ -256,7 +388,7 @@
     if (!frozen) {
       var payload = { requestId: crypto.randomUUID(), submittedAt: new Date().toISOString(), startedAt: startedAt, workflowType: 'other', frequency: '', website: '' };
       fields.forEach(function (id) { payload[id] = value(id); });
-      var context = intakeContext();
+      var context = pending ? choice : intakeContext();
       if ((choice.offer || choice.payments) && pay.checked) context.payments = true;
       else delete context.payments;
       if (Object.keys(context).length) payload.context = context;
@@ -269,7 +401,7 @@
       issue('expired');
       notice('This request can no longer be retried safely. Please contact us with reference ' + frozen.requestId + ' before sending another request.', true); contact.hidden = false; submit.disabled = true; return;
     }
-    sending = true; lock(true); submit.disabled = true; submit.textContent = 'Sending your workflow…';
+    sending = true; lock(true); submit.disabled = true; submit.textContent = setup ? 'Requesting your fit check…' : 'Sending your workflow…';
     contact.hidden = true; notice('Sending your request. Please keep this page open.', false);
     var controller = new AbortController();
     var timeout = setTimeout(function () { controller.abort(); }, 20000);
@@ -295,7 +427,7 @@
         }
         // Storage or navigation restrictions never turn an accepted receipt
         // into an uncertain-send message, or permit a second conversion.
-        notice('Your request is confirmed. Your plan is due within 24 hours. Reference: ' + data.requestId + '. ' + emailNotice(data.emailStatus) + ' You can book an optional call using the link above.', true);
+        notice('Your request is confirmed. Your ' + (setup ? 'fit check' : 'plan') + ' is due within 24 hours. Reference: ' + data.requestId + '. ' + emailNotice(data.emailStatus) + ' You can book an optional call using the link above.', true);
         submit.textContent = 'Request received'; return;
       }
       if (response.status === 422 && data.errors && typeof data.errors === 'object' && !Array.isArray(data.errors) && Object.keys(data.errors).length) {
@@ -312,7 +444,7 @@
         remove(PENDING); frozen = null; lock(false); var hasFieldErrors = showErrors(data.errors);
         if (data.errors.startedAt) startedAt = Date.now();
         notice(metaError ? metaError + ' Your details are still here; correct the issue before sending again.' : 'Please check the highlighted details and send again.', !!metaError && !hasFieldErrors);
-        submit.textContent = 'Get my free plan →'; submit.disabled = false; return;
+        submit.textContent = submitLabel(); submit.disabled = false; return;
       }
       if (data.retryable === false || [403,409,413,415,422].includes(response.status)) {
         issue('rejected');

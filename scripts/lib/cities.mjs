@@ -82,7 +82,7 @@ export const INDUSTRY_COPY = {
 		healthcare:
 			"Practices and clinics across the metro carry scheduling, intake and coding on staff who were hired to do something else. Specify where records, model inputs, logs, and backups may be processed. Local processing is an option; any external service needs its own review before it is included.",
 		construction:
-			"This is the most common first build we scope on the Front Range. Pay applications assembled on the cycle, lien waivers tracked across every tier of sub, and Colorado prevailing-wage and certified-payroll records built from the same source data rather than rebuilt by hand.",
+			"If your estimator is walking a site in Lakewood, can the office tell which contractors are waiting for a call? Try the <a href=\"/sales-follow-up/\">shared call list for estimates</a>. Larger projects can connect field records to pay applications and lien waivers.",
 		hospitality:
 			"Restaurants, hotels and venues from LoDo out to the mountain corridor run on staffing sheets, reservations and a supplier invoice pile that lands weekly in three formats. The back office is what gets automated; service stays human.",
 	},
@@ -94,7 +94,7 @@ export const INDUSTRY_COPY = {
 		healthcare:
 			"The Valley's population growth shows up first in medical and dental practices: new locations, new providers, and scheduling and intake that were sized for a smaller practice. Define the permitted routes for patient records before choosing a local or hybrid system. Filtering alone does not establish that information can be sent to an external service.",
 		construction:
-			"Arizona's preliminary-notice window is twenty days, which is tighter than most states and is the reason contractors call. The twenty-day notice, pay applications, waivers per tier and certified payroll all assembled from one source, with a person signing everything.",
+			"A homeowner in Mesa asks for a revised quote while your estimator is out on a job. How does the office know who promised to call back? See how <a href=\"/sales-follow-up/\">Sales Follow-Up for contractors</a> works in one sales system.",
 		hospitality:
 			"Metro Phoenix adds restaurants, resorts and event venues faster than most markets, and every one of them runs on a weekly invoice pile arriving as email, PDF and photographs. That stack is read, coded and staged; the floor stays the floor.",
 	},

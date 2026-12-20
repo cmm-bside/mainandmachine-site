@@ -13,7 +13,7 @@
 .wf-cta, .wf-review, .wf-watch, .wf-jump { display:flex; align-items:center; }
 .wf-cta { margin:23px 0 20px; gap:10px 24px; flex-wrap:wrap; }
 #main :is(.wf-cta,.wf-offer) .btn { font:700 13px/1.4 var(--mono); letter-spacing:.025em; text-transform:uppercase; padding:15px 22px; min-height:54px; gap:18px; }
-#main .wf-cta a:not(.btn), #main .wf-next a, #main .wf-jump a, #main .wf-fallback a {
+#main .wf-cta a:not(.btn), #main .wf-next a:not(.btn), #main .wf-jump a, #main .wf-fallback a {
   display:inline-flex; align-items:center; gap:10px; min-height:44px; text-decoration:underline;
   text-decoration-color:var(--rule-strong); text-underline-offset:5px; font-weight:650; font-size:16px; color:var(--ink);
 }
@@ -33,7 +33,7 @@
 .wf-prices small, .wf-offer small, .wf-next h4, .wf-sheet :where(.sheetbar,.labels,.wf-label,.memoTitle>span) { font:700 11px/1.5 var(--mono); color:var(--wf-muted); letter-spacing:.045em; text-transform:uppercase; }
 .wf-prices small, .wf-offer small { display:block; }
 .wf-prices small { margin-bottom:5px; }
-#main .wf-prices a:hover, #main .wf-watch:hover, #main .wf-next a:hover, #main .wf-jump a:hover, #main .wf-cta a:not(.btn):hover { color:var(--accent-text); }
+#main .wf-prices a:hover, #main .wf-watch:hover, #main .wf-next a:not(.btn):hover, #main .wf-jump a:hover, #main .wf-cta a:not(.btn):hover { color:var(--accent-text); }
 .wf-film, .wf-service, .wf-scope { scroll-margin-top:82px; }
 .wf-film { padding-top:var(--section-pad-tight); }
 .wf-film .asu-feature { display:grid; grid-template-columns:1fr 1fr; align-items:center; }
@@ -50,7 +50,7 @@
 .wf-next { align-self:start; border-top:1px solid var(--wf-edge); padding-top:18px; }
 .wf-next h4 { color:var(--accent-text); margin-bottom:12px; }
 #main .wf-next p { font-size:16px; }
-#main .wf-next a { font-size:14px; }
+#main .wf-next a:not(.btn) { font-size:14px; }
 .wf-offer { display:flex; gap:32px; margin-top:40px; padding:20px 25px; align-items:center; }
 .wf-offer div { flex:none; }
 .wf-offer div strong { font-size:clamp(23px,2.15vw,33px); line-height:1.32; letter-spacing:-.03em; }
@@ -254,4 +254,14 @@ body .stickybook { display:none; }
 }
 @media (max-width:380px) {
   #main .wf-copy .wf-first { font-size:13px; }
+}
+
+/* Keep a relevant next step beside the completed example. */
+.wf-bridge { border-top:1px solid var(--wf-edge); background:#eef1e8; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; padding:6px 20px; font-size:15px; line-height:1.35; }
+#main .wf-bridge a, #main .wf-first a, #main .wf-offer p a { color:var(--ink); text-underline-offset:4px; text-decoration:underline; font-weight:680; }
+#main .wf-bridge a { display:inline-flex; align-items:center; min-height:44px; }
+#main .wf-bridge a:hover, #main .wf-first a:hover, #main .wf-offer p a:hover { color:var(--accent-text); }
+@media(max-width:600px) {
+  .wf-bridge { padding:13px 14px 0; }
+  .wf-sheet button { scroll-margin-block:82px 100px; }
 }

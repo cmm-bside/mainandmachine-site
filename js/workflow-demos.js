@@ -173,10 +173,14 @@ function render(sheet, task) {
   const id = sheet.dataset.demo;
   const [symbol,title,caption] = examples[id];
   const changed = id===sales ? state.history.length || state.active : id===estimate ? state.revised || state.reviewed : state.attached;
-  const destination = home ? '/services/#'+id : '#'+id+'-scope';
+  const destination = home ? (id===sales ? '/sales-follow-up/' : '/services/#'+id) : '#'+id+'-scope';
+  const completed = id===sales ? state.history.some(entry=>entry.step!=='mark') : id===estimate ? state.reviewed : state.draftReady;
+  const inquiry = '/plan/?offer='+id+(id===sales?'&amp;intent=setup':'');
+  const prompt = id===sales ? 'Could your office cover this call?' : id===estimate ? 'How do you handle a change in scope?' : 'What holds up your reports?';
   const content = `<div class="sheetbar"><span>${icon(symbol)} ${caption}</span><span>Fictional data</span></div>
      <div class="inset">${workSample(id)}</div>
-     <div class="sheetfoot"><a href="${destination}">${home?'View scope &amp; price →':'What’s included ↓'}</a>
+     ${completed ? `<div class="wf-bridge"><strong>${prompt}</strong><a href="${inquiry}" data-cta="demo-${id}">${id===sales?'Check my software for free':'Get my free plan'} →</a></div>` : ''}
+     <div class="sheetfoot"><a href="${destination}" data-cta="demo-scope-${id}">${home?'View scope &amp; price →':'What’s included ↓'}</a>
        <button data-do="reset" type="button" ${changed?'':'disabled'}>${icon('reset',15)} Reset</button></div>`;
   sheet.setAttribute('aria-label', title+' example');
   const surface = sheet.querySelector('.wf-surface');
@@ -216,6 +220,8 @@ if (tabs) {
     render(sheets[0]);
     choose(id);
   });
+} else if (location.pathname==='/sales-follow-up/') {
+  choose(sales);
 } else {
   function syncAnchor() {
     const slug=location.hash.slice(1).replace(/-scope$/,'');

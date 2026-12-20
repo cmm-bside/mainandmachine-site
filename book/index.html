@@ -307,7 +307,7 @@
       <li><span aria-current="page">Book an assessment</span></li>
     </ol>
   </nav>
-<div class="bookhero__grid"><div><span class="kicker">The AI Opportunity Assessment</span><h1 class="h2 mt-s">Is this workflow <span class="accent-tx">worth fixing?</span></h1><p class="lead mt-s">Bring one recurring bottleneck. We’ll discuss what it holds up, what you’ve already tried, and whether a simpler fix or a custom build makes sense.</p><p class="book-facts"><span>Free</span><span>30 minutes</span><span>Remote call</span></p></div>
+<div class="bookhero__grid"><div><span class="kicker">The AI Opportunity Assessment</span><h1 class="h2 mt-s">Is this workflow <span class="accent-tx">worth fixing?</span></h1><p class="lead mt-s" id="bookPurpose">Bring one recurring bottleneck. We’ll discuss what it holds up, what you’ve already tried, and whether a simpler fix or a custom build makes sense.</p><p class="book-facts"><span>Free</span><span>30 minutes</span><span>Remote call</span></p></div>
 <div class="book-advisor"><p class="tick-lbl">Accountable for the work</p>          <div class="advisor">
             <picture>
               <source type="image/webp" srcset="/images/christopher-myers-hedcut-sq.webp?v=3" />
@@ -551,9 +551,14 @@
   </div>
 </footer>
 
-<script src="/js/analytics.js?v=12"></script>
+<script src="/js/analytics.js?v=13"></script>
 <!-- ============ FORM SUBMIT ============ -->
 <script>
+function bookingProps(context) {
+  var props = { page: '/book/' };
+  return typeof window.mmFunnelProps === 'function' ? window.mmFunnelProps(props, context) : props;
+}
+
 (function(){
   var form = document.getElementById('assessForm');
   if(!form) return;
@@ -620,6 +625,10 @@
     var offer = label(OFFERS, (qp.get('offer') || '').trim().toLowerCase());
     var paymentTopic = offer === OFFERS.payments ? label(OFFERS, (qp.get('service') || '').trim().toLowerCase()) : '';
     if (paymentTopic === OFFERS.payments) paymentTopic = '';
+    var setupCheck = (paymentTopic || offer) === OFFERS['sales-follow-up'] && qp.get('intent') === 'setup';
+    if (setupCheck) {
+      document.getElementById('bookPurpose').textContent = 'Tell us where you keep open estimates. We’ll check whether Sales Follow-Up can work with your software before you decide. No purchase required.';
+    }
     var svc = offer || label(SVC, (qp.get('service') || '').trim().toLowerCase());
     var indKey = (qp.get('industry') || '').trim().toLowerCase();
     var ind = label(IND, indKey);
@@ -637,6 +646,7 @@
     var parts = [];
     if (svc) parts.push('Service: ' + svc);
     if (paymentTopic) parts.push('Project: ' + paymentTopic);
+    if (setupCheck) parts.push('Software compatibility check');
     if (ind) parts.push('Industry: ' + ind);
     if (team > 0) parts.push('Team: ~' + team + ' (from ROI calculator)');
     if (phase) parts.push('AI-Ready Score phase: ' + phase);
@@ -646,6 +656,8 @@
     // The human-readable version of the same context, shown on the form card.
     var shown = [];
     if (svc) shown.push(svc);
+    if (paymentTopic) shown.push(paymentTopic);
+    if (setupCheck) shown.push('software compatibility check');
     if (ind) shown.push(ind);
     if (team > 0) shown.push('~' + team + ' people');
     if (phase) shown.push(phase + ' phase');
@@ -677,7 +689,8 @@
     var calQ = document.getElementById('cal-workflows');
     if (calQ) {
       var sentence = '';
-      if (paymentTopic) sentence = 'Can we pay for ' + paymentTopic + ' in stages?';
+      if (setupCheck) sentence = 'Will Sales Follow-Up work with our software?' + (paymentTopic ? ' Can we pay in stages?' : '');
+      else if (paymentTopic) sentence = 'Can we pay for ' + paymentTopic + ' in stages?';
       else if (offer) sentence = offer === OFFERS.payments ? 'Can we pay in stages?' : 'I’d like to discuss ' + offer + '.';
       else if (phase) sentence = 'Took the AI-Ready Score: ' + phase + ' phase.';
       else if (ind && team) sentence = 'Ran the calculator: ' + label(IND_PROSE, indKey) + ', ~' + team + ' people.';
@@ -784,6 +797,10 @@
     if (typeof window.mmIntakeContext === 'function') {
       var context = window.mmIntakeContext();
       if (Object.keys(context).length) payload.context = context;
+    } else if (setupCheck) {
+      // Analytics may be blocked. Retain the public question on this request.
+      payload.context = { offer: 'sales-follow-up', intent: 'setup' };
+      if (paymentTopic) payload.context.payments = true;
     }
 
     submitting = true;
@@ -811,7 +828,9 @@
     })
     .catch(function(err){
       submitting = false;
-      if(typeof window.plausible === 'function') window.plausible('booking_form_failed', { props: { page: '/book/' } });
+      try {
+        if(typeof window.plausible === 'function') window.plausible('booking_form_failed', { props: bookingProps(payload.context) });
+      } catch (_) { /* measurement must not prevent a retry */ }
       submitBtn.disabled = false;
       submitBtn.innerHTML = origLabel;
       showFormError(err.message || 'We couldn’t submit that just now. Please try again.');
@@ -844,7 +863,9 @@
     window.uetq = window.uetq || [];
     window.uetq.push('event', 'submit_lead_form', { event_category: 'lead', event_label: '/book/' });
     if(typeof window.plausible === 'function'){
-      window.plausible('booking_form_submitted', { props: { page: '/book/' }, callback: go });
+      try {
+        window.plausible('booking_form_submitted', { props: bookingProps(payload.context), callback: go });
+      } catch (_) { go(); return; }
       setTimeout(go, 400); // never let a blocked beacon hold the redirect
     } else {
       go();
@@ -986,7 +1007,7 @@
     a.href = direct.toString();
     a.addEventListener('click', function(){
       try {
-        if(typeof window.plausible === 'function') window.plausible('calendly_external_click', {props:{page:'/book/'}});
+        if(typeof window.plausible === 'function') window.plausible('calendly_external_click', {props:bookingProps()});
       } catch (_) { /* allow the link to open even if measurement fails */ }
     });
   });
@@ -1032,7 +1053,7 @@
       // renders a booking UI.
       if(loadedFired) return;
       loadedFired = true;
-      if(typeof window.plausible === 'function') window.plausible('calendly_loaded', { props: { page: '/book/' } });
+      if(typeof window.plausible === 'function') window.plausible('calendly_loaded', { props: bookingProps() });
     });
     if(iframe){ mount.replaceChild(f, iframe); } else { mount.appendChild(f); }
     iframe = f;
@@ -1119,7 +1140,7 @@
     if(FUNNEL[evt] && !funnelFired[evt]){
       funnelFired[evt] = true;
       if(typeof window.plausible === 'function'){
-        window.plausible(FUNNEL[evt], { props: { page: '/book/' } });
+        window.plausible(FUNNEL[evt], { props: bookingProps() });
       }
     }
 
@@ -1158,7 +1179,9 @@
       // form path uses, flagged so it can drop the "we'll email you" framing.
       var toThanks = function(){ window.location.assign('/book/thanks/?via=calendly'); };
       if(typeof window.plausible === 'function'){
-        window.plausible('calendly_booked', { props: { page: '/book/' }, callback: toThanks });
+        try {
+          window.plausible('calendly_booked', { props: bookingProps(), callback: toThanks });
+        } catch (_) { toThanks(); return; }
         setTimeout(toThanks, 1200); // never strand them if the beacon stalls
       } else {
         toThanks();

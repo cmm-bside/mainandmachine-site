@@ -104,7 +104,7 @@ function industryStrip(slug) {
         <span class="kicker">Five sectors</span>
         <h2 class="h2 mt-s">What we build for ${esc(h.city)} operators, by sector.</h2>
       </div>
-      <p>The same four SKUs and the same published prices in every one. What changes is the first workflow worth automating.</p>
+      <p>Prices are the same across industries. The first task worth fixing depends on how your team works.</p>
     </div>
     <ul class="cxi__grid">
 ${items}

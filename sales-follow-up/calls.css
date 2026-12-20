@@ -1,0 +1,56 @@
+/* Contractor landing page. Keep the job sheet usable at phone size. */
+.callback-page .wrap { max-width:1230px; }
+.callback-page .ticker { display:none; }
+.callback-page main { --line:#d8cbb8; --muted:var(--muted-on-light); background:#f0ebe2; color:var(--ink); }
+.callback-page .crumb { margin:0; padding-top:18px; font-size:13px; }
+.callback-page .wf-service { border:none; padding:22px 0 38px; }
+.callback-page .wf-next .wf-cta { margin:20px 0 8px; }
+#main #sales-follow-up-title span { display:block; }
+#main .call-byline { font-size:15px; line-height:1.5; color:var(--muted); }
+.call-row { padding:clamp(42px,5.5vw,80px) 0; border-top:1px solid var(--line); scroll-margin-top:68px; }
+.call-columns { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1fr); gap:32px clamp(32px,5vw,70px); }
+.call-row .kicker { color:var(--accent-text); font:700 12px/1.5 var(--mono); letter-spacing:.06em; }
+.call-row h2 { font:780 clamp(32px,3.4vw,47px)/1.05 var(--sans); letter-spacing:-.046em; text-wrap:balance; margin:14px 0 22px; }
+.call-row h3 { font:730 clamp(21px,1.85vw,26px)/1.16 var(--sans); letter-spacing:-.025em; margin:0 0 9px; text-wrap:balance; }
+.call-row p { color:var(--muted); margin:0 0 18px; font:430 clamp(17px,1.42vw,19px)/1.52 var(--sans); }
+.call-row .fine { font:450 15px/1.5 var(--sans); margin:13px 0; }
+.call-row :is(a:not(.btn),strong) { font-weight:690; color:var(--ink); }
+.call-row a:not(.btn) { text-decoration:underline; text-decoration-color:var(--rule-strong); text-underline-offset:4px; }
+.call-row a:not(.btn):hover { color:var(--accent-text); }
+.call-row .call-download { padding:13px 15px; display:inline-flex; gap:10px; align-items:center; border:1px solid var(--ink); margin-top:6px; text-decoration:none!important; }
+.call-download span { color:var(--accent-text); font-size:21px; }
+.call-download small { font:600 11px var(--mono); text-transform:uppercase; color:var(--muted); }
+.checklist,.call-record { background:var(--paper-card); border:1px solid var(--line); padding:clamp(20px,2.5vw,36px); align-self:start; box-shadow:5px 5px var(--paper-tan); }
+.checklist details { border-top:1px solid var(--line); }
+.checklist details:last-of-type { border-bottom:1px solid var(--line); }
+.checklist details p,.call-record p { font-size:17px; }
+.checklist summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block:14px; font:690 18px/1.28 var(--sans); }
+.checklist summary::-webkit-details-marker { display:none; }
+.checklist summary::after { content:'+'; color:var(--accent-text); font:700 22px/1 var(--mono); }
+.checklist details[open] summary::after { transform:none; content:'−'; }
+.call-test { list-style:none; margin:0 0 23px; padding:0; counter-reset:step; }
+.call-test li { counter-increment:step; position:relative; padding-left:52px; }
+.call-test li::before { content:counter(step,decimal-leading-zero); position:absolute; left:0; top:0; font:700 16px/1.6 var(--mono); color:var(--accent-text); }
+.call-test p { font-size:17px; }
+.call-record { background:var(--ink); color:var(--paper-card); }
+.call-record :is(p,a:not(.btn),.kicker) { color:var(--paper); }
+.call-record h3 { color:inherit; margin:24px 0 16px; font-size:clamp(25px,2.2vw,32px); }
+.call-record a:not(.btn) { text-decoration-color:currentColor; }
+.call-record a:not(.btn):hover { color:white; }
+@media(max-width:930px) {
+  .call-columns { grid-template-columns:minmax(0,1fr); max-width:670px!important; }
+  .callback-page .crumb { max-width:670px; margin-inline:auto; }
+  .callback-page .wf-service { padding-block:20px; }
+  .callback-page .wf-next .wf-cta { margin:14px 0 3px; }
+}
+@media(max-width:600px) {
+  .callback-page .crumb { position:absolute; clip-path:inset(50%); height:1px; overflow:hidden; padding:0; }
+  .callback-page .crumb:focus-within { position:static; clip-path:none; height:auto; }
+  .callback-page .wf-service .wf-grid { gap:17px; }
+  #main .wf-copy #sales-follow-up-title { margin:12px 0; font-size:clamp(30px,9.15vw,44px); }
+  #main .wf-copy .wf-lead { font-size:16px; }
+  #main .wf-offer .btn { letter-spacing:0; padding-inline:10px; font-size:12px; gap:6px; }
+  #main .wf-offer { z-index:4; }
+  .call-test li { padding-left:36px; }
+  .call-row .call-download { gap:7px; padding-inline:10px; }
+}

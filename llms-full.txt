@@ -1,5 +1,5 @@
 # Main & Machine — llms-full.txt
-# The complete visible text of the 21 most important pages on
+# The complete visible text of the 22 most important pages on
 # https://www.mainandmachine.com/ , concatenated with page delimiters.
 # The condensed fact sheet lives at https://www.mainandmachine.com/llms.txt
 # Canonical business facts: AI consulting & implementation for small and mid-size business (5–100 employees, $1M–$50M revenue).
@@ -8,28 +8,27 @@
 ========================================================================
 PAGE: AI Implementation for Small Business | Main & Machine
 URL: https://www.mainandmachine.com/
-SUMMARY: AI and automation built into your existing business tools. Prepare paperwork, draft replies, and keep people in control. Start with a free plan.
+SUMMARY: Help your team follow up on estimates, revise quotes and finish field reports in the tools you already use. Get a free written plan within 24 hours.
 ========================================================================
 
 AI & automation for small businesses
 
-# We automate the work your team keeps repeating.
+# Keep jobs moving when someone’s out of the office.
 
-We build tools that flag overdue calls, revise estimates and draft field reports for your team to review.
+We set up the software your team already uses so a coworker can return a promised call, revise an estimate or finish a field report.
 
 [Get my free plan](/plan/)
 [See a sample plan](/plan/sample/?offer=sales-follow-up)
 
-Christopher Myers reviews your plan.
-By email within 24 hours. No call or purchase required.
+Christopher Myers emails you a first step within 24 hours. If you can fix it yourself, he’ll tell you how.
 
 [Watch our founder on ASU News · 1:52](#asu-home)
 
 Sales Follow-Up · Invented example Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.
 
-[See what’s included ↓](/services/#sales-follow-up)
+[See what’s included ↓](/sales-follow-up/)
 
-[One-time setup Sales Follow-Up $2,000](/services/#sales-follow-up)
+[One-time setup Sales Follow-Up $2,000](/sales-follow-up/)
 [Custom build · 4 to 12 weeks Implementation Sprint $12,000–$45,000](/pricing/)
 
 How it works
@@ -40,7 +39,8 @@ Start with a job your team handles every week. Try the example, then see how it 
 
 ### Sales Follow-Up
 
-Your software flags an overdue estimate. Your team decides who calls and when.
+One shared list shows the office which customers are waiting. Your staff makes the calls.
+[Try it with five estimates →](/sales-follow-up/#software)
 
 ### Estimate Assistant
 
@@ -56,9 +56,9 @@ Featured in ASU News Film · 1:52
 
 ASU News · November 23, 2026
 
-## Practical AI, featured in ASU News.
+## Inside an Arizona collector car shop.
 
-ASU News follows Main & Machine’s work with Arizona small businesses, from a classic car shop to a local restaurant.
+In Tempe, mechanics need a way to find rare parts. ASU News followed our team as we explored that problem with the shop. Our founder also teaches at ASU.
 
 [Explore the story](/work/#asu-news)[Read ASU’s article](https://news.asu.edu/20261123-business-and-entrepreneurship-students-help-small-businesses-explore-how-ai-can-improve)
 
@@ -114,7 +114,10 @@ Built and operating at B:Side Capital
 ## Loan paperwork prepared. Lending decisions stay human.
 
 We built MARCUS for B:Side Capital, a regulated lender led by our founder. It assembles SBA 504 loan packages from source records for staff review.
-The transferable idea: bring scattered information into work a person can check and use.
+When a fee invoice goes overdue, MARCUS drafts a follow-up for a person to review.
+
+B:Side Capital reported that fee invoices took 9 fewer days to collect on average during June–August 2026. Christopher Myers leads both organizations.
+
 [Walk through the deployment](/work/marcus/)
 
 Delivered : Document preparation inside an operating lender
@@ -131,7 +134,7 @@ When the investment fits
 
 A build makes sense when the cost of delays or rework justifies it and your current tools can’t solve the problem.
 Count the time it takes to check and correct the work. If you save an hour, what will your team do with it?
-If your sales software already tracks open estimates, our [Sales Follow-Up setup](/services/#sales-follow-up) gives the team a daily call list for $2,000 .
+If your sales software already tracks open estimates, our [Sales Follow-Up setup](/sales-follow-up/) gives the team a daily call list for $2,000 .
 [See how paying in stages works](/pricing/#payments)
 
 Implementation Sprint $12,000–$45,000
@@ -167,6 +170,130 @@ Before spending more : Track checking time and incorrect reminders for one week.
 Illustrative advice, not a client result. Your plan addresses the task you describe.
 
 ========================================================================
+PAGE: Sales Follow-Up for Contractors | Main & Machine
+URL: https://www.mainandmachine.com/sales-follow-up/
+SUMMARY: See which estimates need a call when your estimator is out. Try a free call list. We can set it up in your existing software for $2,000 after a fit check.
+========================================================================
+
+- [Main & Machine](/)
+
+- Sales Follow-Up
+
+Sales Follow-Up for contractors
+
+# Which estimates need a call today?
+
+Your estimator’s out. We set up one list in your software so the office knows who owes each customer a call and when.
+
+Sales Follow-Up · Invented example Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.
+
+[See what’s included ↓](#sales-follow-up-scope)
+
+Tell Christopher Myers where you keep estimates. Within 24 hours he’ll email you a free plan. If a saved view will do, he’ll say so.
+
+[Get my free plan](/plan/?offer=sales-follow-up)
+[Read a sample plan →](/plan/sample/?offer=sales-follow-up)
+
+No meeting or purchase required. [Try the free Excel list ↓](#software)
+
+Setup if you hire us $2,000
+
+One list and an overdue flag in your software.
+We test ten estimates and train your office.
+
+[Free software check](/plan/?offer=sales-follow-up&intent=setup)
+
+Before you spend anything
+
+## Try five estimates with the person covering the phones.
+
+Ask them to find the next caller and due date on each estimate without texting the estimator. Can they see overdue calls and change the date after speaking to a customer?
+
+If they can, keep what you have. If dates are missing, start by agreeing who records the next call when an estimate goes out.
+
+[Download the call list Excel](/sales-follow-up/callback-check.xlsx)
+Find the overdue call in ten practice estimates, then try the blank sheet with your team. No signup. Your entries stay in your file.
+
+### Where do you keep estimates?
+
+Start here. We’ll check your subscription, permissions and reminder settings before agreeing to a setup.
+
+Jobber
+[Quote reminders](https://help.getjobber.com/en/articles/quote-approvals/) go to the person who created the quote. Ask the backup to find the reminder on their own schedule. If only the estimator can see it, check shared access first.
+
+Housecall Pro
+Open the [Pipeline Estimates board](https://help.housecallpro.com/en/articles/6185127-getting-started-with-pipeline) if you have it. Look for a date someone promised to call, which can be different from the day the estimate went out. Check whether the office can flag a late call.
+
+Excel or Google Sheets
+Try the free workbook. Put one person and one deadline on each open call. Give the backup permission to update it and check the list together. If that solves it, you’re done.
+
+Paper, inboxes or another system
+Pick one place both people can see. For a paper file, try writing the next call on a shared calendar. If your tools can’t support a shared list and overdue rule, we’ll explain what’s missing before you spend anything.
+
+These are places to check. The features available in your account determine whether we can do the setup.
+
+[Check my software for free →](/plan/?offer=sales-follow-up&intent=setup)
+
+If you want us to set it up
+
+## What the $2,000 covers
+
+We confirm the software, agree on timing and put the scope in writing before you commit. Your office makes the calls. Nothing goes out automatically.
+
+You can ask to pay $1,000 when we start and $1,000 after we review ten leads together and finish training. [See payment terms](/pricing/?offer=sales-follow-up#payments).
+
+Run it yourself or pay $500 a month for us to check and repair the list and rule. Software and usage stay on your own accounts. We [quote custom code and new connections separately](/services/builds/instant-lead-response/).
+
+-
+
+### Build one shared list
+
+In the system you use today, each open call has an owner and a due date. One rule flags missed deadlines.
+
+-
+
+### Test ten recent estimates
+
+With the estimator out of the exercise, the backup should find the caller and deadline on every open item. We check an overdue call together and resolve any gaps before handoff.
+
+-
+
+### Let the office run it
+
+During training, the backup logs a call, changes a deadline and closes an estimate. A closed job should drop off the call list.
+
+[Check my setup for free](/plan/?offer=sales-follow-up&intent=setup)
+No payment or customer records needed to start.
+
+Who does the work
+
+## Meet the team behind the list.
+
+Christopher Myers scopes the work and signs off. Our team sets it up with your office. We work with businesses in [Denver](/denver/) and [Phoenix](/phoenix/) and remotely across the U.S.
+
+ASU News followed our team into a collector car shop in Tempe to explore how mechanics find rare parts. Christopher also teaches at ASU.
+
+[Watch the ASU News film · 1:52 →](/#asu-home)
+
+A separate project in production
+
+### From an overdue invoice to a draft for staff review
+
+At B:Side Capital, MARCUS drafts a follow-up when an invoice goes overdue. Staff decide what to send.
+
+B:Side Capital reported that fee invoices took 9 fewer days to collect on average during June–August 2026. Christopher Myers leads both organizations.
+
+The [lender’s report](/work/marcus/results/#accounting-preparation) covers MARCUS. We used invented jobs to demonstrate the contractor setup.
+
+Free written recommendation
+
+## Where would your office look first?
+
+Tell us where your estimates live and what happens when someone’s out. Within 24 hours we’ll email you the first change we’d try.
+
+[Get my free plan](/plan/?offer=sales-follow-up)[Talk it through in 30 minutes →](/book/?offer=sales-follow-up)
+
+========================================================================
 PAGE: Free Workflow Plan in 24 Hours | Main & Machine
 URL: https://www.mainandmachine.com/plan/
 SUMMARY: Tell us where work gets stuck. Get a free recommendation reviewed by Christopher Myers and emailed within 24 hours. No call or purchase required.
@@ -180,6 +307,8 @@ Describe one recurring task and the tools involved. We’ll email a practical fi
 
 Free. Reviewed by Christopher Myers.
 No call or purchase required.
+
+[Considering the $2,000 setup? Check your software first →](/plan/?offer=sales-follow-up&intent=setup)
 
 [Return to the example](/services/)
 
@@ -385,7 +514,7 @@ Sales Follow-Up
 
 When your estimator is out, the office still needs to know who’s waiting. We set up one shared call list in your sales software.
 
-Start with a free written recommendation.
+[Check software and try the free spreadsheet →](/sales-follow-up/)
 
 Sales Follow-Up · Invented example Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.
 
@@ -399,8 +528,8 @@ Christopher Myers reviews your request and emails a written recommendation withi
 
 Setup if you hire us $2,000
 
-Start with one written recommendation.
-The plan is free.
+Already considering setup?
+[Check my software for free →](/plan/?offer=sales-follow-up&intent=setup)
 
 [Get my free plan](/plan/?offer=sales-follow-up)
 
@@ -414,7 +543,7 @@ We check compatibility before you commit. In one existing system, we configure a
 
 Run it yourself or choose $500 a month for us to check and repair the list and rule. You pay software and usage costs through your own accounts. We [quote new connections and custom code separately](/services/builds/instant-lead-response/).
 
-[Get my free plan →](/plan/?offer=sales-follow-up)[Discuss sales follow-up](/book/?offer=sales-follow-up) [See payment examples](/pricing/?offer=sales-follow-up#payments)
+[Request a free setup check →](/plan/?offer=sales-follow-up&intent=setup)[See software requirements](/sales-follow-up/#software)[Discuss sales follow-up](/book/?offer=sales-follow-up) [See payment examples](/pricing/?offer=sales-follow-up#payments)
 
 Estimate Assistant
 
@@ -1018,13 +1147,13 @@ Pricing
 For $2,000 , we set up a shared call list so the office can cover for an estimator who’s out. We check that your software supports it before you commit.
 
 [Get my free plan](/plan/?offer=sales-follow-up)
-[See the Sales Follow-Up setup](/services/#sales-follow-up)
+[See the Sales Follow-Up setup](/sales-follow-up/)
 
 Project What you get Project price
 
 ## Sales Follow-Up One-time setup
 
-Your list shows who owes each customer a call. One rule flags overdue calls. We test the list against ten recent leads and train your team.
+Your list shows who owes each customer a call. One rule flags overdue calls. We test the list against ten recent leads and train your team. [Check my software for free →](/plan/?offer=sales-follow-up&intent=setup)
 
 $2,000
 
@@ -1132,7 +1261,7 @@ Optional · one existing sales system
 
 - Keep the overdue rule working
 
-[View the setup scope](/services/#sales-follow-up)
+[View the setup scope](/sales-follow-up/#sales-follow-up-scope)
 You can maintain the list yourself. New integrations and custom development require a separate quote.
 
 For custom workflows
@@ -2323,7 +2452,7 @@ The build catalog
 
 # Start where the work gets stuck.
 
-A waiting inquiry, a missing document, or the same record entered twice: start with a recurring problem your team can describe. This catalog covers custom work. If all you need is a daily list in your current sales system, see [Sales Follow-Up](/services/#sales-follow-up).
+A waiting inquiry, a missing document, or the same record entered twice: start with a recurring problem your team can describe. This catalog covers custom work. If the office just needs to see which estimates are due for a call, try the [Sales Follow-Up call list](/sales-follow-up/).
 
 [Get my free plan →](/plan/)
 [Prefer to talk? Book a free call →](/book/)
@@ -2899,7 +3028,7 @@ Five sectors
 
 ## What we build for Denver operators, by sector.
 
-The same four SKUs and the same published prices in every one. What changes is the first workflow worth automating.
+Prices are the same across industries. The first task worth fixing depends on how your team works.
 
 -
 
@@ -2929,7 +3058,7 @@ Practices and clinics across the metro carry scheduling, intake and coding on st
 
 ### Construction & trades in Denver
 
-This is the most common first build we scope on the Front Range. Pay applications assembled on the cycle, lien waivers tracked across every tier of sub, and Colorado prevailing-wage and certified-payroll records built from the same source data rather than rebuilt by hand.
+If your estimator is walking a site in Lakewood, can the office tell which contractors are waiting for a call? Try the [shared call list for estimates](/sales-follow-up/). Larger projects can connect field records to pay applications and lien waivers.
 
 [Construction & trades → what we build →](/industries/construction/)
 
@@ -3149,7 +3278,7 @@ Five sectors
 
 ## What we build for Phoenix operators, by sector.
 
-The same four SKUs and the same published prices in every one. What changes is the first workflow worth automating.
+Prices are the same across industries. The first task worth fixing depends on how your team works.
 
 -
 
@@ -3179,7 +3308,7 @@ The Valley's population growth shows up first in medical and dental practices: n
 
 ### Construction & trades in Phoenix
 
-Arizona's preliminary-notice window is twenty days, which is tighter than most states and is the reason contractors call. The twenty-day notice, pay applications, waivers per tier and certified payroll all assembled from one source, with a person signing everything.
+A homeowner in Mesa asks for a revised quote while your estimator is out on a job. How does the office know who promised to call back? See how [Sales Follow-Up for contractors](/sales-follow-up/) works in one sales system.
 
 [Construction & trades → what we build →](/industries/construction/)
 
@@ -3279,7 +3408,7 @@ Our range $2,000–$45,000
 
 There is no useful single rate for advice, a working automation, and a whole back office. Price the deliverable first. At Main & Machine, an [AI Readiness Audit](/services/ai-readiness-audit/) is $3,500–$8,500 over 2 to 4 weeks; an [AI Implementation Sprint](/services/ai-implementation/) is $12,000–$45,000 over 4 to 12 weeks. We agree the scope and quote a fixed price in writing before work begins.
 
-If your sales software already has the features you need, our [Sales Follow-Up setup](/services/#sales-follow-up) costs $2,000 for one system. You can also [ask to pay in stages](/pricing/#payments). Compare the full price and what you’ll get to review before each payment.
+If your sales software already has the features you need, our [Sales Follow-Up setup](/sales-follow-up/) costs $2,000 for one system. You can also [ask to pay in stages](/pricing/#payments). Compare the full price and what you’ll get to review before each payment.
 
 ## How should you compare an hourly quote with a fixed price?
 

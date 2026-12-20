@@ -83,6 +83,7 @@ export const SITEMAP_PATH = path.join(ROOT, "sitemap.xml");
 // Static routes that exist outside the blog pipeline (for the sitemap).
 export const STATIC_ROUTES = [
 	"/",
+	"/sales-follow-up/",
 	"/plan/",
 	"/plan/sample/",
 	"/book/",

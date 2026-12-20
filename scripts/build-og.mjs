@@ -18,6 +18,7 @@ import os from "node:os";
 import { pathToFileURL } from "node:url";
 import { ROOT, STATIC_ROUTES, COMPANY } from "./lib/config.mjs";
 import { MARCUS } from "../src/data/proof.mjs";
+import { projectPrices } from "./lib/fact-values.mjs";
 
 const OUT_DIR = path.join(ROOT, "images", "og");
 const FORCE = process.argv.includes("--force");
@@ -59,8 +60,8 @@ const price = (key) => COMPANY.services.find((s) => s.key === key).price;
 const EXPLICIT = {
   "/": {
     kicker: "AI & automation for small businesses",
-    title: "We automate the admin work your team keeps repeating.",
-    subline: "Built into your existing tools. Your team stays in control.",
+    title: "Keep jobs moving when someone’s out of the office.",
+    subline: "Follow up on estimates and finish field reports in your own tools.",
     footer: `Start with a free workflow plan · ${COMPANY.domain}`,
   },
   "/pricing/": {
@@ -124,6 +125,12 @@ const EXPLICIT = {
     footer: MARCUS.signedOff
       ? `Reported period: ${MARCUS.measurementWindow} · ${COMPANY.domain}`
       : `Workflow and methodology · ${COMPANY.domain}`,
+  },
+  "/sales-follow-up/": {
+    kicker: "Sales Follow-Up for contractors",
+    title: "Which estimates need a call today?",
+    subline: "One shared call list in your existing sales software.",
+    footer: `${projectPrices(COMPANY).setup} one-time setup · ${COMPANY.domain}/sales-follow-up`,
   },
   "/plan/": {
     kicker: "Free workflow recommendation",

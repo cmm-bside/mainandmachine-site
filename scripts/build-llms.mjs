@@ -102,8 +102,10 @@ before work begins.
 - The Full Back Office: from $95,000 — a MARCUS-class, multi-department
   build. Four taken per year.
 - Audit-to-sprint credit: ${COMPANY.rollover}
-- [Sales Follow-Up](/services/#sales-follow-up): ${project.setup} to configure one existing
-  sales system. Optional care for the list and its rule is ${project["setup-care"]}/month. New integrations are separate.
+- [Sales Follow-Up for contractors](/sales-follow-up/): ${project.setup} for a shared
+  call list and one overdue rule in an existing sales system that supports them.
+  Your team makes the calls. Optional care costs ${project["setup-care"]}/month.
+  Custom code and new integrations are separate.
 - Example sprint budgets include [Estimate Assistant](/services/#estimate-assistant)
   at ${project.estimate} and [Field Report Assistant](/services/#field-report-assistant)
   at ${project["field-report"]}. The written scope determines the price.
@@ -226,6 +228,7 @@ before work begins.
 // ---------------------------------------------------------------------------
 const FULL_PAGES = [
   "/",
+  "/sales-follow-up/",
   "/plan/",
   "/plan/sample/",
   "/services/",

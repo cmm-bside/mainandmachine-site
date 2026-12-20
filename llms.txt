@@ -60,8 +60,10 @@ before work begins.
 - The Full Back Office: from $95,000 — a MARCUS-class, multi-department
   build. Four taken per year.
 - Audit-to-sprint credit: Your audit fee can be credited toward a sprint signed within 60 days, up to 25% of the sprint price.
-- [Sales Follow-Up](/services/#sales-follow-up): $2,000 to configure one existing
-  sales system. Optional care for the list and its rule is $500/month. New integrations are separate.
+- [Sales Follow-Up for contractors](/sales-follow-up/): $2,000 for a shared
+  call list and one overdue rule in an existing sales system that supports them.
+  Your team makes the calls. Optional care costs $500/month.
+  Custom code and new integrations are separate.
 - Example sprint budgets include [Estimate Assistant](/services/#estimate-assistant)
   at $12,000–$20,000 and [Field Report Assistant](/services/#field-report-assistant)
   at $12,000–$25,000. The written scope determines the price.

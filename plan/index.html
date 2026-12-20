@@ -262,6 +262,53 @@
 #plan-payment:not([hidden]) { display: flex; gap: 10px; align-items: center; font-size: 15px; line-height: 1.45; min-height: 44px; cursor: pointer; }
 #plan-payment input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
 #plan-summary-tools { overflow-wrap: anywhere; }
+.sales-plan .plan-entry { padding-block: clamp(24px,4vw,60px); }
+.sales-plan .plan-entry__intro h1 { max-width: 16ch; }
+.sales-plan .plan-form-card { min-width: 0; padding: clamp(16px,2.2vw,30px); }
+.sales-plan .plan-progress { padding-bottom: 14px; margin-bottom: 16px; }
+.sales-plan .plan-next { margin-top: 8px; }
+.sales-plan .plan-answers__grid { align-items: start; }
+.sales-plan #plan-step-title-2, .sales-plan .sales-choice { scroll-margin-top: 110px; }
+#sales-options, .sales-choice { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.sales-choice { margin-bottom: 20px; }
+.sales-choice legend { padding: 0 0 10px; color: var(--ink); font: 650 16px/1.35 var(--sans); }
+.sales-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.sales-grid label { display: flex; gap: 8px; align-items: center; min-height: 46px; padding: 9px 10px; background: var(--paper-card); border: 1px solid var(--rule-strong); color: var(--ink); cursor: pointer; font: 500 15px/1.3 var(--sans); }
+.sales-grid input { appearance: auto; flex: none; margin: 0; width: 16px; height: 16px; accent-color: var(--accent-text); }
+.sales-grid label:hover { border-color: var(--ink); }
+.sales-grid label:has(input:checked) { background: var(--paper); border-color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent-text); }
+.sales-grid label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+#sales-options .plan-field { margin: 12px 0; }
+#sales-options .plan-field label { font-size: 15px; margin-bottom: 6px; }
+#sales-options .plan-field textarea { min-height: 76px; }
+#sales-options .plan-fine { margin: 8px 0; }
+.sales-plan .plan-summary { margin-block: 12px 18px; }
+.sales-plan .plan-summary p { margin-top: 4px; }
+.sales-plan #sales-summary-label { margin-top: 12px; }
+.sales-plan .plan-entry__promise { margin: 18px 0 0; }
+.sales-plan #plan-example { margin: 12px 0 0; }
+.sales-plan #plan-example .plan-fine { margin-top: 12px; }
+.sales-plan .plan-entry__sample { margin: 0; }
+.sales-plan #sales-switch { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font: 600 15px/1.5 var(--sans); }
+@media (max-width: 900px) {
+ .sales-plan .plan-entry { padding-top: 18px; }
+ .sales-plan .plan-entry__grid { gap: 0; grid-template-columns: minmax(0,1fr); }
+ .sales-plan .plan-entry__intro { display: contents; }
+ .sales-plan .plan-form-card { grid-row: 4; margin-top: 16px; }
+ .sales-plan .plan-entry__intro h1 { font-size: clamp(32px,8vw,44px); line-height: 1.08; margin: 8px 0 10px; max-width: none; }
+ .sales-plan .plan-entry__intro .lead { margin: 0; font-size: 16px; line-height: 1.4; }
+ .sales-plan .plan-form-actions { flex-wrap: wrap; }
+ .sales-plan .plan-form-actions .btn { white-space: normal; }
+}
+@media (max-width: 540px) {
+ .sales-plan .plan-form-card { padding: 14px; }
+ .sales-grid label { font-size: 14px; padding: 7px; gap: 6px; }
+ .sales-grid input { width: 14px; height: 14px; }
+ .sales-plan .plan-next { padding-inline: 12px; }
+}
+@media (max-width: 355px) {
+ .sales-grid { grid-template-columns: minmax(0,1fr); }
+}
 </style>
 </head>
 <body>
@@ -273,7 +320,8 @@
  <div class="plan-entry__intro">
   <span id="plan-topic" class="kicker">Free workflow plan</span><h1 id="plan-title">What does your team <span class="accent-tx">keep doing by hand?</span></h1>
   <p id="plan-purpose" class="lead">Describe one recurring task and the tools involved. We’ll email a practical first step within 24 hours, with the facts to check before spending more.</p>
-  <p class="plan-entry__promise">Free. Reviewed by Christopher Myers.<br>No call or purchase required.</p>
+  <p class="plan-entry__promise" id="plan-promise">Free. Reviewed by Christopher Myers.<br>No call or purchase required.</p>
+  <div id="sales-alternative" hidden><a id="sales-switch" href="/plan/?offer=sales-follow-up&amp;intent=setup" data-cta="plan-sales-switch">Considering the $2,000 setup? Check your software first →</a></div>
   <div id="plan-example" hidden><p class="plan-fine" id="plan-action" hidden></p><p class="plan-entry__sample"><a id="plan-return" href="/services/">Return to the example</a></p></div>
   <p class="plan-entry__sample"><a href="/plan/sample/" data-cta="plan-sample">See a sample plan <span aria-hidden="true">↗</span></a></p>
  </div>
@@ -283,26 +331,62 @@
    <ol class="plan-progress" aria-label="Request steps"><li id="plan-progress-1" aria-current="step"><span>1</span>Your task</li><li id="plan-progress-2"><span>2</span>Your details</li></ol>
    <div id="plan-step-1">
     <h2 id="plan-step-title-1" class="plan-visually-hidden" tabindex="-1">Your task</h2>
+    <fieldset id="sales-options" disabled hidden>
+      <legend class="plan-visually-hidden">Estimate follow-up</legend>
+      <fieldset class="sales-choice" aria-describedby="sales-problem-error">
+        <legend>Which problem would you like to fix?</legend>
+        <div class="sales-grid">
+          <label><input type="radio" name="sales-problem" value="out" required />The estimator is out.</label>
+          <label><input type="radio" name="sales-problem" value="change" />The quote has changed.</label>
+          <label><input type="radio" name="sales-problem" value="overdue" />We missed a call date.</label>
+          <label><input type="radio" name="sales-problem" value="owner" />Nobody owns the next call.</label>
+          <label><input type="radio" name="sales-problem" value="waiting" />The customer hasn’t replied.</label>
+          <label><input type="radio" name="sales-problem" value="other" />Something else</label>
+        </div>
+        <div class="plan-field" id="sales-problem-custom" hidden><label for="sales-problem-other">What happens with the estimate?</label><textarea id="sales-problem-other" rows="2" maxlength="1800" aria-describedby="sales-problem-error"></textarea></div>
+        <p class="plan-error" id="sales-problem-error" hidden></p>
+      </fieldset>
+      <fieldset class="sales-choice" aria-describedby="sales-method-error">
+        <legend>Where do you track open estimates?</legend>
+        <div class="sales-grid">
+          <label><input type="radio" name="sales-method" value="software" required />Sales software</label>
+          <label><input type="radio" name="sales-method" value="email" />Email</label>
+          <label><input type="radio" name="sales-method" value="spreadsheet" />Spreadsheet</label>
+          <label><input type="radio" name="sales-method" value="paper" />Paper</label>
+          <label><input type="radio" name="sales-method" value="calendar" />Calendar</label>
+          <label><input type="radio" name="sales-method" value="several" />Several places</label>
+          <label><input type="radio" name="sales-method" value="unsure" />Not sure</label>
+          <label><input type="radio" name="sales-method" value="other" />Other</label>
+        </div>
+        <div class="plan-field" id="sales-method-custom" hidden><label for="sales-method-other">Where do you keep them?</label><input type="text" id="sales-method-other" maxlength="600" aria-describedby="sales-method-error" /></div>
+        <div class="plan-field" id="sales-software-field" hidden><label for="sales-software">Which software? (optional)</label><input type="text" id="sales-software" maxlength="180" /></div>
+        <p class="plan-error" id="sales-method-error" hidden></p>
+      </fieldset>
+      <details class="plan-extra" id="sales-more"><summary>Add a detail <span>Optional</span></summary>
+        <div class="plan-field"><label for="sales-notes">What else would help us understand?</label><textarea id="sales-notes" maxlength="2000" rows="2" aria-describedby="sales-privacy"></textarea></div>
+      </details>
+      <p class="plan-fine" id="sales-privacy" hidden>Please leave out passwords and sensitive customer information.</p>
+    </fieldset>
     <div class="plan-field"><label id="workflow-label" for="workflow">What happens, where does it get stuck, and what does it hold up?</label><textarea id="workflow" name="workflow" rows="4" required minlength="20" maxlength="4000" aria-describedby="workflow-hint workflow-error"></textarea><p class="plan-hint" id="workflow-hint">Example: “Our office manager opens supplier invoices, checks the records, and copies the details into accounting every week. Missing information holds up approval.”</p><p class="plan-error" id="workflow-error" hidden></p></div>
     <details id="plan-context" class="plan-extra"><summary>Add more context <span>Optional</span></summary><div class="plan-field"><label id="tools-label" for="tools">Which tools are involved?</label><input id="tools" name="tools" type="text" maxlength="600" aria-describedby="tools-hint tools-error"/><p class="plan-hint" id="tools-hint">For example: Outlook, QuickBooks, or a spreadsheet. In your task description, you can also add how often this happens and the time spent checking or correcting it.</p><p class="plan-error" id="tools-error" hidden></p></div></details>
     <label id="plan-payment" hidden><input type="checkbox" id="plan-payments" /> I have a question about paying in stages.</label>
-    <p class="plan-fine">Please leave out passwords and sensitive customer information.</p>
+    <p class="plan-fine" id="plan-reminder">Please leave out passwords and sensitive customer information.</p>
     <button class="btn btn--primary plan-next" id="plan-next" type="button">Next: where to send it <span class="arr" aria-hidden="true">→</span></button>
    </div>
    <div id="plan-step-2" hidden>
     <h2 id="plan-step-title-2" tabindex="-1">Where should we send your plan?</h2>
-    <div class="plan-summary"><span class="plan-eyebrow">Your task</span><p id="plan-summary-text"></p><p id="plan-summary-tools" hidden></p></div>
+    <div class="plan-summary"><span class="plan-eyebrow">Your task</span><p id="plan-summary-text"></p><span class="plan-eyebrow" id="sales-summary-label" hidden>Where you track estimates</span><p id="plan-summary-tools" hidden></p></div>
     <div class="plan-field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="name-error"/><p class="plan-error" id="name-error" hidden></p></div>
     <div class="plan-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="email-error"/><p class="plan-error" id="email-error" hidden></p></div>
     <div class="plan-field"><label for="company">Business name</label><input id="company" name="company" autocomplete="organization" required minlength="2" maxlength="160" aria-describedby="company-error"/><p class="plan-error" id="company-error" hidden></p></div>
-    <p class="plan-fine">We’ll use these details to prepare and email your plan. No marketing signup. <a href="/privacy/">Privacy policy</a>.</p>
+    <p class="plan-fine"><span id="plan-use">We’ll use these details to prepare and email your plan.</span> No marketing signup. <a href="/privacy/">Privacy policy</a>.</p>
     <div class="plan-form-actions"><button class="plan-back" id="plan-back" type="button">← Back</button><button class="btn btn--primary" id="plan-submit" type="submit">Get my free plan <span class="arr" aria-hidden="true">→</span></button></div>
    </div>
    <div class="plan-notice" id="plan-status" role="status" aria-live="polite" tabindex="-1" hidden></div><p id="plan-error-contact" class="plan-fine" hidden>Need a hand? Email <a href="mailto:cmyers@mainandmachine.com">cmyers@mainandmachine.com</a>.</p>
   </form>
  </div>
 </div></section>
-<section class="section paper-2 plan-answers" aria-labelledby="plan-faq-title"><div class="wrap plan-answers__grid"><div><span class="kicker">What happens next</span><h2 id="plan-faq-title">A useful first step.<br>Yours to keep.</h2><p>The recommendation may be to change the process, use a feature you already pay for, or investigate a custom workflow. Use it yourself or ask us to help.</p><p class="plan-review-credit"><a href="/about/">Christopher Myers</a><br>Founder, Main &amp; Machine</p></div><div class="plan-faq">
+<section class="section paper-2 plan-answers" aria-labelledby="plan-faq-title"><div class="wrap plan-answers__grid"><div><span class="kicker">What happens next</span><h2 id="plan-faq-title">A useful first step.<br>Yours to keep.</h2><p id="plan-handoff">The recommendation may be to change the process, use a feature you already pay for, or investigate a custom workflow. Use it yourself or ask us to help.</p><p class="plan-review-credit"><a href="/about/">Christopher Myers</a><br>Founder, Main &amp; Machine</p></div><div class="plan-faq">
  <details><summary>What will I get?</summary><p>A short recommendation for the task you describe: what to fix first, a practical step or template, and the assumptions still to check. We may recommend a simpler process or a tool you already have. <a href="/plan/sample/" data-cta="plan-faq-sample">See a sample plan</a>.</p></details>
  <details><summary>Is it really free?</summary><p>Yes. Christopher Myers will review your request and we’ll email your plan within 24 hours. No call or purchase is required.</p></details>
  <details><summary>How is this different from a paid audit?</summary><p>The free plan is an initial recommendation on one task, based on what you share. We haven’t inspected your systems or validated savings. A <a href="/services/ai-readiness-audit/">paid AI Readiness Audit</a> investigates your operation, prioritizes opportunities, and develops an ROI model and build plan.</p></details>
@@ -318,7 +402,7 @@
 
 
 <script defer src="/js/nav.js?v=11"></script>
-<script defer src="/js/analytics.js?v=12"></script>
-<script defer src="/js/workflow-plan.js?v=5"></script>
+<script defer src="/js/analytics.js?v=13"></script>
+<script defer src="/js/workflow-plan.js?v=6"></script>
 </body>
 </html>

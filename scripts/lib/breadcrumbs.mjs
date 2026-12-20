@@ -58,6 +58,7 @@ export const CRUMB_LABELS = {
 	"/phoenix/": "Phoenix",
 	"/pricing/": "Pricing",
 	"/privacy/": "Privacy",
+	"/sales-follow-up/": "Sales Follow-Up",
 	"/security/": "Security & data handling",
 	"/services/": "Services",
 	"/terms/": "Terms",

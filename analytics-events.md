@@ -37,7 +37,7 @@ reason (it measures the stage-2 form on that page).
 
 **Calendly's payload is never forwarded.** `calendly.event_scheduled` carries
 invitee and event URIs — and on some plans the invitee's answers — and none of
-it reaches a prop; `calendly_booked` sends `{ page }` and nothing else. The URIs
+it reaches a prop. The static site sends the page and, on Sales Follow-Up routes, the fixed categories below. The URIs
 are stashed in `sessionStorage` for the advisor to match a booking by hand, and
 travel only to our own `/api` endpoint. `npm run test:funnel` asserts this by
 sending a payload stuffed with a name, an email and a free-text answer and
@@ -87,6 +87,39 @@ the pre-change `hero` bucket should be read as "hero + pre-footer + page hero".
 Read rates as: `score_completed / score_started` (tool completion),
 `calendly_booked / calendly_widget_viewed` (scheduler completion), `calendly_booked / unique visitors` (the number that matters).
 
+### Sales Follow-Up
+
+Use the pageview for arrivals at `/sales-follow-up/`. Add these custom goals
+to Plausible for the actions that can follow or precede an arrival.
+
+| Event | Props | What it measures |
+|---|---|---|
+| `sales_follow_up_click` | `page`, `location`, `lead_source` | An internal link to the sales page was activated. A direct landing can skip this event. |
+| `sales_demo_action` | `page`, `action`, `lead_source` | A sample edit button was activated. Count `call-logged`, `call-scheduled`, `estimate-won` and `estimate-lost` once each per document. Changing jobs, undo and reset do not count. All jobs are fictional. |
+| `callback_sheet_download` | `page`, `location`, `lead_source` | Click on the same-origin `/sales-follow-up/callback-check.xlsx` link. This cannot confirm file delivery or use. Keep separate from Plausible’s automatic file event to avoid double-counting. |
+
+For the Sales Follow-Up offer, `cta_plan_click`, `workflow_plan_*`,
+`cta_book_click`, the first-stage booking form and Calendly events also carry
+`offer=sales-follow-up`, `intent` and `lead_source`. A setup check uses
+`intent=setup` only with `offer=sales-follow-up` or
+`offer=payments&service=sales-follow-up`. The other event labels are `plan`
+and `assessment`. A setup check is a free software question. No order or
+payment is authorized. Link events describe the destination, so a visitor
+can switch intent on the plan form. Submit attempts and accepted requests
+use the frozen request context, including retries.
+
+`lead_source` uses the first tagged visit in this tab. In order of precedence,
+the categories are `revnu` (source Revnu), `email` (email medium), `paid`
+(cpc, ppc, paid or paid_social medium), `partner` (partner source or referral
+medium), `other` (another tagged visit) and `untagged`. Untagged visits can
+include blocked storage. These properties contain no raw campaign text,
+contact data, task description, selected form answer or reference number.
+None of these new engagement events fires an ad conversion.
+
+Compare `workflow_plan_started` → `workflow_plan_details` →
+`workflow_plan_submitted` by intent and source. Report accepted callbacks
+and scheduled calls separately. The same person can use both forms.
+
 ### Book interest
 
 `book_amazon_click` uses `data-book` and `data-book-placement` on the link.
@@ -129,7 +162,7 @@ unchanged: labels are constant strings or page paths, never a payload field.
 | Submit lead form | `submit_lead_form` | `booking_form_submitted` (`book/index.html`) | the fallback form's `ok` response, not the submit attempt |
 | Submit lead form | `submit_lead_form` | `calculator_emailed` (`js/analytics.js`) | `mm:estimate-accepted` after HTTP success and `ok: true` (/calculator/ + the ROI guide worksheet) |
 | Submit lead form | `submit_lead_form` | `score_report_requested` (Score app, `lib/analytics.ts`) | report request accepted by the API; not email delivery |
-| Submit lead form | `submit_lead_form` | `workflow_plan_submitted` (`js/workflow-plan.js`) | matching successful API receipt with `emailStatus: "queued"`; label is the constant `workflow_plan`, not a request field |
+| Submit lead form | `submit_lead_form` | `workflow_plan_submitted` (`js/workflow-plan.js`) | matching saved receipt, including delayed email, or legacy queued receipt. The label is always `workflow_plan` |
 | Book appointment | `book_appointment` | `calendly_booked` (Score app) | validated Calendly success message, once |
 
 Deliberately NOT conversions: the beehiiv subscribe form (an audience, not a
@@ -312,7 +345,7 @@ Network filtered to `/api/event`, then:
 ## Attribution and private report links
 
 The static site keeps first-touch `utm_source`, `utm_medium`, `utm_campaign`,
-and `utm_content` in session storage and appends them to public booking/Score/plan
+and `utm_content` in session storage and appends them to public booking, Score, plan and Sales Follow-Up
 links. Only bounded campaign identifiers are accepted; arbitrary query keys
 and report-token keys are not copied. This syntax filter is not a PII detector:
 campaign values must be public, non-identifying labels, never a person's name
@@ -339,7 +372,7 @@ providers; they do not prove a live inbox receipt or closed sale.
 
 The website intake is independent of Foundry. Its client events are emitted
 by `js/analytics.js` (navigation/sample) and `js/workflow-plan.js` (form).
-All props below include `page: location.pathname`, never the query or fragment.
+All props below include `page: location.pathname`, never the query or fragment. Sales Follow-Up adds the three fixed categories documented above.
 No entered task, tools, name, company, email, request UUID, provider message,
 or form payload is passed to these custom events or their UET label.
 
@@ -352,7 +385,7 @@ or form payload is passed to these custom events or their UET label.
 | `workflow_plan_details` | none | Task step passes client validation and opens contact details, once per load. Back/Next does not inflate completion. |
 | `workflow_plan_submit_attempt` | `attempt: initial \| retry` | Immediately before a validated/frozen request reaches `fetch`. Every actual POST is counted; blocked double-clicks, invalid fields, cooldowns and local expiry are not. `retry` reuses the frozen request; a corrected 422 rejection starts a new request. |
 | `workflow_plan_submit_issue` | `reason: validation \| expired \| rejected \| unconfirmed` | A step advance or send needs attention. Validation includes local and server field errors; expired/rejected require correction or manual help. `unconfirmed` includes timeout, network loss, malformed response and retryable server failure: it does **not** prove rejection or undelivered mail. |
-| `workflow_plan_submitted` | none | Client receives HTTP success, `ok: true`, matching request UUID, valid deadline and `emailStatus: queued`. Once per accepted interaction; no replay on receipt-page load/refresh or duplicate submit. Existing UET conversion uses the constant `workflow_plan`. |
+| `workflow_plan_submitted` | none | Client receives HTTP success, `ok: true`, matching request UUID, valid deadline and `accepted: true` with `storageStatus: saved` and email status `queued` or `pending`. Legacy queued receipts are also supported. Once per accepted interaction; no replay on receipt-page load/refresh or duplicate submit. Existing UET conversion uses the constant `workflow_plan`. |
 
 **Definition change:** before this refresh, `workflow_plan_sample_view`
 actually measured tagged link clicks, and `workflow_plan_details` could fire
@@ -361,10 +394,10 @@ merge old/new counts as if the definitions were unchanged.
 
 ### Client observations are not server receipts or qualified leads
 
-`functions/api/workflow-plan.js` returns a receipt only after its email
-provider accepts the separate team notification and requester acknowledgment
-in a validated batch. It does not submit a server-side analytics conversion.
-Client events may be missing even when the provider accepted the request,
+`functions/api/workflow-plan.js` issues a receipt once the private intake
+is saved in D1. The team notification and requester acknowledgment may still
+be waiting for delivery. The server submits no analytics conversion.
+Client events may be missing even for saved requests,
 and retry attempts may outnumber requests. The acceptance receipt is not
 inbox delivery, delivery of the reviewed plan, a booking, a CRM record, or a sale.
 Private tab storage supports same-request retries and confirmation; it is not
@@ -398,6 +431,9 @@ node scripts/test-sample-audit.mjs
 
 - `test-workflow-plan.mjs`: real API handler with a mocked email provider,
   including strict batches, validation, retry/idempotency and safe failures.
+- `test-conversion-setup.mjs` checks setup and payment routing, anonymous
+  source categories, demo actions, workbook clicks, stored intent, retries
+  and both pairs of transactional notices with local stubs.
 - `test-conversion.mjs`: real client scripts in a small mock DOM, including
   navigation/visibility, task validation, Next/Back, double submits, frozen
   retries, receipt matching, cooldown/timeout, storage/analytics failures

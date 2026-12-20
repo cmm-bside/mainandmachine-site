@@ -18,6 +18,7 @@ import { COMPANY } from "../src/data/company.mjs";
 import { MARCUS } from "../src/data/proof.mjs";
 
 const WORDMARK_URL = `${SITE_ORIGIN}/images/mm-wordmark-ink-trim.png`;
+const SETUP_NOTE = "You asked whether Sales Follow-Up will work with your software. There’s no charge for this check and no obligation to buy.";
 
 // The same scheduler /book/ embeds. Keep in sync with the data-cal-url on
 // book/index.html — npm run test:book fails if the two ever drift apart.
@@ -60,7 +61,7 @@ export function proofSentence() {
   return (
     `${MARCUS.client} reports an estimated ${hrs} of staff preparation capacity returned through MARCUS ` +
     `during ${MARCUS.measurementWindow}, calculated from initial workflow studies. ` +
-    `B:Side reported ${ident} borrower identifiers sent to an outside model during that period.`
+    `B:Side Capital reported ${ident} borrower identifiers sent to an outside model during that period.`
   );
 }
 
@@ -109,6 +110,7 @@ export function renderAutoresponderHtml(data) {
             <td style="padding:44px 40px 0;">
               <div style="font-family:'Space Mono',ui-monospace,monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:${FAINT};">The AI Opportunity Assessment</div>
               <h1 style="margin:18px 0 0; font-family:Georgia,'Times New Roman',serif; font-size:30px; line-height:1.15; font-weight:700; color:${TX}; letter-spacing:-0.01em;">Thanks, ${first}&nbsp;— you're in the queue.</h1>
+              ${data.setupCheck ? `<p style="margin:20px 0 0;font-family:Georgia,serif;font-size:17px;line-height:1.6;color:${BODY};">${SETUP_NOTE}</p>` : ""}
               <p style="margin:20px 0 0; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:1.6; color:${BODY};">We have your request. Christopher will reply from <a href="mailto:${escapeHtml(COMPANY.email)}" style="color:${RUST}; text-decoration:none;">${escapeHtml(COMPANY.email)}</a> <b style="color:${TX};">within 24 hours</b> to find a time that works — in whichever channel you preferred. No prep needed.</p>
             </td>
           </tr>
@@ -243,6 +245,7 @@ export function renderAutoresponderText(data) {
   const lines = [
     `Thanks, ${first} — you're in the queue.`,
     "",
+    ...(data.setupCheck ? [SETUP_NOTE, ""] : []),
     `We have your request. Christopher will reply from ${COMPANY.email} within 24 hours`,
     "to find a time that works — in whichever channel you preferred. No prep needed.",
     "",

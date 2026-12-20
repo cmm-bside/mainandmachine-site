@@ -64,6 +64,12 @@ const scoreTile = (f) =>
 const REGIONS = {};
 
 if (marcusReady) {
+  // Tie the follow-up example to the signed-off first-party data only.
+  const days = byKey("days-to-collect");
+  const change = days && days.unit === "days" && /^[-−]\d+$/.test(days.value)
+    ? esc(days.value.slice(1)) : "";
+  REGIONS["MARCUS-RECEIVABLES"] = change ? `<p data-figure="days-to-collect">B:Side Capital reported that fee invoices took ${change} fewer days to collect on average during ${esc(mk.measurement_window)}. Christopher Myers leads both organizations.</p>` : "";
+
   // The headline four, full width, on ink.
   REGIONS["MARCUS-SCORECARD"] = `        <div class="scoregrid">
 ${scorecard.map(scoreTile).join("\n")}
@@ -242,6 +248,7 @@ const PAGES = [
   "industries/professional-services/index.html",
   "security/index.html",
   "services/index.html",
+  "sales-follow-up/index.html",
   "book/thanks/index.html",
   "guides/private-ai-for-small-business/index.html",
 ];

@@ -57,21 +57,6 @@
   }
   var PAGE = location.pathname;
 
-  // A sample-link click is intent, not proof that the destination appeared.
-  // Count a visible sample document once, including direct landings. A tab
-  // opened in the background waits until it is shown; this is not "read".
-  if (/^\/plan\/sample\/?$/.test(PAGE)) {
-    var sampleViewed = false;
-    function sampleView() {
-      if (sampleViewed || document.visibilityState === "hidden") return;
-      sampleViewed = true;
-      document.removeEventListener("visibilitychange", sampleView);
-      fire("workflow_plan_sample_view", { page: PAGE });
-    }
-    document.addEventListener("visibilitychange", sampleView);
-    sampleView();
-  }
-
   // Keep first-touch campaign identifiers and the public Score phase through
   // internal browsing. Never persist arbitrary query text or contact details.
   var JOURNEY_KEY = "mm:journey";
@@ -112,10 +97,8 @@
     "private-ai-workspace": [],
     "managed-automation": []
   };
-  function intakeContext() {
+  function selection(params) {
     var result = {};
-    campaignKeys.forEach(function (key) { if (journey[key]) result[key] = journey[key]; });
-    var params = new URLSearchParams(location.search);
     var offer = (params.get("offer") || "").trim().toLowerCase();
     if (offer === "payments") {
       result.payments = true;
@@ -123,6 +106,15 @@
     }
     if (Object.prototype.hasOwnProperty.call(actions, offer)) {
       result.offer = offer;
+      if (offer === "sales-follow-up" && params.get("intent") === "setup") result.intent = "setup";
+    }
+    return result;
+  }
+  function intakeContext() {
+    var result = selection(new URLSearchParams(location.search));
+    campaignKeys.forEach(function (key) { if (journey[key]) result[key] = journey[key]; });
+    var offer = result.offer;
+    if (offer) {
       try {
         var action = sessionStorage.getItem("mm:demo:v1:" + offer);
         if (actions[offer].includes(action)) result.demoAction = action;
@@ -131,15 +123,53 @@
     return result;
   }
   window.mmIntakeContext = intakeContext;
+  // Only fixed categories enter custom event properties, even if a campaign
+  // tag or restored request contains unexpected text. Never copy context.
+  function leadSource(ctx) {
+    var source = typeof ctx.utm_source === "string" ? ctx.utm_source.toLowerCase() : "";
+    var medium = typeof ctx.utm_medium === "string" ? ctx.utm_medium.toLowerCase() : "";
+    if (source === "revnu") return "revnu";
+    if (medium === "email") return "email";
+    if (["cpc", "ppc", "paid", "paid_social"].includes(medium)) return "paid";
+    if (source === "partner" || medium === "referral") return "partner";
+    return campaignKeys.some(function (k) { return !!ctx[k]; }) ? "other" : "untagged";
+  }
+  function funnelProps(props, context, path) {
+    var ctx = context || intakeContext();
+    if (ctx.offer !== "sales-follow-up") return props;
+    props.offer = "sales-follow-up";
+    props.intent = ctx.intent === "setup" ? "setup" : /^\/book\/?$/.test(path || PAGE) ? "assessment" : "plan";
+    props.lead_source = leadSource(ctx);
+    return props;
+  }
+  window.mmFunnelProps = funnelProps;
+
+  // A sample-link click is intent, not proof that the destination appeared.
+  // Count a visible sample document once, including direct landings. A tab
+  // opened in the background waits until it is shown; this is not "read".
+  if (/^\/plan\/sample\/?$/.test(PAGE)) {
+    var sampleViewed = false;
+    function sampleView() {
+      if (sampleViewed || document.visibilityState === "hidden") return;
+      sampleViewed = true;
+      document.removeEventListener("visibilitychange", sampleView);
+      fire("workflow_plan_sample_view", funnelProps({ page: PAGE }));
+    }
+    document.addEventListener("visibilitychange", sampleView);
+    sampleView();
+  }
+
   function carryJourney(a) {
     if ((a.getAttribute("href") || "").charAt(0) === "#") return;
     var u;
     try { u = new URL(a.href, location.href); } catch (_) { return; }
-    if (u.origin !== location.origin || !/^\/(book|score|plan)(?:\/|$)/.test(u.pathname)) return;
+    if (u.origin !== location.origin || !/^\/(?:(?:book|score|plan)(?:\/|$)|sales-follow-up\/?$)/.test(u.pathname)) return;
     if (PAGE === "/pricing/" && (a.getAttribute("data-cta") === "payments-plan" || a.getAttribute("data-cta") === "pricing-payments")) {
-      var requested = intakeContext().offer;
+      var pricing = intakeContext();
+      var requested = pricing.offer;
       if (requested) {
         u.searchParams.set("service", requested);
+        if (pricing.intent) u.searchParams.set("intent", pricing.intent);
         if (a.getAttribute("data-cta") === "payments-plan" && requested !== "sales-follow-up") {
           a.textContent = "Ask about project payments in my plan →";
         }
@@ -150,6 +180,7 @@
       var selected = intakeContext();
       if (selected.payments) u.searchParams.set("offer", "payments");
       if (selected.offer) u.searchParams.set(selected.payments ? "service" : "offer", selected.offer);
+      if (selected.intent) u.searchParams.set("intent", selected.intent);
     }
     Object.keys(journey).forEach(function (key) {
       if (!u.searchParams.has(key)) u.searchParams.set(key, journey[key]);
@@ -160,17 +191,35 @@
   // behavior. Only the known public journey identifiers are carried forward.
   document.querySelectorAll("a[href]").forEach(carryJourney);
 
+  // Capture before the demo replaces its buttons. Count each fictional edit
+  // category at most once per document, regardless of job switches or resets.
+  var salesEvents = {
+    mark: "call-logged", wednesday: "call-scheduled", thursday: "call-scheduled",
+    friday: "call-scheduled", closejob: "estimate-won", lost: "estimate-lost"
+  };
+  var demoSeen = {};
+  document.addEventListener("click", function (e) {
+    var button = e.target.closest && e.target.closest('[data-demo="sales-follow-up"] button[data-do]');
+    if (!button || button.disabled) return;
+    var key = button.getAttribute("data-do");
+    if (!Object.prototype.hasOwnProperty.call(salesEvents, key)) return;
+    var action = salesEvents[key];
+    if (demoSeen[action]) return;
+    demoSeen[action] = true;
+    fire("sales_demo_action", { page: PAGE, action: action, lead_source: leadSource(journey) });
+  }, true);
+
   var calendarOpened = false, requestStarted = false;
   document.addEventListener("click", function (e) {
     if (!calendarOpened && e.target.closest && e.target.closest("#calLaunch")) {
       calendarOpened = true;
-      fire("calendly_opened", { page: PAGE });
+      fire("calendly_opened", funnelProps({ page: PAGE }));
     }
   });
   document.addEventListener("input", function (e) {
     if (!requestStarted && e.target.closest && e.target.closest("#assessForm") && e.target.id !== "company_url") {
       requestStarted = true;
-      fire("booking_form_started", { page: PAGE });
+      fire("booking_form_started", funnelProps({ page: PAGE }));
     }
   });
 
@@ -247,6 +296,13 @@
       }
       if (destination.origin !== location.origin) return;
       var href = destination.pathname;
+      if (href === "/sales-follow-up/callback-check.xlsx") {
+        // A click does not confirm a completed transfer or a submitted lead.
+        fire("callback_sheet_download", {
+          page: PAGE, location: a.getAttribute("data-cta") || "unlabelled", lead_source: leadSource(journey)
+        });
+        return;
+      }
       var name =
         /^\/score(?:\/|$)/.test(href)
           ? "cta_score_click"
@@ -257,6 +313,7 @@
               : /^\/plan\/sample\/?$/.test(href)
                 ? "workflow_plan_sample_click"
                 : null;
+      if (/^\/sales-follow-up\/?$/.test(href)) name = "sales_follow_up_click";
       if (!name) return;
       // data-cta wins; data-cta-placement is the retired spelling, kept because
       // the Score app's report door may still emit it; then region inference.
@@ -266,9 +323,14 @@
         placementOf(a);
       // Intake/sample links outside old booking regions must not disappear
       // from the funnel (for example, the confirmation page's sample link).
-      if (!placement && (name === "cta_plan_click" || name === "workflow_plan_sample_click")) placement = "unlabelled";
+      if (!placement && (name === "cta_plan_click" || name === "workflow_plan_sample_click" || name === "sales_follow_up_click")) placement = "unlabelled";
       if (!placement) return;
-      fire(name, { page: PAGE, location: placement });
+      var props = { page: PAGE, location: placement };
+      if (name === "sales_follow_up_click") props.lead_source = leadSource(journey);
+      else if (name !== "cta_score_click") {
+        funnelProps(props, Object.assign({}, journey, selection(destination.searchParams)), href);
+      }
+      fire(name, props);
     },
     true,
   );

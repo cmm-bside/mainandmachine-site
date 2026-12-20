@@ -111,7 +111,10 @@ export async function onRequestPost(context) {
   console.log(`[assessment] ${referenceId} ${stamp}`);
 
   // name + email ride along so the autoresponder can prefill the scheduler.
-  const emailData = { firstName: firstNameOf(data.name), referenceId, name: data.name, email: data.email };
+  const emailData = {
+    firstName: firstNameOf(data.name), referenceId, name: data.name, email: data.email,
+    setupCheck: data.context?.intent === "setup",
+  };
   const meta = { referenceId, stamp };
 
   // --- send both emails ---

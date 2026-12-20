@@ -25,6 +25,7 @@ function read(file) {
 // Every committed static page.
 const ALL_PAGES = [
   "index.html",
+  "sales-follow-up/index.html",
   "plan/index.html",
   "plan/sample/index.html",
   "plan/thanks/index.html",

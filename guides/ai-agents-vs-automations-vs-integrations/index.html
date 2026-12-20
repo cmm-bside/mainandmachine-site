@@ -307,6 +307,8 @@
       <p>An automation is a fixed rule that runs every single time: if X happens, do Y. It is deterministic — same input, same output, no interpretation, no judgment.</p>
       <p>When the job closes, send the review request. When the intake form arrives, create the client folder, name it by the convention, and notify the assigned manager. Automations are the workhorse of small-business efficiency because most operational drudgery really is rule-shaped, and a rule executed by software runs at 2 a.m. without complaint and never skips a step. That determinism is the strength and the failure mode in one: an automation cannot notice that the world stopped matching its rule. If the form adds a field or the edge case walks in, the rule keeps firing — correctly by its own lights, wrongly by yours. The fix is design, not intelligence: route anything that does not match the pattern to a person instead of guessing.</p>
 
+      <p>Say an estimator promises to call on Friday. If the due date passes and the call is still open, the <a href="/sales-follow-up/">Sales Follow-Up list</a> flags it for the office. That rule can run without AI. A person decides what to say to the customer.</p>
+
       <h2>What is an AI agent?</h2>
       <p>An agent is software that reads context — a document, an email thread, a customer record — and drafts judgment-shaped work for a person to approve. Where an automation follows a rule, an agent interprets a situation.</p>
       <p>That interpretive step is what you are paying for, and it is real. An agent can read a rambling customer email, pull the relevant account history, and draft a response that fits both — work that has no fixed rule because every input is different. It is also why agents carry a failure mode the other two do not: they can be confidently wrong, which is why serious deployments keep a person on the approval step. Our largest published build works exactly this way — <a href="/work/marcus/">MARCUS</a>, 14 agents across 7 departments at B:Side Capital, an SBA lender, grounded in roughly 840 source documents. Nothing it produces sends, files, posts, or pays without human approval; the agents draft, the people decide. For the longer treatment of what the word does and does not mean, read <a href="/blog/what-an-agent-actually-is/">What an Agent Actually Is</a>.</p>
@@ -511,6 +513,6 @@
 <script defer src="/js/reveal.js?v=53" data-reveal-targets=".pagehero__grid > *,.head-block,.faq__list details,.final .hero__cta,.foot__top > *"></script>
 
 <script defer src="/js/nav.js?v=11"></script>
-<script defer src="/js/analytics.js?v=12"></script>
+<script defer src="/js/analytics.js?v=13"></script>
 </body>
 </html>

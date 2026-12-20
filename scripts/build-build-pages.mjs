@@ -191,8 +191,8 @@ ${chrome.afterBody}<main id="main" tabindex="-1">
       <div>
         <span class="kicker">${esc(b.kicker)}</span>
         <h1 class="h1">${esc(b.name)}</h1>
-        <p class="lead">${esc(b.definition)}</p>${b.slug === "instant-lead-response" ? `
-        <p class="mt-s">Already have a sales system and just need to know who’s due a call? See the <a href="/services/#sales-follow-up">Sales Follow-Up setup</a> for <span data-fact="setup">${projectPrices(COMPANY).setup}</span>.</p>` : ""}
+        <p class="lead">${esc(b.definition)}</p>${["instant-lead-response", "missed-call-text-back"].includes(b.slug) ? `
+        <p class="mt-s">If your office only needs a shared list of calls due, try the <a href="/sales-follow-up/">Sales Follow-Up setup</a> for <span data-fact="setup">${projectPrices(COMPANY).setup}</span>.</p>` : ""}
         <div class="hero__cta">
           <a class="btn btn--primary" href="/plan/" data-cta="build-page-hero">Get my free plan <span class="arr" aria-hidden="true">&#8594;</span></a>
           <a class="btn btn--secondary" href="/book/" data-cta="build-page-hero-book">Prefer to talk? Free assessment</a>

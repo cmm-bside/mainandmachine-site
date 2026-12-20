@@ -149,7 +149,7 @@ export function topbar() {
 	return `<div class="ticker" role="region" aria-label="Announcements">
   <div class="wrap ticker__inner">
     <span class="ticker__left">
-      <span class="ticker__clause">Ask about <span data-fact="booking-quarter">Q4</span> availability</span><span class="ticker__clause ticker__clause--alt">start with a <a data-cta="ticker" class="ticker__link" href="/plan/">free workflow plan</a></span>
+      <span class="ticker__clause">Start with a <a data-cta="ticker" class="ticker__link" href="/plan/">free workflow plan</a></span>
     </span>
     <span class="ticker__right">Denver &middot; Phoenix &middot; Remote</span>
   </div>
@@ -223,7 +223,7 @@ export function nav() {
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Main navigation">
       <a href="/services/">Services</a>
-      <a href="/services/builds/">Workflows</a>
+      <a href="/sales-follow-up/">Sales Follow-Up</a>
       <a href="/work/">Results</a>
       <a href="/pricing/">Pricing</a>
       <a href="/books/">Books</a>
@@ -263,7 +263,7 @@ export function footer() {
         <p>Where Main Street meets the machine. Human-centric AI for small and mid-size business.</p>
         <div class="entity__stats">
           <div><span class="tick-lbl">Scope</span><b>Fixed</b></div>
-          <div><span class="tick-lbl">Audits</span><b>${esc(factValues(COMPANY)["audit-floor"])}</b></div>
+          <div><span class="tick-lbl">Setup from</span><b>${esc(factValues(COMPANY)["setup"])}</b></div>
         </div>
       </div>
       <div class="foot__col">
@@ -279,10 +279,12 @@ export function footer() {
       <div class="foot__col">
         <h2>Services</h2>
         <ul>
-          <li><a href="/services/">Compare all three</a></li>
+          <li><a href="/sales-follow-up/">Sales Follow-Up</a></li>
+          <li><a href="/services/">Compare services</a></li>
           <li><a href="/services/ai-readiness-audit/">AI Readiness Audit</a></li>
           <li><a href="/services/ai-implementation/">Implementation Sprint</a></li>
           <li><a href="/services/managed-ai-services/">Managed Services</a></li>
+          <li><a href="/services/builds/">Custom builds</a></li>
           <li><a href="/pricing/">Pricing</a></li>
         </ul>
       </div>
@@ -329,7 +331,7 @@ export function subscribeBand() {
 
 // Scripts shared by every blog page: mobile nav and search.
 export function pageScripts() {
-	return `<script defer src="/js/nav.js?v=11"></script>
+	return `<script defer src="/js/nav.js?v=12"></script>
 <script defer src="/js/analytics.js?v=13"></script>
 <script src="/blog.js?v=${ASSET_VERSION}"></script>`;
 }

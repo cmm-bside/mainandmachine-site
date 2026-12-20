@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./lib/config.mjs";
 import { COMPANY } from "../src/data/company.mjs";
-import { buildSlotsLine, factValues, serviceNotes, countableClauses, contradictionPattern } from "./lib/fact-values.mjs";
+import { factValues, serviceNotes, countableClauses, contradictionPattern } from "./lib/fact-values.mjs";
 import { PERSON_SAMEAS } from "./lib/templates.mjs";
 
 const errors = [];
@@ -265,59 +265,21 @@ for (const { page, html } of noteCorpus) {
 }
 
 // --- Build-slot count must stay verifiable ---------------------------------
-// The ticker publishes a slot count, which is scarcity language — allowed only
-// while it is specific AND current (CLAUDE.md: no unverifiable scarcity; the
-// choose-a-consultant guide red-flags exactly this pattern in other firms).
-// The rendered span carries the date it was counted; this guard fails the
-// build once that date goes stale, forcing a recount or removal of the span.
+// Preserve the source data checks. Reject published counts, including plain
+// text that bypasses the fact renderer. There is no longer a slot label.
 const SLOT_STAMP_MAX_AGE_DAYS = 21;
 const slots = COMPANY.buildSlots || {};
 const countedOn = slots.countedOn;
 
-// The prose count and the machine count must agree: `remaining: 4` with a
-// line reading "Two Q4 build slots remain" is the drift this catches.
-// buildSlots.line USED to be stored alongside `remaining`, and this guard
-// existed because the two could disagree. The line is now DERIVED from
-// `remaining` and booking.quarter (buildSlotsLine in lib/fact-values.mjs), so
-// they cannot disagree by construction — the stored copy was also a second
-// hardcoded home for the quarter, which is what this pass removed. What is
-// still worth asserting is that the derivation produces something sane.
-const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-const expectedWord = NUMBER_WORDS[slots.remaining];
-let slotLine = "";
-if (expectedWord === undefined) {
-  fail(`site-facts.json: buildSlots.remaining (${JSON.stringify(slots.remaining)}) is not a whole number 0–10`);
-} else {
-  try {
-    slotLine = buildSlotsLine(COMPANY);
-  } catch (err) {
-    fail(`site-facts.json: cannot derive the build-slot line — ${err.message}`);
-  }
-  if (slotLine && !new RegExp(`^${expectedWord}\\b`, "i").test(slotLine)) {
-    fail(
-      `derived build-slot line ("${slotLine}") does not start with "${expectedWord}" ` +
-        `to match buildSlots.remaining (${slots.remaining})`
-    );
-  }
+if (!Number.isInteger(slots.remaining) || slots.remaining < 0 || slots.remaining > 10) {
+  fail('site-facts.json: buildSlots.remaining must be a whole number from 0 to 10');
 }
-// Both remaining guards are about a PUBLISHED count. The topbar rework of
-// 2026-08-01 dropped the slot line from the utility bar, so no surface states
-// it any more — and an unpublished number cannot be unverifiable scarcity.
-//
-// Gating them on the span is what makes CLAUDE.md's stated escape hatch ("to
-// stop maintaining it, delete the data-fact span from the ticker") actually
-// work. Unconditionally, deleting the span failed the build two ways: the
-// countable-claim guard demanded a phrase no page said any more, and the
-// 21-day timer kept running against a count nobody could read. The facts
-// stay in site-facts.json, so re-adding the span re-arms both guards with no
-// other change.
-const slotsPublished = noteCorpus.some(({ html }) => html.includes('data-fact="build-slots"'));
-
-if (slotsPublished) {
-  // The slot line is itself a countable claim: it must appear on the pages that
-  // stamp it, and no surface may advertise a different count.
-  guardCountablePhrase(slotLine, "the derived build-slot line");
-
+const slotClaim = /\bbuild[\s-]+slots?\s+(?:remain\w*|left|available)\b|\b(?:remaining|available)\s+build[\s-]+slots?\b/i;
+const publishedCounts = noteCorpus.filter(({ html }) =>
+  /data-fact=["']build-slots["']/.test(html) || slotClaim.test(html.replace(/<[^>]*>/g, " "))
+);
+if (publishedCounts.length) {
+  for (const { page } of publishedCounts) fail('Remove the build-slot claim from ' + page);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(countedOn || "")) {
     fail(`site-facts.json: buildSlots.countedOn must be a YYYY-MM-DD date (got ${JSON.stringify(countedOn)})`);
   } else {
@@ -325,25 +287,10 @@ if (slotsPublished) {
     if (ageDays > SLOT_STAMP_MAX_AGE_DAYS) {
       fail(
         `site-facts.json: buildSlots.countedOn (${countedOn}) is ${ageDays} days old — ` +
-          `max ${SLOT_STAMP_MAX_AGE_DAYS}. Recount the slots and update the date, or drop the ` +
-          `data-fact="build-slots" span from the ticker. A stale count is unverifiable scarcity.`
+          `max ${SLOT_STAMP_MAX_AGE_DAYS}. A stale count is unverifiable scarcity.`
       );
     }
   }
-} else {
-  // Still guard the other direction: with no span to stamp, no surface may
-  // start advertising a slot count that nothing keeps current.
-  const contradiction = contradictionPattern(slotLine);
-  if (contradiction)
-    for (const { page, html } of noteCorpus) {
-      const hit = contradiction.exec(html);
-      if (hit)
-        fail(
-          `${page}: "${hit[0].trim()}" publishes a build-slot count, but the dated ` +
-            `data-fact="build-slots" span is gone from the ticker, so nothing keeps it ` +
-            `current. Restore the span (and buildSlots.countedOn) or drop the claim.`
-        );
-    }
 }
 
 // --- JSON-LD: every block must parse, and entity facts must match ----------

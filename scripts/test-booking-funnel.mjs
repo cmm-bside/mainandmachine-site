@@ -110,6 +110,22 @@ for (const [slug, label] of Object.entries({
 }
 await offerPage.close();
 
+async function checkCalendarPosition(page, action) {
+  const { width, height } = page.viewportSize();
+  // Wait for smooth scrolling to reach the same destination as reduced motion.
+  await page.waitForFunction(() => {
+    const panel = document.getElementById("calPanel");
+    return Math.abs(panel.getBoundingClientRect().top - parseFloat(getComputedStyle(panel).scrollMarginTop)) <= 1;
+  }, null, { timeout: 3000 });
+  const state = await page.locator("#calPanel").evaluate(panel => ({
+    top: panel.getBoundingClientRect().top,
+    header: document.querySelector(".nav").getBoundingClientRect().bottom,
+    focused: document.activeElement === panel
+  }));
+  check(`${action} puts the focused calendar below the header at ${width}x${height}`,
+    state.focused && state.top >= state.header && state.top < height, JSON.stringify(state));
+}
+
 const page = await context.newPage();
 await page.goto(`http://127.0.0.1:${PORT}/book/?service=sprint&industry=retail&team=25&utm_source=funnel-test`, { waitUntil: "load" });
 
@@ -146,6 +162,9 @@ const initialContext = await page.locator("#cal-workflows").inputValue();
 check("tool context is prepared before activation", /retail/.test(initialContext) && /25/.test(initialContext), initialContext);
 await page.locator("#calLaunch").focus();
 await page.keyboard.press("Enter");
+await checkCalendarPosition(page, "Enter");
+check("loading status is visible before the calendar paints", await page.locator("#calStatus").isVisible() &&
+  /Loading/.test(await page.locator("#calStatus").textContent()), "missing loading status");
 
 // Native keyboard activation mounts the existing direct iframe integration.
 await page.waitForFunction(() => !!document.querySelector("#calEmbed iframe"), null, { timeout: 15000 });
@@ -199,6 +218,8 @@ check("frame error explains fallback without hiding it", await page.locator("#ca
 let mark = fired.length;
 await post(calFrame, { event: "calendly.event_type_viewed", payload: {} });
 await settle();
+check("calendar paint clears the loading state", await page.locator("#calEmbed").evaluate(el => el.classList.contains("is-ready")) &&
+  /ready/.test(await page.locator("#calStatus").textContent()), "calendar still loading after paint");
 check("event_type_viewed → calendly_widget_viewed",
 	namesSince(mark).filter((n) => n === "calendly_widget_viewed").length === 1,
 	`got ${JSON.stringify(namesSince(mark))}`);
@@ -316,6 +337,19 @@ check("no invitee payload field reaches the props",
 check("calendly_booked props are exactly { page }",
 	props && Object.keys(props).length === 1 && props.page === "/book/",
 	`props ${propsJson}`);
+
+// Exercise first clicks without prior anchor navigation, plus desktop keyboard launch.
+for (const [width, height, action] of [[390, 844, "click"], [1440, 900, "click"], [1440, 900, "Enter"]]) {
+  const probe = await context.newPage();
+  await probe.setViewportSize({ width, height });
+  if (action === "Enter") await probe.emulateMedia({ reducedMotion: "reduce" });
+  await probe.goto(`http://127.0.0.1:${PORT}/book/`);
+  const launch = probe.locator("#calLaunch");
+  if (action === "click") await launch.click();
+  else await launch.press("Enter");
+  await checkCalendarPosition(probe, action);
+  await probe.close();
+}
 
 // No-JavaScript visitors retain a working direct calendar route.
 const noScriptContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });

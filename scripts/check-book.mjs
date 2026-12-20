@@ -16,22 +16,15 @@ const REQUIRED = [
   "What happens · 30 minutes",
   "Accountable for the work", // founder accountability; the call may be with a senior advisor
   "Christopher Myers",
-  // Booking banner (delivery framing). Assert the structural hook, never the
-  // quarter itself — a literal "Q4" here would need editing at every rollover
-  // and would fail the build for the wrong reason when it was forgotten.
-  // The hook moved from class="js-book-quarter" to data-fact="booking-quarter"
-  // on 2026-08-04, when the client-side auto-advance was removed: the value is
-  // now stated in site-facts.json and stamped by facts:render, so the span is a
-  // fact target rather than a JS target. check-facts verifies the VALUE;
-  // check-booking-quarter verifies it has not rolled over; this asserts only
-  // that /book/ still carries the chip at all.
-  '<span data-fact="booking-quarter">',
+  'Start with a <a data-cta="ticker" class="ticker__link" href="/plan/">free workflow plan</a>',
   'id="calLaunch" aria-controls="calPanel" aria-expanded="false"',
   'id="calPanel" role="region" aria-label="Choose an assessment time" tabindex="-1" hidden',
   'id="calStatus" role="status" aria-live="polite"',
   'id="assessForm"',
   "launch.addEventListener('click', function(){",
   'if(!iframe) mountFrame();',
+  'panel.focus(',
+  'panel.scrollIntoView(',
   '<noscript><p class="cal-fallback">',
   'href="https://calendly.com/cmyers-mainandmachine/30min" target="_blank" rel="noopener"',
 

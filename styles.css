@@ -1305,17 +1305,14 @@ main:has(> .final:last-child) + .foot { padding-top: 0; border-top: 1px dashed r
    on the element, which would also fade the link inside it. */
 .ticker__left{ color:color-mix(in srgb, var(--ink) 75%, transparent); }
 .ticker__right{ color:var(--ink-muted); }
-/* the separator rides on the second clause so both disappear together at 768 */
-.ticker__clause--alt::before{ content:"·"; margin:0 12px; }
 /* --accent-text, not raw --accent: this is 12px, the smallest type on the site,
    and plain --accent is 4.26:1 on --paper (AA fail). See the MONO/colour notes
    in CLAUDE.md. */
 .ticker__link{ color:var(--accent-text); text-decoration:none; }
 .ticker__link:hover,
 .ticker__link:focus-visible{ text-decoration:underline; text-underline-offset:2px; }
-/* mobile: first clause only */
 @media (max-width:768px){
-  .ticker__clause--alt, .ticker__right{ display:none; }
+  .ticker__right{ display:none; }
 }
 @keyframes mm-pulse{ 0%,100%{ opacity:1; box-shadow:0 0 0 0 rgba(236,108,61,.55); } 50%{ opacity:.45; box-shadow:0 0 0 4px rgba(236,108,61,0); } }
 
@@ -1570,33 +1567,11 @@ dl.statrail, .statrail dt, .statrail dd { margin: 0; }
    list. 0.35em brings it to 33px: still clear of the underlines (the reason the
    gap was generous in the first place), but plainly a continuation. */
 .bio__press .press-list{ gap:0.35em 1.6em; }
-/* All seven outlets read identically whether or not they link (2026-08-03).
-   Four of them are <a> and took STYLE A's underline; three are bare <span> and
-   took nothing, so the row looked half-linked and half-not — a difference that
-   tracks nothing a reader cares about (whether we happen to hold a URL), and
-   the strongest visual signal in the block. The weight and the rule now live on
-   the WRAPPER span, which every outlet has; the anchor only carries the href.
-
-   The rule is drawn with `text-decoration`, NOT a border-bottom. A border was
-   the first attempt and qa:matrix rejected it, correctly: stripping the
-   anchors' underline to avoid doubling left them with neither an underline nor
-   an arrow, which is a THIRD link appearance and exactly what the two-treatment
-   system exists to prevent (`links :: STYLE A without underline: a "Forbes"`,
-   8 occurrences across / and /about/). Underlining every outlet instead keeps
-   the four links textbook STYLE A — the decoration is only recoloured — and
-   gives the three unlinked names the same line. */
-.bio__press .press-list > span{
-  color:var(--tx); font-weight:600;
-  text-decoration:underline;
-  text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);
-  text-decoration-thickness:1px;
-  text-underline-offset:3px;
-}
-/* (0,2,2), so it outranks the STYLE A rule at the foot of this file — (0,2,1),
-   which names .bio__press in its :is() list. Only the COLOUR moves; the
-   underline itself stays, so the link system's invariant holds. */
+/* Only linked outlets get the ink color and underline. */
+.bio__press .press-list > span{ font-weight:600; }
 .bio__press .press-list > span a{
-  color:inherit; font-weight:inherit;
+  color:var(--tx); font-weight:inherit;
+  text-decoration:underline;
   text-decoration-color:color-mix(in srgb, var(--ink) 35%, transparent);
   text-decoration-thickness:1px;
   text-underline-offset:3px;

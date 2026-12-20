@@ -76,6 +76,6 @@
 @media(max-width:600px) {
   .callback-page .nav .nav__right .btn { display:none; }
   .callback-page .nav .call-phone { display:inline-flex; gap:7px; min-height:44px; align-items:center; padding-inline:9px; font:680 15px/1 var(--sans); color:var(--ink); }
-  #main .wf-bridge a { background:var(--ink); color:var(--paper); justify-content:center; width:100%; margin:8px 0 12px; text-decoration:none; }
-  #main .wf-bridge a:hover { background:var(--accent); }
+  #main .wf-sheet .wf-bridge a { background:var(--ink); color:white; justify-content:center; width:100%; margin:8px 0 12px; text-decoration:none; }
+  #main .wf-sheet .wf-bridge a:hover { background:var(--accent); color:white; }
 }

@@ -9,7 +9,7 @@
   "marcus": {
     "client": "B:Side Capital",
     "measurement_window": "June–August 2026",
-    "window_note": "B:Side reports these results for the stated period. Preparation hours are estimates calculated from its initial workflow studies; operational activity is reported from its audit log. Returned capacity is not measured payroll savings. Annualized equivalents are not measured annual results.",
+    "window_note": "B:Side Capital reports these results for the stated period. Preparation hours are estimates calculated from its initial workflow studies; operational activity is reported from its audit log. Returned capacity is not measured payroll savings. Annualized equivalents are not measured annual results.",
     "signed_off": true,
     "source": "workflow-studies-and-operational-records",
     "approval": {
@@ -24,28 +24,28 @@
         "key": "hours-returned",
         "value": "1,240",
         "unit": "hrs",
-        "desc": "Estimated staff preparation hours returned during June–August 2026, calculated from B:Side’s initial workflow studies. This is operating capacity, not measured payroll savings.",
+        "desc": "Estimated staff preparation time freed up in June–August 2026, based on B:Side Capital’s initial workflow studies. Payroll savings were not measured.",
         "source": "workflow-studies"
       },
       {
         "key": "weekly-adoption",
         "value": "93",
         "unit": "%",
-        "desc": "Reported weekly use by week six, across a staff of 45 employees. The percentage is rounded; an exact active-user count is not published.",
+        "desc": "Share of B:Side Capital’s 45 employees using MARCUS weekly by week six. The lender rounded this figure.",
         "source": "audit-log"
       },
       {
         "key": "identifiers-out",
         "value": "0",
         "unit": "",
-        "desc": "Borrower identifiers reported as sent to outside models during the measurement window. Filtering is required; detection is not guaranteed to be perfect.",
+        "desc": "Borrower identifiers the lender reported sending to outside models during the period. Required filters can miss identifiers.",
         "source": "audit-log"
       },
       {
         "key": "human-approved",
         "value": "100",
         "unit": "%",
-        "desc": "Of consequential actions approved by a person during the reported window, before sending, filing, posting, or paying.",
+        "desc": "Share of consequential actions that staff approved in advance, including sending, filing, posting and paying.",
         "source": "audit-log"
       }
     ],
@@ -63,7 +63,7 @@
         "section": "01",
         "value": "2.1M",
         "unit": "",
-        "desc": "Local model calls processed on B:Side’s hardware during the reported period. Selected external-model tasks are a separate processing route.",
+        "desc": "Local model calls processed on B:Side Capital’s hardware during the reported period. Selected external-model tasks are a separate processing route.",
         "source": "audit-log"
       },
       {

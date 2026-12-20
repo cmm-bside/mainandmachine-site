@@ -14,22 +14,22 @@ export const MARCUS = {
     "hours-returned": {
       "value": "1,240",
       "unit": "hrs",
-      "desc": "Estimated staff preparation hours returned during June–August 2026, calculated from B:Side’s initial workflow studies. This is operating capacity, not measured payroll savings."
+      "desc": "Estimated staff preparation time freed up in June–August 2026, based on B:Side Capital’s initial workflow studies. Payroll savings were not measured."
     },
     "weekly-adoption": {
       "value": "93",
       "unit": "%",
-      "desc": "Reported weekly use by week six, across a staff of 45 employees. The percentage is rounded; an exact active-user count is not published."
+      "desc": "Share of B:Side Capital’s 45 employees using MARCUS weekly by week six. The lender rounded this figure."
     },
     "identifiers-out": {
       "value": "0",
       "unit": "",
-      "desc": "Borrower identifiers reported as sent to outside models during the measurement window. Filtering is required; detection is not guaranteed to be perfect."
+      "desc": "Borrower identifiers the lender reported sending to outside models during the period. Required filters can miss identifiers."
     },
     "human-approved": {
       "value": "100",
       "unit": "%",
-      "desc": "Of consequential actions approved by a person during the reported window, before sending, filing, posting, or paying."
+      "desc": "Share of consequential actions that staff approved in advance, including sending, filing, posting and paying."
     },
     "uptime": {
       "value": "99.96",
@@ -39,7 +39,7 @@ export const MARCUS = {
     "model-calls": {
       "value": "2.1M",
       "unit": "",
-      "desc": "Local model calls processed on B:Side’s hardware during the reported period. Selected external-model tasks are a separate processing route."
+      "desc": "Local model calls processed on B:Side Capital’s hardware during the reported period. Selected external-model tasks are a separate processing route."
     },
     "hardware-markup": {
       "value": "$0",

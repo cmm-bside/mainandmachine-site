@@ -58,6 +58,8 @@ Frankie Chen estimated his team spent 20 to 30 hours a week on inventory and ord
 
 [See the inventory proposal](/work/#krazy-cajun)
 
+[See MARCUS in production at B:Side Capital](/work/#marcus)
+
 How it works
 
 ## Which decisions stay with you?
@@ -1769,7 +1771,7 @@ SUMMARY: How Main & Machine built MARCUS for B:Side Capital: 14 AI agents across
 
 - [Main & Machine](/)
 
-- [Proof](/work/)
+- [Results](/work/)
 
 - MARCUS
 
@@ -1804,27 +1806,27 @@ Reported operating results
 
 1,240 hrs
 
-Estimated staff preparation hours returned during June–August 2026, calculated from B:Side’s initial workflow studies. This is operating capacity, not measured payroll savings.
+Estimated staff preparation time freed up in June–August 2026, based on B:Side Capital’s initial workflow studies. Payroll savings were not measured.
 
 93 %
 
-Reported weekly use by week six, across a staff of 45 employees. The percentage is rounded; an exact active-user count is not published.
+Share of B:Side Capital’s 45 employees using MARCUS weekly by week six. The lender rounded this figure.
 
 0
 
-Borrower identifiers reported as sent to outside models during the measurement window. Filtering is required; detection is not guaranteed to be perfect.
+Borrower identifiers the lender reported sending to outside models during the period. Required filters can miss identifiers.
 
 100 %
 
-Of consequential actions approved by a person during the reported window, before sending, filing, posting, or paying.
+Share of consequential actions that staff approved in advance, including sending, filing, posting and paying.
 
-Reporting period: June–August 2026. B:Side reports these results for the stated period. Preparation hours are estimates calculated from its initial workflow studies; operational activity is reported from its audit log. Returned capacity is not measured payroll savings. Annualized equivalents are not measured annual results.
+Reporting period: June–August 2026. B:Side Capital reports these results for the stated period. Preparation hours are estimates calculated from its initial workflow studies; operational activity is reported from its audit log. Returned capacity is not measured payroll savings. Annualized equivalents are not measured annual results.
 
 [Read the reported results](/work/marcus/results/)
 
 Who we built it for
 
-Client facts : B:Side
+Client facts : B:Side Capital
 
 Type : SBA 504 · CDFI
 
@@ -1852,9 +1854,9 @@ The solution
 
 ## Meet MARCUS.
 
-MARCUS is not an app B:Side’s team had to learn. It’s a colleague that lives inside the tools they already use: Slack, their lending systems, the browser. It does the gathering, checking, and drafting, then hands finished, organized work to a person to approve.
+MARCUS is not an app B:Side Capital’s team had to learn. It’s a colleague that lives inside the tools they already use: Slack, their lending systems, the browser. It does the gathering, checking, and drafting, then hands finished, organized work to a person to approve.
 
-B:Side’s process documentation defined the workflows and the sources each agent should use. That made the work reviewable against the institution’s own operating rules.
+B:Side Capital’s process documentation defined the workflows and the sources each agent should use. That made the work reviewable against the institution’s own operating rules.
 
 Four surfaces the team already knows
 
@@ -1900,7 +1902,7 @@ departments
 
 source documents
 : ~840
-: every action traced to a real B:Side process
+: every action traced to a real B:Side Capital process
 
 Built from their work, not our assumptions
 
@@ -1969,13 +1971,13 @@ The local processing path
 
 ## Local processing. Defined data boundaries.
 
-MARCUS processes borrower documents on a secured machine in B:Side’s own server closet. A privacy filter scans prompts and documents before model processing. Selected tasks can use a commercial model on filtered text, as described in the [results and architecture detail](/work/marcus/results/).
+MARCUS processes borrower documents on a secured machine in B:Side Capital’s own server closet. A privacy filter scans prompts and documents before model processing. Selected tasks can use a commercial model on filtered text, as described in the [results and architecture detail](/work/marcus/results/).
 
 L1
 
 ### Local by default
 
-Borrower-document processing runs on B:Side’s hardware. External model use is a separate routing decision for selected tasks on filtered text; local deployment does not make every downstream service local.
+Borrower-document processing runs on B:Side Capital’s hardware. External model use is a separate routing decision for selected tasks on filtered text; local deployment does not make every downstream service local.
 
 L2
 
@@ -1989,7 +1991,7 @@ L3
 
 Stored documents and work products are encrypted. Actions are recorded in an append-only, hash-chained log so changes to recorded entries can be checked.
 
-B:Side server closet On-prem
+B:Side Capital server closet On-prem
 
 #### Borrower document
 
@@ -2049,7 +2051,7 @@ Humans in control isn’t a constraint we worked around. It’s the point.
 
 What changed
 
-## B:Side’s people get their day back for the work only people can do.
+## What changed for the staff at B:Side Capital?
 
 With the preparation handled, the team is free for the relationships, the customer service, and the judgment calls that actually move a deal. The repetitive prep that used to create bottlenecks now arrives finished, organized, and named the way the team already does it, ready for a human to review.
 
@@ -2080,7 +2082,7 @@ Current · B:Side Capital
 
 ### MARCUS: a private back-office brain for a regulated lender
 
-14 agents across 7 departments, running entirely in-house. The high end of what we build.
+14 agents across 7 departments. Local document processing with filtered text for selected external tasks.
 
 You’re reading it
 
@@ -2089,14 +2091,14 @@ More client stories are clearing review as each client signs off on the numbers.
 Read next The architecture MARCUS runs on, control by control: [how we handle client data](/security/). The concept explained end to end, with these figures in context: [private AI for small business](/guides/private-ai-for-small-business/). The reported scorecard: [Results, workflow studies, and operating evidence](/work/marcus/results/).
 
 ========================================================================
-PAGE: MARCUS: Loan Package Assembly at B:Side | Main & Machine
+PAGE: MARCUS Results at B:Side Capital | Main & Machine
 URL: https://www.mainandmachine.com/work/marcus/results/
 SUMMARY: MARCUS at B:Side Capital: SBA 504 package assembly, estimated preparation capacity, staff adoption, and reporting methods for June–August 2026.
 ========================================================================
 
 - [Main & Machine](/)
 
-- [Proof](/work/)
+- [Results](/work/)
 
 - [MARCUS](/work/marcus/)
 
@@ -2108,7 +2110,7 @@ Client results · B:Side Capital
 
 MARCUS prepares documents, finds answers in company records, and stages work for human review at B:Side Capital, an SBA 504 and CDFI lender.
 
-These are B:Side’s reported results from a founder-affiliated deployment: Christopher Myers leads both organizations. The figures are first-party, not independently audited.
+These are B:Side Capital’s reported results from a founder-affiliated deployment: Christopher Myers leads both organizations. The figures are first-party, not independently audited.
 
 [Build something like MARCUS →](/book/)
 [Read how it was built](/work/marcus/)
@@ -2133,21 +2135,21 @@ Method : [Sources, definitions, and limits ↓](#methodology)
 
 1,240 hrs
 
-Estimated staff preparation hours returned during June–August 2026, calculated from B:Side’s initial workflow studies. This is operating capacity, not measured payroll savings.
+Estimated staff preparation time freed up in June–August 2026, based on B:Side Capital’s initial workflow studies. Payroll savings were not measured.
 
 93 %
 
-Reported weekly use by week six, across a staff of 45 employees. The percentage is rounded; an exact active-user count is not published.
+Share of B:Side Capital’s 45 employees using MARCUS weekly by week six. The lender rounded this figure.
 
 0
 
-Borrower identifiers reported as sent to outside models during the measurement window. Filtering is required; detection is not guaranteed to be perfect.
+Borrower identifiers the lender reported sending to outside models during the period. Required filters can miss identifiers.
 
 100 %
 
-Of consequential actions approved by a person during the reported window, before sending, filing, posting, or paying.
+Share of consequential actions that staff approved in advance, including sending, filing, posting and paying.
 
-Reporting period: June–August 2026. B:Side reports these results for the stated period. Preparation hours are estimates calculated from its initial workflow studies; operational activity is reported from its audit log. Returned capacity is not measured payroll savings. Annualized equivalents are not measured annual results.
+Reporting period: June–August 2026. B:Side Capital reports these results for the stated period. Preparation hours are estimates calculated from its initial workflow studies; operational activity is reported from its audit log. Returned capacity is not measured payroll savings. Annualized equivalents are not measured annual results.
 
 Founder-affiliated, first-party reporting. [Read the measurement definitions, sources, and limits](#methodology)
 
@@ -2155,7 +2157,7 @@ The work in practice
 
 ## Less assembly. More room for judgment.
 
-SBA 504 loan package assembly is the clearest example of the change at B:Side. MARCUS prepares the package; the lender reviews it and retains responsibility for the decision.
+SBA 504 loan package assembly is the clearest example of the change at B:Side Capital. MARCUS prepares the package; the lender reviews it and retains responsibility for the decision.
 
 The comparison describes the shift from manual assembly to reviewing prepared work. It does not claim that a loan is approved or funded in the review time shown.
 
@@ -2173,15 +2175,15 @@ Human review with MARCUS ~40 min
 
 - The lender reviews and decides Staff check the prepared work. Lending decisions remain with people.
 
-Simplified view of B:Side’s reported workflow. Assembly time and human review time describe different stages, not total elapsed turnaround.
+Simplified view of B:Side Capital’s reported workflow. Assembly time and human review time describe different stages, not total elapsed turnaround.
 
 The operating design
 
 ## Prepare the work. Keep the decision.
 
-MARCUS connects the records, communication tools, and books B:Side already uses. The machine prepares; a person reviews consequential work before it moves.
+MARCUS connects the records, communication tools, and books B:Side Capital already uses. The machine prepares; a person reviews consequential work before it moves.
 
-Architecture illustration, not a product screenshot. B:Side owns the server used for local processing. Selected tasks can use external reasoning on filtered text. The filter is a required processing step, not a guarantee that every identifier is detected.
+Architecture illustration, not a product screenshot. B:Side Capital owns the server used for local processing. Selected tasks can use external reasoning on filtered text. The filter is a required processing step, not a guarantee that every identifier is detected.
 
 [Open the full system map](/images/diagrams/marcus-workflow.svg)
 
@@ -2191,7 +2193,7 @@ Architecture illustration, not a product screenshot. B:Side owns the server used
 
 - A person decides. Approve, send back, or escalate. Consequential action follows approval.
 
-Why it was built in this order B:Side already had the data, the front door, and the books — process documents by the hundred, a team living in Slack, systems of record for loans and accounting. What they didn’t have was a way to ask any of it a question, or a way to hand it the preparation work, without borrower data leaving a controlled environment.
+Why it was built in this order B:Side Capital already had the data, the front door, and the books — process documents by the hundred, a team living in Slack, systems of record for loans and accounting. What they didn’t have was a way to ask any of it a question, or a way to hand it the preparation work, without borrower data leaving a controlled environment.
 So we built the seven things below, in order, each one proven on real files before the next shipped. The highest-exposure work — funds movement, distressed assets — was deliberately built last, behind the strictest gates, once trust was established.
 
 Sources and limits
@@ -2204,7 +2206,7 @@ Use these figures to understand one deployment. A comparable result in your busi
 
 Reporting period : June–August 2026. Measurement context clarified by Christopher Myers on 2026-09-10. The period is identified by month; exact day boundaries are not specified.
 
-Source and attribution : B:Side reports these results. The preparation-hours estimate comes from its initial workflow studies; operational activity is reported from its audit log. Christopher Myers leads both organizations. This is first-party reporting, not an independent audit.
+Source and attribution : B:Side Capital reports these results. The preparation-hours estimate comes from its initial workflow studies; operational activity is reported from its audit log. Christopher Myers leads both organizations. This is first-party reporting, not an independent audit.
 
 Preparation time : The hours figure estimates returned preparation capacity. The detailed calculation worksheet, sample sizes, and treatment of human review and corrections are not published in this summary. It should not be treated as measured net labor savings, reduced payroll, or an observed annual result.
 
@@ -2223,11 +2225,11 @@ Open a chapter for the delivered components, reported measurements, and operatin
 01 Prepare from company records Server · filtering · knowledge
 
 Private AI server
-B:Side owns the hardware used for local model processing and can maintain or replace the model independently of the workflow.
+B:Side Capital owns the hardware used for local model processing and can maintain or replace the model independently of the workflow.
 
-### One box, in a locked room, with B:Side’s name on the invoice.
+### One box, in a locked room, with B:Side Capital’s name on the invoice.
 
-We specified and configured a server to run open-source models locally. The hardware was purchased in B:Side’s name at cost, with zero markup. This gave the team ownership of the local processing environment.
+We specified and configured a server to run open-source models locally. The hardware was purchased in B:Side Capital’s name at cost, with zero markup. This gave the team ownership of the local processing environment.
 
 We have already swapped the local model once for a newer one — better answers, same workflows, nobody retrained. Once the machine is yours and the filter is in place, the model is just a part you replace.
 
@@ -2237,7 +2239,7 @@ Uptime since commissioning in February 2026 — one planned maintenance window, 
 
 2.1M
 
-Local model calls processed on B:Side’s hardware during the reported period. Selected external-model tasks are a separate processing route.
+Local model calls processed on B:Side Capital’s hardware during the reported period. Selected external-model tasks are a separate processing route.
 
 $0
 
@@ -2247,14 +2249,14 @@ Hardware markup. The server was bought at cost in the client’s name.
 
 Mid-flight model upgrade, completed in an evening, with zero workflow changes for staff.
 
-Ownership: B:Side owns the server. Hardware, configuration, and ongoing care are separate parts of evaluating a comparable deployment.
+Ownership: B:Side Capital owns the server. Hardware, configuration, and ongoing care are separate parts of evaluating a comparable deployment.
 
 Data privacy filter
 Staff needed a controlled route for using models with company information, rather than choosing a public chatbot independently.
 
 ### A privacy filter before model processing.
 
-Prompts and attachments pass through a filter that detects and removes supported personal identifiers. Tasks can then route to a local model or, by B:Side’s choice, to a commercial model on filtered text. Mandatory filtering establishes the route; it does not guarantee every identifier was detected.
+Prompts and attachments pass through a filter that detects and removes supported personal identifiers. Tasks can then route to a local model or, by B:Side Capital’s choice, to a commercial model on filtered text. Mandatory filtering establishes the route; it does not guarantee every identifier was detected.
 
 We don’t take the filter’s accuracy on faith. A seeded set of documents carrying known, planted identifiers runs against it every month — and every miss becomes a new test case.
 
@@ -2281,11 +2283,11 @@ Data boundary: Review which tasks can use external models, what text they receiv
 Company knowledge base
 The company remembers more than any one person in it. This is where that memory went so it could be asked questions.
 
-### Everything B:Side knows, in one place, in a form the machine can use.
+### Everything B:Side Capital knows, in one place, in a form the machine can use.
 
 Structured loan records on one side; process documents, correspondence, and policies on the other — joined so a single question can cross both. A lender has loans and findings the way a contractor has jobs and change orders: same shape, different nouns.
 
-B:Side defined the core records, events, document sources, and access rules in a knowledge-base questionnaire. Those answers guided the tables, indexes, ingestion pipeline, and read tools. The reported delivery time below starts from the completed questionnaire.
+B:Side Capital defined the core records, events, document sources, and access rules in a knowledge-base questionnaire. Those answers guided the tables, indexes, ingestion pipeline, and read tools. The reported delivery time below starts from the completed questionnaire.
 
 2 wks
 
@@ -2312,7 +2314,7 @@ The best interface is the one their people were already staring at.
 
 ### No new app. No new login. The first question came eleven minutes after go-live.
 
-MARCUS works inside B:Side’s Slack, where staff already communicate. Prepared work and approvals arrive in the same channels, reducing the need to switch tools to review a task.
+MARCUS works inside B:Side Capital’s Slack, where staff already communicate. Prepared work and approvals arrive in the same channels, reducing the need to switch tools to review a task.
 
 Each division received a short introduction to the workflow. Familiar tools reduced interface training; staff still needed to understand what the system prepared, what to check, and when to escalate.
 
@@ -2335,7 +2337,7 @@ A company chat workspace connected to approved records and the same filtering an
 
 ### A branded workspace for everyone who just wants to ask something.
 
-Slack is for teams who want finished work delivered to them. The chat workspace is for the other moments — drafting, summarizing, looking something up — connected to the knowledge base, running on B:Side’s server, behind B:Side’s filter. Staff opened it the way they would open any chat tool, because that is exactly what it looks like.
+Slack is for teams who want finished work delivered to them. The chat workspace is for the other moments — drafting, summarizing, looking something up — connected to the knowledge base, running on B:Side Capital’s server, behind B:Side Capital’s filter. Staff opened it the way they would open any chat tool, because that is exactly what it looks like.
 
 In week two, a question about historical loans exposed the need to connect the knowledge base. The interface alone could not answer a question about records it could not access. That shaped the next integration step.
 
@@ -2360,7 +2362,7 @@ The books already knew the answer. This is what it took to ask.
 
 The accounting connector let MARCUS see the books: month-end reconciliation arrives prepared with exceptions flagged, vendor invoices arrive pre-coded with the source attached, aging receivables get follow-ups drafted the day they cross the threshold. A person approves every entry before anything posts — that is not a limitation, it is the design.
 
-The connector prepares work against B:Side’s existing accounting records. The review remains with the person responsible for the books, with sources and exceptions available before anything posts.
+The connector prepares work against B:Side Capital’s existing accounting records. The review remains with the person responsible for the books, with sources and exceptions available before anything posts.
 
 Month-end reconciliation prep
 
@@ -2403,7 +2405,7 @@ Anyone can demo an AI. We show ours failing, on purpose, on a schedule.
 
 ### Test the exceptions before they reach the team.
 
-Nightly tests exercise B:Side’s configuration against eligibility edge cases, malformed documents, planted identifiers, and adversarial prompts. The results appear on a dashboard the team can review. The reported regression count below describes issues caught during the measurement period; tests cannot establish that every possible failure has been covered.
+Nightly tests exercise B:Side Capital’s configuration against eligibility edge cases, malformed documents, planted identifiers, and adversarial prompts. The results appear on a dashboard the team can review. The reported regression count below describes issues caught during the measurement period; tests cannot establish that every possible failure has been covered.
 
 An append-only, hash-chained log records system actions. It helps the team trace an action to its trigger, source, and approval, and check recorded entries for changes.
 

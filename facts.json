@@ -211,7 +211,7 @@
       ]
     },
     "marcusArchitecture": {
-      "text": "MARCUS processes borrower documents locally on B:Side-owned hardware. Selected tasks can use external models on filtered text. The agreed data boundary determines which processing routes are permitted.",
+      "text": "MARCUS processes borrower documents locally on hardware owned by B:Side Capital. Selected tasks can use external models on filtered text. The agreed data boundary determines which processing routes are permitted.",
       "sources": [
         "/security/",
         "/work/marcus/results/"

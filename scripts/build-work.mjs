@@ -70,6 +70,8 @@ if (marcusReady) {
     ? esc(days.value.slice(1)) : "";
   REGIONS["MARCUS-RECEIVABLES"] = change ? `<p data-figure="days-to-collect">B:Side Capital reported that fee invoices took ${change} fewer days to collect on average during ${esc(mk.measurement_window)}. Christopher Myers leads both organizations.</p>` : "";
 
+  REGIONS["MARCUS-PERIOD"] = mk.measurement_window ? `<p>${esc(mk.measurement_window)}</p>` : "";
+
   // The headline four, full width, on ink.
   REGIONS["MARCUS-SCORECARD"] = `        <div class="scoregrid">
 ${scorecard.map(scoreTile).join("\n")}
@@ -143,7 +145,7 @@ ${(mk.boundary || [])
         <div class="statrail__row"><dt class="statrail__k">Updated</dt><dd class="statrail__v statrail__v--sm">${esc(context.clarified_on || log.updated)}</dd></div>
         <div class="statrail__row"><dt class="statrail__k">Evidence</dt><dd class="statrail__v statrail__v--sm">Workflow studies + audit log</dd></div>`;
   REGIONS["MARCUS-MEASUREMENT-DETAILS"] = `<div><dt>Reporting period</dt><dd>${esc(mk.measurement_window)}. Measurement context clarified by Christopher Myers on ${esc(context.clarified_on || log.updated)}. The period is identified by month; exact day boundaries are not specified.</dd></div>
-      <div><dt>Source and attribution</dt><dd>B:Side reports these results. The preparation-hours estimate comes from its initial workflow studies; operational activity is reported from its audit log. Christopher Myers leads both organizations. This is first-party reporting, not an independent audit.</dd></div>
+      <div><dt>Source and attribution</dt><dd>B:Side Capital reports these results. The preparation-hours estimate comes from its initial workflow studies; operational activity is reported from its audit log. Christopher Myers leads both organizations. This is first-party reporting, not an independent audit.</dd></div>
       <div><dt>Preparation time</dt><dd>The hours figure estimates returned preparation capacity. ${esc(context.limits || '')} It should not be treated as measured net labor savings, reduced payroll, or an observed annual result.</dd></div>
       <div><dt>Adoption and review</dt><dd>Weekly adoption measures use by week six across ${esc(context.staff_denominator || 'the reported number of')} employees. The percentage is rounded; an exact active-user count is not published. Human approval covers consequential actions during the reported period.</dd></div>`;
   const loanPackage = (mk.before_after || []).find(row => row.key === 'package-504');

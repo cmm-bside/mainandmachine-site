@@ -11,7 +11,7 @@ export function proofBrief(log) {
     'Reported headline results',
     ...(record.scorecard || []).map(f => `- ${f.value}${f.unit ? ' ' + f.unit : ''}: ${f.desc}`), '',
     'Attribution and limits',
-    'B:Side Capital reports these results. Christopher Myers holds leadership roles at B:Side and Main & Machine. This is a founder-affiliated deployment, not an independent audit.',
+    'B:Side Capital reports these results. Christopher Myers holds leadership roles at B:Side Capital and Main & Machine. This is a founder-affiliated deployment, not an independent audit.',
     record.window_note || '',
     ...(record.methodology?.staff_denominator ? [`Staff denominator: ${record.methodology.staff_denominator} employees. The reported adoption percentage is rounded; an exact active-user count is not published.`] : []),
     'The reporting period is identified by month, not exact day boundaries. Preparation hours are estimated from initial workflow studies. The detailed calculation worksheet, sample sizes, and treatment of human review and corrections are not published.',

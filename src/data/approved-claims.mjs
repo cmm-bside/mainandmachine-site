@@ -18,7 +18,7 @@ export const APPROVED_CLAIMS = {
     sources: ['/services/sample-audit/'],
   },
   marcusArchitecture: {
-    text: 'MARCUS processes borrower documents locally on B:Side-owned hardware. Selected tasks can use external models on filtered text. The agreed data boundary determines which processing routes are permitted.',
+    text: 'MARCUS processes borrower documents locally on hardware owned by B:Side Capital. Selected tasks can use external models on filtered text. The agreed data boundary determines which processing routes are permitted.',
     sources: ['/security/', '/work/marcus/results/'],
   },
   privacyFilter: {
@@ -47,5 +47,5 @@ export function marcusMeasuredSummary(proof) {
   const keys = ['hours-returned', 'weekly-adoption', 'identifiers-out', 'human-approved'];
   if (!proof?.signedOff || !keys.every(key => proof.figures?.[key]?.value !== undefined))
     return 'Operational figures are withheld until the case data has written approval.';
-  return `For ${proof.measurementWindow || 'the reported period'}, B:Side reports an estimated ${proof.figures['hours-returned'].value} staff hours of preparation capacity returned, calculated from initial workflow studies; ${proof.figures['weekly-adoption'].value}% weekly staff adoption by week six${proof.staffDenominator ? ` across ${proof.staffDenominator} employees` : ''}; ${proof.figures['identifiers-out'].value} borrower identifiers reported as sent to outside models; and ${proof.figures['human-approved'].value}% of consequential actions approved by a person first. Returned capacity is not measured payroll savings.`;
+  return `For ${proof.measurementWindow || 'the reported period'}, B:Side Capital reports an estimated ${proof.figures['hours-returned'].value} staff hours of preparation capacity returned, calculated from initial workflow studies; ${proof.figures['weekly-adoption'].value}% weekly staff adoption by week six${proof.staffDenominator ? ` across ${proof.staffDenominator} employees` : ''}; ${proof.figures['identifiers-out'].value} borrower identifiers reported as sent to outside models; and ${proof.figures['human-approved'].value}% of consequential actions approved by a person first. Returned capacity is not measured payroll savings.`;
 }

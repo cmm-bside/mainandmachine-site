@@ -81,8 +81,8 @@ before work begins.
 - [MARCUS](/work/marcus/) — a private AI back office built for
   B:Side Capital, an SBA 504 / CDFI lender: 14 AI agents across
   7 departments, built from ~840 source documents.
-  MARCUS processes borrower documents locally on B:Side-owned hardware. Selected tasks can use external models on filtered text. The agreed data boundary determines which processing routes are permitted.
-- [MARCUS reported results](/work/marcus/results/) — For June–August 2026, B:Side reports an estimated 1,240 staff hours of preparation capacity returned, calculated from initial workflow studies; 93% weekly staff adoption by week six across 45 employees; 0 borrower identifiers reported as sent to outside models; and 100% of consequential actions approved by a person first. Returned capacity is not measured payroll savings.
+  MARCUS processes borrower documents locally on hardware owned by B:Side Capital. Selected tasks can use external models on filtered text. The agreed data boundary determines which processing routes are permitted.
+- [MARCUS reported results](/work/marcus/results/) — For June–August 2026, B:Side Capital reports an estimated 1,240 staff hours of preparation capacity returned, calculated from initial workflow studies; 93% weekly staff adoption by week six across 45 employees; 0 borrower identifiers reported as sent to outside models; and 100% of consequential actions approved by a person first. Returned capacity is not measured payroll savings.
   MARCUS results are reported by B:Side Capital. Preparation hours are estimated from initial workflow studies; operational activity is reported from its audit log. Christopher Myers holds leadership roles at both organizations. These are first-party results, not an independent audit or a promise of another client’s outcome.
   Preparation time returned is operating capacity, not automatically reduced payroll or cash savings. Annualized equivalents and calculator scenarios are estimates, not measured annual results or guarantees.
 - [Proof](/work/) — published operational evidence and its measurement limits.
@@ -92,7 +92,7 @@ before work begins.
 ## Security & data handling
 
 - [Security](/security/) — documented MARCUS controls and deployment boundaries.
-  MARCUS processes borrower documents locally on B:Side-owned hardware. Selected tasks can use external models on filtered text. The agreed data boundary determines which processing routes are permitted.
+  MARCUS processes borrower documents locally on hardware owned by B:Side Capital. Selected tasks can use external models on filtered text. The agreed data boundary determines which processing routes are permitted.
   Presidio, originally developed at Microsoft, detects supported personal identifiers for removal before model processing. Automated detection can miss information; filtering is one control alongside routing restrictions, access decisions, and tests using known identifiers.
   MARCUS records actions in an append-only, hash-chained audit log. The chain makes changes to recorded entries detectable when verified; it does not independently validate the underlying action or every operational metric.
   Consequential actions require human approval. The documented controls include

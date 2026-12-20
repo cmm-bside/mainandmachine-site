@@ -101,10 +101,10 @@ const EXPLICIT = {
     footer: `One defined workflow · ${COMPANY.domain}`,
   },
   "/work/": {
-    kicker: "Our work in practice",
-    title: "Inside two Arizona businesses.",
-    subline: "The UNCLE concept and Krazy Cajun’s inventory proposal.",
-    footer: `Plus MARCUS results at B:Side Capital · ${COMPANY.domain}/work`,
+    kicker: "Operating results",
+    title: "MARCUS at B:Side\u00a0Capital",
+    subline: "How a lender prepares loan files for human review.",
+    footer: `Also inside · UNCLE and Krazy Cajun · ${COMPANY.domain}/work`,
   },
   "/calculator/": {
     kicker: "A model, not a promise",

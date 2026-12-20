@@ -142,7 +142,7 @@ const proofFixture = fs.mkdtempSync(path.join(os.tmpdir(), 'mm-proof-withdrawal-
 try {
   const surfaces = {
     'index.html': ['MARCUS-HOME', 'MARCUS-HOME-NOTE', 'MARCUS-504-COMPARISON', 'STATS', 'QUOTES'],
-    'work/index.html': ['MARCUS-SCORECARD-COMPACT'],
+    'work/index.html': ['MARCUS-SCORECARD-COMPACT', 'MARCUS-PERIOD', 'MARCUS-504-COMPARISON'],
     'work/marcus/index.html': ['MARCUS-SCORECARD-COMPACT', 'MARCUS-WINDOW'],
     'work/marcus/results/index.html': [
       'MARCUS-SCORECARD', 'MARCUS-WINDOW', 'MARCUS-RESULTS-CONTEXT', 'MARCUS-MEASUREMENT-DETAILS', 'MARCUS-504-COMPARISON',

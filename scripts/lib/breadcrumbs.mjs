@@ -4,7 +4,7 @@
 // the ancestor chain for free — /work/marcus/results/ yields /, /work/,
 // /work/marcus/ — so no page states its own parents and a trail cannot
 // disagree with the site's shape. What a URL cannot give is a good NAME:
-// "/industries/" is "Who this is for" and "/work/" is "Proof", which no
+// "/industries/" is "Who this is for" and "/work/" is "Results", which no
 // slugifier will ever produce. So the segment labels live here, in one map,
 // instead of being hand-written into 39 pages twice each (once visibly, once
 // in JSON-LD).
@@ -62,7 +62,7 @@ export const CRUMB_LABELS = {
 	"/security/": "Security & data handling",
 	"/services/": "Services",
 	"/terms/": "Terms",
-	"/work/": "Proof",
+	"/work/": "Results",
 
 	// The Field Guide
 	"/guides/ai-agents-vs-automations-vs-integrations/": "Agents vs. automations",

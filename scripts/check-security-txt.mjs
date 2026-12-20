@@ -12,10 +12,7 @@
  *   build date within 30 days of Expires -> loud warning
  *   otherwise                            -> quiet
  *
- * IT DOES NOT ADVANCE THE DATE, deliberately — same reasoning as
- * check-booking-quarter.mjs, which this is modelled on. Renewing the contact
- * window is a statement that someone will still be reading that inbox in a
- * year; a script cannot make that promise on your behalf.
+ * The date stays fixed until someone confirms the inbox will be monitored.
  *
  * It also holds Contact to `email` in site-facts.json. security.txt is a
  * fourth place the address appears, and facts:check cannot see this file (it

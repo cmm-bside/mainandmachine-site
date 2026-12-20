@@ -87,7 +87,7 @@ straight into a JSON-LD offer was never stamped, so it was never checked.
 
 ## New guard: `npm run numbers:check`
 
-`scripts/check-numbers.mjs`, wired into `build:static` between `quarter:check`
+`scripts/check-numbers.mjs`, wired into `build:static` between `meta:check`
 and `security:check`.
 
 | # | Rule | Scope |

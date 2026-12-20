@@ -24,7 +24,7 @@ production with `curl` on the same date.
 `blog:fetch` → `blog:build` → `facts:render` → `llms:build` → `work:build` →
 `testimonials:build` → then the guards: `seo:check`, `facts:check`, `llms:check`,
 `head:check`, `tokens:check`, `css:check`, `placeholders:check`, `links:check`,
-`book:check`, `cta:check`, `meta:check`, `quarter:check`, `security:check`.
+`book:check`, `cta:check`, `meta:check`, `security:check`.
 
 Not in the build (all need Playwright or network): `jsonld:check`, `mono:check`,
 `qa:matrix`, `sweep:mobile`, `shots:mobile`, `audit:mobile`, `test:funnel`,

@@ -395,12 +395,12 @@ ${[...sections, ...indexSections].join("\n\n")}
 
 // /facts.json — the same canonical facts as machine-readable JSON, for
 // agents that prefer structured output over the llms.txt fact sheet.
-const { _meta, ...facts } = COMPANY;
+// Keep the historical slot count out of the public feed.
+const { _meta, buildSlots, ...facts } = COMPANY;
 
 /**
  * Drop every `_`-prefixed key, at any depth. Those are editor notes for
- * whoever opens site-facts.json ("Date the count was last verified by hand…",
- * the booking.quarter instructions), and they were being published verbatim on
+ * maintainers. These notes used to appear verbatim on
  * a public endpoint that exists to feed agents canonical facts. An instruction
  * to a maintainer is not a fact about the business, and shipping one invites a
  * model to quote it back as though it were.

@@ -126,22 +126,6 @@ var FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]
   else if (mq.addListener) mq.addListener(onChange);
 })();
 
-/* The booking-quarter auto-advance was REMOVED 2026-08-04.
-
-   It rewrote .js-book-quarter to the next calendar quarter on every page load,
-   on the theory that a computed value can never go stale. It cannot go stale,
-   but it can be WRONG, and wrong is worse here: the bar states capacity, the
-   pricing page points at it as proof we mean it, and nobody had decided
-   anything when the number changed. In October it would have flipped the whole
-   site to "Booking Q1 delivery" — a claim about next year's capacity — with no
-   human involved, and it would have kept doing that every quarter forever.
-
-   The quarter is now stated by a person in src/data/site-facts.json
-   (booking.quarter), stamped into the markup at build time by facts:render,
-   and held current by scripts/check-booking-quarter.mjs, which warns 30 days
-   out and fails the build once the stated quarter has ended. Forgetting is
-   impossible; guessing is not permitted. See README.md → "Booking quarter". */
-
 /* Sticky mobile offer bar (<=768px).
    Slides in after ~1.5 viewport heights of scroll; dismissible, and the
    dismissal persists for the session. Injected rather than added to 40 pages

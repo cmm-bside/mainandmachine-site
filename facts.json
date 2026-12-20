@@ -86,13 +86,6 @@
   "guarantee": "If a scoped workflow is not live in your operation within 90 days, we keep building at no charge until it is.",
   "rollover": "Your audit fee can be credited toward a sprint signed within 60 days, up to 25% of the sprint price.",
   "annualManaged": "Pay annually and the retainer runs 12 months for the price of 10; unused months are refunded if you leave.",
-  "booking": {
-    "quarter": "Q4 2026"
-  },
-  "buildSlots": {
-    "remaining": 4,
-    "countedOn": "2026-07-30"
-  },
   "runningCosts": "$50–$500/month illustrative planning band for tools and model usage; excludes build, internal labor, hardware, and optional Managed Services from $1,500/month. Actual usage and provider terms determine cost.",
   "delivery": "~90 days per workflow, fixed price quoted in writing before work",
   "freeOffer": "A free preliminary recommendation on one workflow, based on submitted information and reviewed by Christopher Myers within 24 hours. No call or purchase is required.",

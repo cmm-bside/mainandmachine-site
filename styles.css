@@ -1305,17 +1305,14 @@ main:has(> .final:last-child) + .foot { padding-top: 0; border-top: 1px dashed r
    on the element, which would also fade the link inside it. */
 .ticker__left{ color:color-mix(in srgb, var(--ink) 75%, transparent); }
 .ticker__right{ color:var(--ink-muted); }
-/* the separator rides on the second clause so both disappear together at 768 */
-.ticker__clause--alt::before{ content:"·"; margin:0 12px; }
 /* --accent-text, not raw --accent: this is 12px, the smallest type on the site,
    and plain --accent is 4.26:1 on --paper (AA fail). See the MONO/colour notes
    in CLAUDE.md. */
 .ticker__link{ color:var(--accent-text); text-decoration:none; }
 .ticker__link:hover,
 .ticker__link:focus-visible{ text-decoration:underline; text-underline-offset:2px; }
-/* mobile: first clause only */
 @media (max-width:768px){
-  .ticker__clause--alt, .ticker__right{ display:none; }
+  .ticker__right{ display:none; }
 }
 @keyframes mm-pulse{ 0%,100%{ opacity:1; box-shadow:0 0 0 0 rgba(236,108,61,.55); } 50%{ opacity:.45; box-shadow:0 0 0 4px rgba(236,108,61,0); } }
 

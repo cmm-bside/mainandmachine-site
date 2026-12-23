@@ -17,10 +17,14 @@ const fail = (m) => errors.push(m);
 const OLD_BUILD_MARKERS = ["limited slots", 'href="/#work"', "<title>Book an Assessment"];
 // Every current non-blog page carries this banner; blog pages carry their own.
 const CURRENT_BANNER = 'class="ticker"';
+const NEW_QUIET_HEADER = new Set(["/services/", "/pricing/", "/work/"]);
 const BLOG_BANNER = "free essays, a few times a month";
 // These current conversion pages deliberately use a quieter header.
 const CONVERSION_MARKERS = {
-  "/": ['id="home-work-title"', 'href="/plan/"', 'class="prepared-record"', 'data-cta="hero-sample"'],
+  "/": ['id="home-work-title"', 'href="/plan/"', 'class="prepared-record"', 'data-cta="hero-sample"', 'id="home-plan-sample-title"', 'id="working-examples"'],
+  "/services/": ['service-council-intro', 'Practical AI for the work your team repeats.', 'data-cta="page-hero-book"'],
+  "/pricing/": ['id="projects"', 'id="scope-examples"', 'Compare the three options'],
+  "/work/": ['class="case-relation"', 'First-party deployment. Christopher Myers leads both', 'id="marcus"'],
   "/plan/": ['id="workflow"', 'id="plan-faq-title"'],
   "/plan/sample/": ['id="plan-title"', 'class="sample-plan', 'src="/js/pa"'],
 };
@@ -58,6 +62,8 @@ for (const url of urls) {
       if (!body.includes(marker)) fail(`${route}: missing current conversion-page element ${marker}`);
     }
   }
+  if (NEW_QUIET_HEADER.has(route) && body.includes(CURRENT_BANNER))
+    fail(`${route}: obsolete duplicate utility banner still present`);
   if (!isBlog && !isLegal && !CONVERSION_MARKERS[route] && !body.includes(CURRENT_BANNER))
     fail(`${route}: missing current banner "${CURRENT_BANNER}" — possibly a stale copy`);
   if (isBlog && !route.includes(".xml") && !body.includes(BLOG_BANNER) && !body.includes(CURRENT_BANNER))

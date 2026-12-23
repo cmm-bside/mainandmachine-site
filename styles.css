@@ -20,6 +20,7 @@
    the literals here were dead weight that still read like the truth. They are
    gone; the canonical layer below is the only place a brand value is typed. */
 :root {
+  color-scheme: only light; /* This editorial site supplies its own light and dark section colors. */
   /* Legacy tool surfaces share the warm stone palette. */
   --blueprint:  var(--paper-tan);
   --blueprint-2:var(--paper-tan);
@@ -5178,3 +5179,13 @@ section.ink.home-final { background-color: var(--ink); background-image: none; p
   .buyer-proof__record { padding: 24px; }
   .home-buyer .home-proof__footer p { font-size: 12px; }
 }
+
+/* Navigation submenu targets remain generous for keyboard and touch. */
+.nav__menu a { min-height:44px; }
+.nav__caret { min-width:44px; height:44px; }
+@media (min-width:1141px) {
+ .nav__links { align-items:center; }
+ .nav__links > a, .nav__item--menu > a { display:inline-flex; align-items:center; min-height:44px; }
+}
+.plan-entry__intro h1 { letter-spacing:-.035em; }
+.plan-entry__intro h1 .accent-tx { margin-inline-start:.035em; }

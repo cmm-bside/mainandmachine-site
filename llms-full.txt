@@ -8,63 +8,75 @@
 ========================================================================
 PAGE: AI Implementation for Small Business | Main & Machine
 URL: https://www.mainandmachine.com/
-SUMMARY: Help your team follow up on estimates, revise quotes and finish field reports in the tools you already use. Get a free written plan within 24 hours.
+SUMMARY: Practical AI and automation for routine tasks in the software your small business already uses. Get a free written plan within 24 hours.
 ========================================================================
 
 AI & automation for small businesses
 
-# Keep jobs moving when someone’s out of the office.
+# AI that takes repetitive work off your team’s plate.
 
-We build tools in the software you already use. The office can see who owes a customer a call or what’s missing from a client file before it goes to review.
+We build practical AI and automation into the software your business already uses. Follow up with customers, prepare documents and spot missing information sooner. Your people stay in charge.
 
-[Get my free plan](/plan/)
-[See a sample plan](/plan/sample/?offer=sales-follow-up)
+[Get my free written plan](/plan/)
+[Read a sample plan](/plan/sample/)
 
-Christopher Myers emails you a first step within 24 hours. If you can fix it yourself, he’ll tell you how.
+Christopher Myers emails you a first step within 24 hours. No call or purchase required. If you can fix it yourself, he’ll tell you how.
 
-[Watch our founder on ASU News · 1:52](#asu-home)
+From the sample plan 01
+
+## Invoice follow-up
+
+Recommendation : Don’t commission a build yet.
+
+First step : Start with a reliable invoice list and your accounting system’s reminders.
+
+Before spending more : Track checking time and incorrect reminders for one week.
+
+Illustrative advice, not a client result. Your plan addresses the task you describe.
+[Try the interactive examples](#working-examples)
+
+Two ways to start Start small, or build what your business needs.
+
+[01 · Use the tools you have Sales Follow-Up A shared list; your staff makes the calls. $2,000](/sales-follow-up/)
+[02 · Custom build Implementation Sprint 4 to 12 weeks · Optional AI Readiness Audit $3,500–$8,500 $12,000–$45,000](/pricing/)
+
+Built and operating at B:Side Capital
+
+## Loan paperwork prepared. Lending decisions stay human.
+
+We built MARCUS for B:Side Capital, a regulated lender led by our founder. It assembles SBA 504 loan packages from source records for staff review.
+When a fee invoice goes overdue, MARCUS drafts a follow-up for a person to review.
+
+B:Side Capital reported that fee invoices took 9 fewer days to collect on average during June–August 2026. Christopher Myers leads both organizations.
+
+[Walk through the deployment](/work/marcus/)
+
+Delivered : Document preparation inside an operating lender
+
+Human responsibility : Staff review the package and make lending decisions
+
+Evidence : [Published workflow studies and operating notes](/work/marcus/results/)
+
+First-party reporting from B:Side Capital, not an independent audit. Christopher Myers leads both organizations. MARCUS is a larger deployment; its scope and results are not a standard sprint or a forecast for your business.
+
+Try the work
+
+## What would this look like in your business?
+
+Explore four examples of how routine tasks could be easier. Your staff checks the result, makes decisions and stays responsible for what happens next.
+[Compare services](/services/)
+
+Try a working example Illustrative · No real data
 
 Sales Follow-Up · Invented example Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.
 
 [See what’s included ↓](/sales-follow-up/)
 
-[One-time setup Sales Follow-Up $2,000](/sales-follow-up/)
-[Optional planning AI Readiness Audit $3,500–$8,500](/services/ai-readiness-audit/)
-[Custom build · 4 to 12 weeks Implementation Sprint $12,000–$45,000](/pricing/)
-
-In the field
-
-## Inside two Arizona businesses.
-
-[Read the ASU News story](https://news.asu.edu/20261123-business-and-entrepreneurship-students-help-small-businesses-explore-how-ai-can-improve)
-
-Photo by Charlie Leight/ASU News
-
-Sports & Collector Car Center · Tempe
-
-### What does a veteran mechanic see?
-
-Two parts look alike until a mechanic points out a tiny marking. With UNCLE, the mechanic could use smart glasses to record that detail and explain it to the next person at the bench.
-
-[See the UNCLE concept](/work/#uncle)
-
-Photo by Charlie Leight/ASU News
-
-Krazy Cajun Seafood, Hibachi & Bar · Mesa
-
-### How much shrimp should we order?
-
-Frankie Chen estimated his team spent 20 to 30 hours a week on inventory and ordering. We looked at how deliveries and sales could help the kitchen manager decide what to buy.
-
-[See the inventory proposal](/work/#krazy-cajun)
-
-[See MARCUS in production at B:Side Capital](/work/#marcus)
-
 How it works
 
-## Which decisions stay with you?
+## Start with one workflow. Keep decisions with your team.
 
-Start with a job your team handles every week. Try the example, then see how it would fit the tools you already use.
+We start with a job your team handles every week. We check your current tools, build only what is needed and test with your people before it goes live.
 
 ### Sales Follow-Up
 
@@ -138,24 +150,33 @@ Your team gets operating instructions and training. We agree who handles failure
 
 You bring examples, access, and a person to help test. [See how delivery works](/services/ai-implementation/)
 
-Built and operating at B:Side Capital
+Research & proposed concepts
 
-## Loan paperwork prepared. Lending decisions stay human.
+## Two ideas explored in Arizona businesses.
 
-We built MARCUS for B:Side Capital, a regulated lender led by our founder. It assembles SBA 504 loan packages from source records for staff review.
-When a fee invoice goes overdue, MARCUS drafts a follow-up for a person to review.
+[Read the ASU News story](https://news.asu.edu/20261123-business-and-entrepreneurship-students-help-small-businesses-explore-how-ai-can-improve)
 
-B:Side Capital reported that fee invoices took 9 fewer days to collect on average during June–August 2026. Christopher Myers leads both organizations.
+Photo by Charlie Leight/ASU News
 
-[Walk through the deployment](/work/marcus/)
+Sports & Collector Car Center · Tempe
 
-Delivered : Document preparation inside an operating lender
+### What does a veteran mechanic see?
 
-Human responsibility : Staff review the package and make lending decisions
+Two parts look alike until a mechanic points out a tiny marking. With UNCLE, the mechanic could use smart glasses to record that detail and explain it to the next person at the bench.
 
-Evidence : [Published workflow studies and operating notes](/work/marcus/results/)
+[See the UNCLE concept](/work/#uncle)
 
-First-party reporting from B:Side Capital, not an independent audit. Christopher Myers leads both organizations. MARCUS is a larger deployment; its scope and results are not a standard sprint or a forecast for your business.
+Photo by Charlie Leight/ASU News
+
+Krazy Cajun Seafood, Hibachi & Bar · Mesa
+
+### How much shrimp should we order?
+
+Frankie Chen estimated his team spent 20 to 30 hours a week on inventory and ordering. We looked at how deliveries and sales could help the kitchen manager decide what to buy.
+
+[See the inventory proposal](/work/#krazy-cajun)
+
+[See MARCUS, our separate production deployment at B:Side Capital](/work/#marcus)
 
 When the investment fits
 
@@ -185,18 +206,6 @@ Free. No call or purchase required. An initial recommendation, not a system asse
 Christopher Myers
 Founder & Chairman · Your plan reviewer
 [Prefer to talk? Book a free call](/book/)
-
-From the sample plan 01
-
-## Invoice follow-up
-
-Recommendation : Don’t commission a build yet.
-
-First step : Start with a reliable invoice list and your accounting system’s reminders.
-
-Before spending more : Track checking time and incorrect reminders for one week.
-
-Illustrative advice, not a client result. Your plan addresses the task you describe.
 
 ========================================================================
 PAGE: Sales Follow-Up for Contractors | Main & Machine
@@ -333,9 +342,9 @@ SUMMARY: Tell us where work gets stuck. Get a free recommendation reviewed by Ch
 
 Free workflow plan
 
-# What does your team keep doing by hand?
+# Get a practical plan for one recurring task.
 
-Describe one recurring task and the tools involved. We’ll email a practical first step within 24 hours, with the facts to check before spending more.
+Describe one recurring task and your tools. We’ll email a practical first step within 24 hours, before you spend anything.
 
 Free. Reviewed by Christopher Myers.
 No call or purchase required.
@@ -526,9 +535,9 @@ SUMMARY: Compare sales follow-up, estimating, field reports, private AI workspac
 
 AI services for small business
 
-# Fix the handoff that keeps holding you up.
+# Practical AI for the work your team repeats.
 
-Some teams need a better way to use software they already own. Others need us to build something. Christopher Myers reviews the work with you before you decide what’s worth paying for.
+Some teams need a better way to use software they already own. Others need us to build something. We’ll help you find the right starting point.
 [Get my free plan →](/plan/)[Prefer to talk? Book a free call →](/book/)
 Reviewed by Christopher Myers · Emailed within 24 hours · No call required
 
@@ -552,9 +561,7 @@ Sales Follow-Up · Invented example Your estimator is out. Maya promised the Oak
 
 [See what’s included ↓](/services/#sales-follow-up-scope)
 
-#### What you get for free
-
-Christopher Myers reviews your request and emails a written recommendation within 24 hours. No call or purchase required.
+#### See what a recommendation looks like
 
 [Read a sample plan →](/plan/sample/?offer=sales-follow-up)
 
@@ -587,9 +594,7 @@ Estimate Assistant · Invented example At $650 per room, adding two rooms to a t
 
 [See what’s included ↓](/services/#estimate-assistant-scope)
 
-#### What you get for free
-
-Christopher Myers reviews your request and emails a written recommendation within 24 hours. No call or purchase required.
+#### See what a recommendation looks like
 
 [Read a sample plan →](/plan/sample/?offer=estimate-assistant)
 
@@ -621,9 +626,7 @@ Field Report Assistant · Invented example The site report includes the inspecto
 
 [See what’s included ↓](/services/#field-report-assistant-scope)
 
-#### What you get for free
-
-Christopher Myers reviews your request and emails a written recommendation within 24 hours. No call or purchase required.
+#### See what a recommendation looks like
 
 [Read a sample plan →](/plan/sample/?offer=field-report-assistant)
 
@@ -1176,10 +1179,10 @@ Pricing
 
 # What will it cost to fix?
 
-For $2,000 , we set up a shared call list so the office can cover for an estimator who’s out. We check that your software supports it before you commit.
+Start with a fixed-price setup for a familiar workflow, an optional audit to identify the right investment, or a custom build. We check what your current software can do before you commit.
 
-[Get my free plan](/plan/?offer=sales-follow-up)
-[See the Sales Follow-Up setup](/sales-follow-up/)
+[Get my free plan](/plan/)
+[Compare the three options](#projects)
 
 Project What you get Project price
 

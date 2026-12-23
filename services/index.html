@@ -17,7 +17,7 @@
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Main &amp; Machine. Fix the handoff that keeps holding you up." />
+<meta property="og:image:alt" content="Main &amp; Machine. Practical AI for the work your team repeats." />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
@@ -27,9 +27,9 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-var.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/spacemono-latin-400.woff2" crossorigin />
-<link rel="stylesheet" href="/styles.css?v=163" />
+<link rel="stylesheet" href="/styles.css?v=164" />
 <link rel="stylesheet" href="/project-guide.css?v=1" />
-<link rel="stylesheet" href="/workflow-demos.css?v=4" />
+<link rel="stylesheet" href="/workflow-demos.css?v=5" />
 <script defer src="/js/workflow-demos.js?v=4"></script>
 <link rel="alternate" type="application/rss+xml" title="The Ampersand" href="https://www.mainandmachine.com/blog/rss.xml" />
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text facts for AI systems" />
@@ -315,16 +315,6 @@
 <body class="funnel-services">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============ OPERATOR CHROME ============ -->
-<div class="ticker" role="region" aria-label="Announcements">
-  <div class="wrap ticker__inner">
-    <span class="ticker__left">
-      <span class="ticker__clause">Start with a <a data-cta="ticker" class="ticker__link" href="/plan/">free workflow plan</a></span>
-    </span>
-    <span class="ticker__right">Denver &middot; Phoenix &middot; Remote</span>
-  </div>
-</div>
-
 <!-- ============ NAV ============ -->
 <header class="nav">
   <div class="wrap nav__inner">
@@ -333,13 +323,18 @@
       <span class="logo__word">Main <span class="amp">&amp;</span> Machine</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Main navigation">
-      <a href="/services/">Services</a>
-      <a href="/sales-follow-up/">Sales Follow-Up</a>
+      <div class="nav__item--menu">
+        <a href="/services/">Services</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-services-menu" aria-label="Services menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-services-menu"><a href="/sales-follow-up/">Sales Follow-Up</a></div>
+      </div>
       <a href="/work/">Results</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/books/">Books</a>
-      <a href="/guides/">Guides</a>
-      <a href="/blog/">Blog</a>
+      <div class="nav__item--menu">
+        <a href="/guides/">Resources</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-resources-menu" aria-label="Resources menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-resources-menu"><a href="/books/">Books</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a></div>
+      </div>
     </nav>
     <div class="nav__right">
       <a data-cta="nav" aria-label="Get my free plan" class="btn btn--primary" href="/plan/"><span class="btn__full">Get my free plan</span><span class="btn__short" aria-hidden="true">Free plan</span> <span class="arr" aria-hidden="true">&#8594;</span></a>
@@ -350,13 +345,13 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="section paper pagehero"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb">
+<section class="section paper pagehero service-council-intro"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb">
     <ol class="crumb__list">
       <li><a href="/">Main &amp; Machine</a></li>
       <li><span aria-current="page">Services</span></li>
     </ol>
   </nav>
-<div class="funnel-intro"><span class="kicker">AI services for small business</span><h1 class="h2 mt-s">Fix the handoff that keeps holding you up.</h1><p class="lead mt-s">Some teams need a better way to use software they already own. Others need us to build something. Christopher Myers reviews the work with you before you decide what’s worth paying for.</p><div class="hero__cta"><a data-cta="page-hero" class="btn btn--primary" href="/plan/">Get my free plan <span class="arr">&#8594;</span></a><a data-cta="page-hero-book" href="/book/">Prefer to talk? Book a free call <span class="arr">&#8594;</span></a></div><p class="hero__note">Reviewed by Christopher Myers · Emailed within 24 hours · No call required</p></div></div></section>
+<div class="funnel-intro"><span class="kicker">AI services for small business</span><h1 class="h2 mt-s">Practical AI for the work your team repeats.</h1><p class="lead mt-s">Some teams need a better way to use software they already own. Others need us to build something. We’ll help you find the right starting point.</p><div class="hero__cta"><a data-cta="page-hero" class="btn btn--primary" href="/plan/">Get my free plan <span class="arr">&#8594;</span></a><a data-cta="page-hero-book" href="/book/">Prefer to talk? Book a free call <span class="arr">&#8594;</span></a></div><p class="hero__note">Reviewed by Christopher Myers · Emailed within 24 hours · No call required</p></div></div></section>
 <section class="section paper-2 project-guide" id="projects" aria-labelledby="project-heading">
   <div class="wrap">
     <div class="head-block">
@@ -377,8 +372,7 @@
           <a href="/services/#sales-follow-up-scope">See what’s included ↓</a></div>
         </div>
         <div class="wf-next">
-          <h4>What you get for free</h4>
-          <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> reviews your request and emails a written recommendation within 24 hours. No call or purchase required.</p></div>
+          <h4>See what a recommendation looks like</h4>
           <a href="/plan/sample/?offer=sales-follow-up" data-cta="services-sales-follow-up-sample">Read a sample plan →</a>
         </div>
       </div>
@@ -409,8 +403,7 @@
           <a href="/services/#estimate-assistant-scope">See what’s included ↓</a></div>
         </div>
         <div class="wf-next">
-          <h4>What you get for free</h4>
-          <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> reviews your request and emails a written recommendation within 24 hours. No call or purchase required.</p></div>
+          <h4>See what a recommendation looks like</h4>
           <a href="/plan/sample/?offer=estimate-assistant" data-cta="services-estimate-assistant-sample">Read a sample plan →</a>
         </div>
       </div>
@@ -438,8 +431,7 @@
           <a href="/services/#field-report-assistant-scope">See what’s included ↓</a></div>
         </div>
         <div class="wf-next">
-          <h4>What you get for free</h4>
-          <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> reviews your request and emails a written recommendation within 24 hours. No call or purchase required.</p></div>
+          <h4>See what a recommendation looks like</h4>
           <a href="/plan/sample/?offer=field-report-assistant" data-cta="services-field-report-assistant-sample">Read a sample plan →</a>
         </div>
       </div>

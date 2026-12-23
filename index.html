@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AI Implementation for Small Business | Main &amp; Machine</title>
-<meta name="description" content="Help your team follow up on estimates, revise quotes and finish field reports in the tools you already use. Get a free written plan within 24 hours." />
+<meta name="description" content="Practical AI and automation for routine tasks in the software your small business already uses. Get a free written plan within 24 hours." />
 <link rel="canonical" href="https://www.mainandmachine.com/" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Main &amp; Machine" />
 <meta property="og:title" content="AI Implementation for Small Business | Main &amp; Machine" />
-<meta property="og:description" content="Help your team follow up on estimates, revise quotes and finish field reports in the tools you already use. Get a free written plan within 24 hours." />
+<meta property="og:description" content="Practical AI and automation for routine tasks in the software your small business already uses. Get a free written plan within 24 hours." />
 <meta property="og:url" content="https://www.mainandmachine.com/" />
 <meta property="og:image" content="https://www.mainandmachine.com/images/og/home.png?v=20261220" />
 <meta property="og:image:type" content="image/png" />
@@ -22,16 +22,16 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="AI Implementation for Small Business | Main &amp; Machine" />
-<meta name="twitter:description" content="Help your team follow up on estimates, revise quotes and finish field reports in the tools you already use. Get a free written plan within 24 hours." />
+<meta name="twitter:description" content="Practical AI and automation for routine tasks in the software your small business already uses. Get a free written plan within 24 hours." />
 <meta name="twitter:image" content="https://www.mainandmachine.com/images/og/home.png?v=20261220" />
 <meta name="twitter:image:alt" content="Main &amp; Machine. Keep jobs moving when someone’s out of the office." />
 
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-var.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/spacemono-latin-400.woff2" crossorigin />
-<link rel="stylesheet" href="/styles.css?v=163" />
+<link rel="stylesheet" href="/styles.css?v=164" />
 <link rel="stylesheet" href="/asu-feature.css?v=2" />
 <link rel="stylesheet" href="/project-guide.css?v=1" />
-<link rel="stylesheet" href="/workflow-demos.css?v=4" />
+<link rel="stylesheet" href="/workflow-demos.css?v=5" />
 <script defer src="/js/workflow-demos.js?v=4"></script>
 <link rel="alternate" type="application/rss+xml" title="The Ampersand" href="https://www.mainandmachine.com/blog/rss.xml" />
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text facts for AI systems" />
@@ -178,7 +178,7 @@
       "@id": "https://www.mainandmachine.com/#webpage",
       "url": "https://www.mainandmachine.com/",
       "name": "AI Implementation for Small Business | Main & Machine",
-      "description": "Help your team follow up on estimates, revise quotes and finish field reports in the tools you already use. Get a free written plan within 24 hours.",
+      "description": "Practical AI and automation for routine tasks in the software your small business already uses. Get a free written plan within 24 hours.",
       "isPartOf": {
         "@id": "https://www.mainandmachine.com/#website"
       },
@@ -237,13 +237,18 @@
       <span class="logo__word">Main <span class="amp">&amp;</span> Machine</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Main navigation">
-      <a href="/services/">Services</a>
-      <a href="/sales-follow-up/">Sales Follow-Up</a>
+      <div class="nav__item--menu">
+        <a href="/services/">Services</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-services-menu" aria-label="Services menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-services-menu"><a href="/sales-follow-up/">Sales Follow-Up</a></div>
+      </div>
       <a href="/work/">Results</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/books/">Books</a>
-      <a href="/guides/">Guides</a>
-      <a href="/blog/">Blog</a>
+      <div class="nav__item--menu">
+        <a href="/guides/">Resources</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-resources-menu" aria-label="Resources menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-resources-menu"><a href="/books/">Books</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a></div>
+      </div>
     </nav>
     <div class="nav__right">
       <a data-cta="nav" aria-label="Get my free plan" class="btn btn--primary" href="/plan/"><span class="btn__full">Get my free plan</span><span class="btn__short" aria-hidden="true">Free plan</span> <span class="arr" aria-hidden="true">&#8594;</span></a>
@@ -258,65 +263,47 @@
   <div class="wrap wf-grid">
     <div class="wf-copy">
       <span class="kicker">AI &amp; automation for small businesses</span>
-      <h1 id="home-title">Keep jobs moving <br>when someone’s <br><span>out of the office.</span></h1>
-      <p class="wf-lead">We build tools in the software you already use. The office can see who owes a customer a call or what’s missing from a client file before it goes to review.</p>
+      <h1 id="home-title">AI that takes repetitive work <span>off your team’s plate.</span></h1>
+      <p class="wf-lead">We build practical AI and automation into the software your business already uses. Follow up with customers, prepare documents and spot missing information sooner. Your people stay in charge.</p>
       <div class="wf-cta">
-        <a data-cta="hero" class="btn btn--primary btn--lg" href="/plan/">Get my free plan <span class="arr" aria-hidden="true">→</span></a>
-        <a data-cta="hero-sample" href="/plan/sample/?offer=sales-follow-up">See a sample plan <span aria-hidden="true">→</span></a>
+        <a data-cta="hero" class="btn btn--primary btn--lg" href="/plan/">Get my free written plan <span class="arr" aria-hidden="true">→</span></a>
+        <a data-cta="hero-sample" href="/plan/sample/">Read a sample plan <span aria-hidden="true">→</span></a>
       </div>
-      <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> emails you a first step within 24 hours. If you can fix it yourself, he’ll tell you how.</p></div>
-      <a class="wf-watch" href="#asu-home"><span aria-hidden="true">▷</span> <span>Watch our founder on <strong>ASU News</strong> · 1:52</span> <span aria-hidden="true">↓</span></a>
+      <div class="wf-review"><img src="/images/christopher-myers-hedcut-sq.webp" alt="" aria-hidden="true" width="46" height="46" decoding="async" /><p><strong>Christopher Myers</strong> emails you a first step within 24 hours. No call or purchase required. If you can fix it yourself, he’ll tell you how.</p></div>
+
     </div>
-    <div class="wf-panel" data-home-demo>
+  <aside class="home-plan-card buyer-plan-preview" aria-labelledby="home-plan-sample-title"><div class="home-plan-card__masthead"><span class="kicker kicker--plain">From the sample plan</span><span class="home-plan-card__folio">01</span></div><h2 id="home-plan-sample-title">Invoice follow-up</h2><dl><div><dt>Recommendation</dt><dd>Don’t commission a build yet.</dd></div><div><dt>First step</dt><dd>Start with a reliable invoice list and your accounting system’s reminders.</dd></div><div><dt>Before spending more</dt><dd>Track checking time and incorrect reminders for one week.</dd></div></dl><p class="home-sample-disclosure">Illustrative advice, not a client result. Your plan addresses the task you describe.</p><a class="home-text-link" href="#working-examples">Try the interactive examples <span aria-hidden="true">→</span></a></aside>
+  </div>
+  <div class="wf-prices"><div class="wrap wf-paths">
+    <div class="wf-paths-label"><span class="kicker">Two ways to start</span><p>Start small, or build what your business needs.</p></div>
+    <a href="/sales-follow-up/" data-cta="home-setup"><span><small>01 · Use the tools you have</small>Sales Follow-Up<br><span class="wf-path-description">A shared list; your staff makes the calls.</span></span><b data-fact="setup">$2,000</b><span aria-hidden="true">→</span></a>
+    <a data-cta="hero-pricing" href="/pricing/"><span><small>02 · Custom build</small>Implementation Sprint<br><span class="wf-path-description"><span data-fact="timeline-sprint">4 to 12 weeks</span> · Optional AI Readiness Audit <span data-fact="price-audit">$3,500–$8,500</span></span></span><b data-fact="price-sprint">$12,000–$45,000</b><span aria-hidden="true">→</span></a>
+  </div></div>
+</section>
+<section class="section ink home-proof" aria-labelledby="home-proof-title"><div class="wrap">
+  <div class="buyer-proof">
+    <div><span class="kicker">Built and operating at B:Side Capital</span><h2 id="home-proof-title">Loan paperwork prepared.<br>Lending decisions stay human.</h2><p>We built MARCUS for B:Side Capital, a regulated lender led by our founder. It assembles SBA 504 loan packages from source records for staff review.</p><p>When a fee invoice goes overdue, MARCUS drafts a follow-up for a person to review.</p><!-- BUILD-LOG:MARCUS-RECEIVABLES -->
+<p data-figure="days-to-collect">B:Side Capital reported that fee invoices took 9 fewer days to collect on average during June–August 2026. Christopher Myers leads both organizations.</p>
+<!-- /BUILD-LOG:MARCUS-RECEIVABLES --><a class="home-text-link" href="/work/marcus/">Walk through the deployment <span aria-hidden="true">&#8594;</span></a></div>
+    <div class="buyer-proof__record"><img src="/images/bside-capital-color.png" alt="B:Side Capital" width="155" height="72" loading="lazy" decoding="async"/><dl><div><dt>Delivered</dt><dd>Document preparation inside an operating lender</dd></div><div><dt>Human responsibility</dt><dd>Staff review the package and make lending decisions</dd></div><div><dt>Evidence</dt><dd><a href="/work/marcus/results/">Published workflow studies and operating notes <span aria-hidden="true">&#8594;</span></a></dd></div></dl></div>
+  </div>
+  <div class="home-proof__footer"><!-- BUILD-LOG:MARCUS-HOME-NOTE — rendered from data/build-log.json by scripts/build-work.mjs. Never hand-edit. -->
+<p>First-party reporting from B:Side Capital, not an independent audit. Christopher Myers leads both organizations. MARCUS is a larger deployment; its scope and results are not a standard sprint or a forecast for your business.</p>
+<!-- /BUILD-LOG:MARCUS-HOME-NOTE --></div>
+</div></section>
+
+<section class="section paper wf-example-section" id="working-examples" aria-labelledby="working-example-title"><div class="wrap wf-grid">
+    <div class="wf-copy"><span class="kicker">Try the work</span><h2 id="working-example-title">What would this look like in your business?</h2><p class="wf-lead">Explore four examples of how routine tasks could be easier. Your staff checks the result, makes decisions and stays responsible for what happens next.</p><a class="home-text-link" href="/services/">Compare services <span aria-hidden="true">→</span></a></div>
+    <div class="wf-panel" data-home-demo><div class="wf-demo-caption"><span>Try a working example</span><span>Illustrative · No real data</span></div>
       <div class="wf-tabs" role="group" aria-label="Choose a working example" hidden></div>
       <div class="wf-sheet" data-demo="sales-follow-up" aria-label="Sales Follow-Up example" role="region">
           <div class="wf-fallback"><strong>Sales Follow-Up · Invented example</strong><p>Your estimator is out. Maya promised the Oak Street customer a call on Friday. The office can see that the call is overdue, log the outcome and assign a new date.</p>
           <a href="/sales-follow-up/" data-cta="home-fallback">See what’s included ↓</a></div>
         </div>
     </div>
-  </div>
-  <div class="wf-prices"><div class="wrap">
-    <a href="/sales-follow-up/" data-cta="home-setup"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
-      <span><small>One-time setup</small>Sales Follow-Up</span><b data-fact="setup">$2,000</b><span aria-hidden="true">→</span></a>
-    <a href="/services/ai-readiness-audit/" data-cta="home-audit">
-      <span><small>Optional planning</small>AI Readiness Audit</span><b data-fact="price-audit">$3,500–$8,500</b><span aria-hidden="true">→</span></a>
-    <a data-cta="hero-pricing" href="/pricing/"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7 12 2l10 5v10l-10 5-10-5Z M2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"/></svg>
-      <span><small>Custom build · <span data-fact="timeline-sprint">4 to 12 weeks</span></small>Implementation Sprint</span><b data-fact="price-sprint">$12,000–$45,000</b><span aria-hidden="true">→</span></a>
-  </div></div>
-</section>
-<section class="field-visits paper" id="arizona-projects" aria-labelledby="field-title">
-  <div class="wrap">
-    <header class="field-intro">
-      <div><span class="kicker">In the field</span><h2 id="field-title">Inside two Arizona businesses.</h2></div>
-      <a href="https://news.asu.edu/20261123-business-and-entrepreneurship-students-help-small-businesses-explore-how-ai-can-improve">Read the ASU News story <span aria-hidden="true">↗</span></a>
-    </header>
-    <div class="field-pair">
-      <article>
-        <figure class="field-photo">
-          <img src="/images/asu-collector-car.webp" alt="Joe Ritz talks with the team beside a turquoise convertible at Sports &amp; Collector Car Center." width="900" height="600" loading="lazy" decoding="async" />
-          <figcaption>Photo by Charlie Leight/ASU News</figcaption>
-        </figure>
-        <p class="asu-meta">Sports &amp; Collector Car Center · Tempe</p>
-        <h3>What does a veteran mechanic see?</h3>
-        <p>Two parts look alike until a mechanic points out a tiny marking. With UNCLE, the mechanic could use smart glasses to record that detail and explain it to the next person at the bench.</p>
-        <a href="/work/#uncle" data-cta="home-uncle">See the UNCLE concept <span aria-hidden="true">→</span></a>
-      </article>
-      <article>
-        <figure class="field-photo">
-          <img src="/images/asu-krazy-cajun.webp" alt="Frankie Chen talks with the team in the dining room at Krazy Cajun in Mesa." width="900" height="600" loading="lazy" decoding="async" />
-          <figcaption>Photo by Charlie Leight/ASU News</figcaption>
-        </figure>
-        <p class="asu-meta">Krazy Cajun Seafood, Hibachi &amp; Bar · Mesa</p>
-        <h3>How much shrimp should we order?</h3>
-        <p>Frankie Chen estimated his team spent 20 to 30 hours a week on inventory and ordering. We looked at how deliveries and sales could help the kitchen manager decide what to buy.</p>
-        <a href="/work/#krazy-cajun" data-cta="home-krazy-cajun">See the inventory proposal <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-    <p class="results-jump"><a href="/work/#marcus" data-cta="home-marcus-results">See MARCUS in production at B:Side Capital <span aria-hidden="true">→</span></a></p>
-  </div>
-</section>
+  </div></section>
 <section class="section paper-2 paper-texture home-work" id="work" aria-labelledby="home-work-title"><div class="wrap">
-  <div class="home-section-head"><div><span class="kicker">How it works</span><h2 id="home-work-title">Which decisions<br>stay with you?</h2></div><p>Start with a job your team handles every week. Try the example, then see how it would fit the tools you already use.</p></div>
+  <div class="home-section-head"><div><span class="kicker">How it works</span><h2 id="home-work-title">Start with one workflow.<br>Keep decisions with your team.</h2></div><p>We start with a job your team handles every week. We check your current tools, build only what is needed and test with your people before it goes live.</p></div>
   <div class="home-task-grid wf-machines">
     <article class="home-task">
       <img src="/images/editorial/ai-lead-response-automation-640.webp" alt="An inquiry goes through a timer to the person responsible for calling." width="640" height="427" loading="lazy" decoding="async" />
@@ -375,17 +362,38 @@
   </ol>
   <p class="buyer-part">You bring examples, access, and a person to help test. <a href="/services/ai-implementation/">See how delivery works <span aria-hidden="true">&#8594;</span></a></p>
 </div></section>
-<section class="section ink home-proof" aria-labelledby="home-proof-title"><div class="wrap">
-  <div class="buyer-proof">
-    <div><span class="kicker">Built and operating at B:Side Capital</span><h2 id="home-proof-title">Loan paperwork prepared.<br>Lending decisions stay human.</h2><p>We built MARCUS for B:Side Capital, a regulated lender led by our founder. It assembles SBA 504 loan packages from source records for staff review.</p><p>When a fee invoice goes overdue, MARCUS drafts a follow-up for a person to review.</p><!-- BUILD-LOG:MARCUS-RECEIVABLES -->
-<p data-figure="days-to-collect">B:Side Capital reported that fee invoices took 9 fewer days to collect on average during June–August 2026. Christopher Myers leads both organizations.</p>
-<!-- /BUILD-LOG:MARCUS-RECEIVABLES --><a class="home-text-link" href="/work/marcus/">Walk through the deployment <span aria-hidden="true">&#8594;</span></a></div>
-    <div class="buyer-proof__record"><img src="/images/bside-capital-color.png" alt="B:Side Capital" width="155" height="72" loading="lazy" decoding="async"/><dl><div><dt>Delivered</dt><dd>Document preparation inside an operating lender</dd></div><div><dt>Human responsibility</dt><dd>Staff review the package and make lending decisions</dd></div><div><dt>Evidence</dt><dd><a href="/work/marcus/results/">Published workflow studies and operating notes <span aria-hidden="true">&#8594;</span></a></dd></div></dl></div>
+
+<section class="field-visits paper" id="arizona-projects" aria-labelledby="field-title">
+  <div class="wrap">
+    <header class="field-intro">
+      <div><span class="kicker">Research &amp; proposed concepts</span><h2 id="field-title">Two ideas explored in Arizona businesses.</h2></div>
+      <a href="https://news.asu.edu/20261123-business-and-entrepreneurship-students-help-small-businesses-explore-how-ai-can-improve">Read the ASU News story <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="field-pair">
+      <article>
+        <figure class="field-photo">
+          <img src="/images/asu-collector-car.webp" alt="Joe Ritz talks with the team beside a turquoise convertible at Sports &amp; Collector Car Center." width="900" height="600" loading="lazy" decoding="async" />
+          <figcaption>Photo by Charlie Leight/ASU News</figcaption>
+        </figure>
+        <p class="asu-meta">Sports &amp; Collector Car Center · Tempe</p>
+        <h3>What does a veteran mechanic see?</h3>
+        <p>Two parts look alike until a mechanic points out a tiny marking. With UNCLE, the mechanic could use smart glasses to record that detail and explain it to the next person at the bench.</p>
+        <a href="/work/#uncle" data-cta="home-uncle">See the UNCLE concept <span aria-hidden="true">→</span></a>
+      </article>
+      <article>
+        <figure class="field-photo">
+          <img src="/images/asu-krazy-cajun.webp" alt="Frankie Chen talks with the team in the dining room at Krazy Cajun in Mesa." width="900" height="600" loading="lazy" decoding="async" />
+          <figcaption>Photo by Charlie Leight/ASU News</figcaption>
+        </figure>
+        <p class="asu-meta">Krazy Cajun Seafood, Hibachi &amp; Bar · Mesa</p>
+        <h3>How much shrimp should we order?</h3>
+        <p>Frankie Chen estimated his team spent 20 to 30 hours a week on inventory and ordering. We looked at how deliveries and sales could help the kitchen manager decide what to buy.</p>
+        <a href="/work/#krazy-cajun" data-cta="home-krazy-cajun">See the inventory proposal <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    <p class="results-jump"><a href="/work/#marcus" data-cta="home-marcus-results">See MARCUS, our separate production deployment at B:Side Capital <span aria-hidden="true">→</span></a></p>
   </div>
-  <div class="home-proof__footer"><!-- BUILD-LOG:MARCUS-HOME-NOTE — rendered from data/build-log.json by scripts/build-work.mjs. Never hand-edit. -->
-<p>First-party reporting from B:Side Capital, not an independent audit. Christopher Myers leads both organizations. MARCUS is a larger deployment; its scope and results are not a standard sprint or a forecast for your business.</p>
-<!-- /BUILD-LOG:MARCUS-HOME-NOTE --></div>
-</div></section>
+</section>
 <section class="section paper" id="pricing" aria-labelledby="home-price-title"><div class="wrap">
   <div class="home-build-note">
     <div class="home-build-note__intro"><span class="kicker">When the investment fits</span><h2 id="home-price-title">Repeated work.<br>A meaningful cost.</h2><p>A build makes sense when the cost of delays or rework justifies it and your current tools can’t solve the problem.</p><p>Count the time it takes to check and correct the work. If you save an hour, what will your team do with it?</p><p class="buyer-simple">If your sales software already tracks open estimates, our <a href="/sales-follow-up/" data-cta="home-price-calls">Sales Follow-Up setup</a> gives the team a daily call list for <span data-fact="setup">$2,000</span>.</p><a href="/pricing/#payments">See how paying in stages works <span aria-hidden="true">&#8594;</span></a></div>
@@ -396,7 +404,7 @@
 <!-- /TESTIMONIALS -->
 <section class="section paper-2 home-plan-close" id="paths" aria-labelledby="home-close-title"><div class="wrap home-plan-close__grid">
   <div><span class="kicker">Start with one task</span><h2 id="home-close-title">Tell us what your team keeps doing by hand.</h2><p class="lead">Describe the task and the tools involved. Christopher Myers will review it and email a practical first step within 24 hours, with the facts to check before spending more.</p><div class="home-actions"><a data-cta="final-cta" class="btn btn--primary btn--lg" href="/plan/">Get my free plan <span class="arr" aria-hidden="true">&#8594;</span></a><a data-cta="final-sample" class="home-text-link" href="/plan/sample/">Read a sample plan <span aria-hidden="true">&#8594;</span></a></div><p class="home-note">Free. No call or purchase required. An initial recommendation, not a system assessment or fixed quote.</p><div class="home-reviewer" id="about"><img src="/images/christopher-myers-hedcut.webp?v=3" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"/><p><strong>Christopher Myers</strong><br>Founder &amp; Chairman · Your plan reviewer<br><a data-cta="final-book" href="/book/">Prefer to talk? Book a free call <span aria-hidden="true">&#8594;</span></a></p></div></div>
-  <aside class="home-plan-card buyer-plan-preview" aria-labelledby="home-plan-sample-title"><div class="home-plan-card__masthead"><span class="kicker kicker--plain">From the sample plan</span><span class="home-plan-card__folio">01</span></div><h2 id="home-plan-sample-title">Invoice follow-up</h2><dl><div><dt>Recommendation</dt><dd>Don’t commission a build yet.</dd></div><div><dt>First step</dt><dd>Start with a reliable invoice list and your accounting system’s reminders.</dd></div><div><dt>Before spending more</dt><dd>Track checking time and incorrect reminders for one week.</dd></div></dl><p class="home-sample-disclosure">Illustrative advice, not a client result. Your plan addresses the task you describe.</p></aside>
+
 </div></section>
 </main>
 <footer class="foot">

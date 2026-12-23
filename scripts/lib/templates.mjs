@@ -222,13 +222,18 @@ export function nav() {
       <span class="logo__word">Main <span class="amp">&amp;</span> Machine</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Main navigation">
-      <a href="/services/">Services</a>
-      <a href="/sales-follow-up/">Sales Follow-Up</a>
+      <div class="nav__item--menu">
+        <a href="/services/">Services</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-services-menu" aria-label="Services menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-services-menu"><a href="/sales-follow-up/">Sales Follow-Up</a></div>
+      </div>
       <a href="/work/">Results</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/books/">Books</a>
-      <a href="/guides/">Guides</a>
-      <a href="/blog/">Blog</a>
+      <div class="nav__item--menu">
+        <a href="/guides/">Resources</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-resources-menu" aria-label="Resources menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-resources-menu"><a href="/books/">Books</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a></div>
+      </div>
     </nav>
     <div class="nav__right">
       <a data-cta="nav" aria-label="Get my free plan" class="btn btn--primary" href="/plan/"><span class="btn__full">Get my free plan</span><span class="btn__short" aria-hidden="true">Free plan</span> <span class="arr" aria-hidden="true">&#8594;</span></a>

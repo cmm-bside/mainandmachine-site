@@ -27,7 +27,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-var.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/spacemono-latin-400.woff2" crossorigin />
-<link rel="stylesheet" href="/styles.css?v=163" />
+<link rel="stylesheet" href="/styles.css?v=164" />
 <link rel="stylesheet" href="/asu-feature.css?v=2" />
 <link rel="alternate" type="application/rss+xml" title="The Ampersand" href="https://www.mainandmachine.com/blog/rss.xml" />
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text facts for AI systems" />
@@ -101,7 +101,7 @@
   #main .case-index a { padding:10px; gap:2px; }
   .case-index strong { font-size:clamp(13px,3.6vw,16px); }
   .case-index a > span { font-size:10px; }
-  .case-index small { display:none; }
+  .case-index small { display:block; font-size:9px; line-height:1.25; }
   #marcus.case-lead { padding-block:30px 38px; }
   .case-copy h1 { font-size:clamp(37px,10.8vw,53px); margin:14px 0; }
   .case-copy p,.case-follow p { font-size:16px; }
@@ -283,16 +283,6 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============ OPERATOR CHROME ============ -->
-<div class="ticker" role="region" aria-label="Announcements">
-  <div class="wrap ticker__inner">
-    <span class="ticker__left">
-      <span class="ticker__clause">Start with a <a data-cta="ticker" class="ticker__link" href="/plan/">free workflow plan</a></span>
-    </span>
-    <span class="ticker__right">Denver &middot; Phoenix &middot; Remote</span>
-  </div>
-</div>
-
 <!-- ============ NAV ============ -->
 <header class="nav">
   <div class="wrap nav__inner">
@@ -301,13 +291,18 @@
       <span class="logo__word">Main <span class="amp">&amp;</span> Machine</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Main navigation">
-      <a href="/services/">Services</a>
-      <a href="/sales-follow-up/">Sales Follow-Up</a>
+      <div class="nav__item--menu">
+        <a href="/services/">Services</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-services-menu" aria-label="Services menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-services-menu"><a href="/sales-follow-up/">Sales Follow-Up</a></div>
+      </div>
       <a href="/work/">Results</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/books/">Books</a>
-      <a href="/guides/">Guides</a>
-      <a href="/blog/">Blog</a>
+      <div class="nav__item--menu">
+        <a href="/guides/">Resources</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-resources-menu" aria-label="Resources menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-resources-menu"><a href="/books/">Books</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a></div>
+      </div>
     </nav>
     <div class="nav__right">
       <a data-cta="nav" aria-label="Get my free plan" class="btn btn--primary" href="/plan/"><span class="btn__full">Get my free plan</span><span class="btn__short" aria-hidden="true">Free plan</span> <span class="arr" aria-hidden="true">&#8594;</span></a>
@@ -329,16 +324,16 @@
         </ol>
       </nav>
     <nav class="case-index" aria-label="Three projects">
-      <a href="#marcus"><span>01 <small>/ In production</small></span><strong>MARCUS <span aria-hidden="true">↓</span></strong></a>
-      <a href="#uncle"><span>02 <small>/ Proposed pilot</small></span><strong>UNCLE <span aria-hidden="true">↓</span></strong></a>
-      <a href="#krazy-cajun"><span>03 <small>/ Inventory proposal</small></span><strong>Krazy Cajun <span aria-hidden="true">↓</span></strong></a>
+      <a href="#marcus"><span>01 <small>In production</small></span><strong>MARCUS <span aria-hidden="true">↓</span></strong></a>
+      <a href="#uncle"><span>02 <small>Proposed pilot</small></span><strong>UNCLE <span aria-hidden="true">↓</span></strong></a>
+      <a href="#krazy-cajun"><span>03 <small>Inventory proposal</small></span><strong>Krazy Cajun <span aria-hidden="true">↓</span></strong></a>
     </nav>
 
     <article id="marcus" class="case-lead" aria-labelledby="marcus-title">
       <div class="case-copy">
         <span class="kicker">01 / In production</span>
         <h1 id="marcus-title">MARCUS at <br><span class="accent-tx">B:Side Capital</span></h1>
-        <p class="case-scope">14 AI agents across 7 departments</p>
+        <p class="case-scope">14 AI agents across 7 departments</p><p class="case-relation">First-party deployment. Christopher Myers leads both Main &amp; Machine and B:Side Capital.</p>
         <p>MARCUS gathers the records for an SBA 504 loan and drafts the package. B:Side Capital’s staff check the file, resolve exceptions and decide whether to lend.</p>
         <!-- BUILD-LOG:MARCUS-504-COMPARISON -->
 <div class="marcus-comparison" data-figure="package-504">

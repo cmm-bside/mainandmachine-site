@@ -27,7 +27,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-var.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/spacemono-latin-400.woff2" crossorigin />
-<link rel="stylesheet" href="/styles.css?v=163" />
+<link rel="stylesheet" href="/styles.css?v=164" />
 <link rel="stylesheet" href="/project-guide.css?v=1" />
 
 <link rel="alternate" type="application/rss+xml" title="The Ampersand" href="https://www.mainandmachine.com/blog/rss.xml" />
@@ -443,16 +443,6 @@
 <body class="funnel-pricing">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============ OPERATOR CHROME ============ -->
-<div class="ticker" role="region" aria-label="Announcements">
-  <div class="wrap ticker__inner">
-    <span class="ticker__left">
-      <span class="ticker__clause">Start with a <a data-cta="ticker" class="ticker__link" href="/plan/">free workflow plan</a></span>
-    </span>
-    <span class="ticker__right">Denver &middot; Phoenix &middot; Remote</span>
-  </div>
-</div>
-
 <!-- ============ NAV ============ -->
 <header class="nav">
   <div class="wrap nav__inner">
@@ -461,13 +451,18 @@
       <span class="logo__word">Main <span class="amp">&amp;</span> Machine</span>
     </a>
     <nav class="nav__links" id="nav-links" aria-label="Main navigation">
-      <a href="/services/">Services</a>
-      <a href="/sales-follow-up/">Sales Follow-Up</a>
+      <div class="nav__item--menu">
+        <a href="/services/">Services</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-services-menu" aria-label="Services menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-services-menu"><a href="/sales-follow-up/">Sales Follow-Up</a></div>
+      </div>
       <a href="/work/">Results</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/books/">Books</a>
-      <a href="/guides/">Guides</a>
-      <a href="/blog/">Blog</a>
+      <div class="nav__item--menu">
+        <a href="/guides/">Resources</a>
+        <button type="button" class="nav__caret" aria-expanded="false" aria-controls="nav-resources-menu" aria-label="Resources menu"><span class="nav__caret-glyph" aria-hidden="true"></span></button>
+        <div class="nav__menu" id="nav-resources-menu"><a href="/books/">Books</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a></div>
+      </div>
     </nav>
     <div class="nav__right">
       <a data-cta="nav" aria-label="Get my free plan" class="btn btn--primary" href="/plan/"><span class="btn__full">Get my free plan</span><span class="btn__short" aria-hidden="true">Free plan</span> <span class="arr" aria-hidden="true">&#8594;</span></a>
@@ -487,10 +482,10 @@
 <div class="funnel-intro">
   <span class="kicker">Pricing</span>
   <h1 class="h2 mt-s">What will it cost <span class="accent-tx">to fix?</span></h1>
-  <p class="lead">For <strong data-fact="setup">$2,000</strong>, we set up a shared call list so the office can cover for an estimator who’s out. We check that your software supports it before you commit.</p>
+  <p class="lead">Start with a fixed-price setup for a familiar workflow, an optional audit to identify the right investment, or a custom build. We check what your current software can do before you commit.</p>
   <div class="project-links">
-    <a class="btn btn--primary" href="/plan/?offer=sales-follow-up" data-cta="pricing-sales-follow-up">Get my free plan <span class="arr" aria-hidden="true">&#8594;</span></a>
-    <a href="/sales-follow-up/" data-cta="pricing-calls-page">See the Sales Follow-Up setup <span aria-hidden="true">&#8594;</span></a>
+    <a class="btn btn--primary" href="/plan/" data-cta="pricing-sales-follow-up">Get my free plan <span class="arr" aria-hidden="true">&#8594;</span></a>
+    <a href="#projects" data-cta="pricing-calls-page">Compare the three options <span aria-hidden="true">&#8594;</span></a>
   </div>
 </div>
 <div id="projects" class="price-sheet" aria-label="Project prices and scopes" role="region">

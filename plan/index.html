@@ -28,7 +28,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-var.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/spacemono-latin-400.woff2" crossorigin />
-<link rel="stylesheet" href="/styles.css?v=163" />
+<link rel="stylesheet" href="/styles.css?v=164" />
 <link rel="alternate" type="application/rss+xml" title="The Ampersand" href="https://www.mainandmachine.com/blog/rss.xml" />
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text facts for AI systems" />
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
@@ -315,6 +315,14 @@
 @media (max-width: 355px) {
  .sales-grid { grid-template-columns: minmax(0,1fr); }
 }
+@media(max-width:540px){
+ .plan-simple:not(.sales-plan) .plan-entry { padding-top:22px; }
+ .plan-simple:not(.sales-plan) .plan-entry__grid { gap:14px; }
+ .plan-simple:not(.sales-plan) .plan-entry__intro h1 { font-size:clamp(32px,9vw,40px); margin:10px 0; max-width:none; }
+ .plan-simple:not(.sales-plan) .plan-entry__intro .lead { font-size:16px;line-height:1.45; }
+ .plan-simple:not(.sales-plan) .plan-entry__promise { margin:10px 0 0;line-height:1.4; }
+ .plan-simple:not(.sales-plan) .plan-form-card { padding:16px 18px; }
+}
 </style>
 </head>
 <body>
@@ -324,8 +332,8 @@
 <main id="main" tabindex="-1" class="plan-page plan-simple">
 <section class="section paper plan-entry" aria-labelledby="plan-title"><div class="wrap plan-entry__grid">
  <div class="plan-entry__intro">
-  <span id="plan-topic" class="kicker">Free workflow plan</span><h1 id="plan-title">What does your team <span class="accent-tx">keep doing by hand?</span></h1>
-  <p id="plan-purpose" class="lead">Describe one recurring task and the tools involved. We’ll email a practical first step within 24 hours, with the facts to check before spending more.</p>
+  <span id="plan-topic" class="kicker">Free workflow plan</span><h1 id="plan-title">Get a practical plan for <span class="accent-tx">one recurring task.</span></h1>
+  <p id="plan-purpose" class="lead">Describe one recurring task and your tools. We’ll email a practical first step within 24 hours, before you spend anything.</p>
   <p class="plan-entry__promise" id="plan-promise">Free. Reviewed by Christopher Myers.<br>No call or purchase required.</p>
   <div id="sales-alternative" hidden><a id="sales-switch" href="/plan/?offer=sales-follow-up&amp;intent=setup" data-cta="plan-sales-switch">Considering the $2,000 setup? Check your software first →</a></div>
   <div id="plan-example" hidden><p class="plan-fine" id="plan-action" hidden></p><p class="plan-entry__sample"><a id="plan-return" href="/services/">Return to the example</a></p></div>

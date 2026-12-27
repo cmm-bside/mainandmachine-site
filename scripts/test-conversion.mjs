@@ -122,6 +122,7 @@ function harness({
     }
   }
   document.getElementById = (id) => elements.get(id) || null;
+  document.querySelector = (selector) => document.querySelectorAll(selector)[0] || null;
   document.createElement = (tag) => { const node = new Node(tag, {}, document); insertedScripts.push(node); return node; };
   const firstScript = add('script');
   document.getElementsByTagName = (tag) => tag === 'script' ? [firstScript] : [];
@@ -671,6 +672,23 @@ test('confirmation page distinguishes delayed emails from queued and legacy rece
     assert.deepEqual(h.events, []);
     assert.deepEqual(h.uet, []);
     assert.equal(h.requests.length, 0);
+  }
+});
+
+test('confirmation promises team review within 24 hours for generic and sales follow-up receipts', () => {
+  assert.match(thanksHtml, /id="plan-receipt-result">Our team will review your workflow and email your plan within 24 hours\./);
+  const receipt = { requestId: ID, deadlineAt: new Date(NOW + 86400000).toISOString(), emailStatus: 'queued' };
+  for (const intent of ['setup', undefined]) {
+    const context = { offer: 'sales-follow-up', ...(intent ? { intent } : {}) };
+    const h = harness({ page: 'thanks', path: '/plan/thanks/', stored: { [RECEIPT]: receipt, [CONTEXT]: { requestId: ID, context } } });
+    h.load();
+    const message = h.el('plan-receipt-result').textContent;
+    assert.match(message, /^Our team will review your answers/);
+    assert.match(message, /within 24 hours/i);
+    assert.doesNotMatch(message, /Christopher Myers/);
+    assert.equal(h.el('plan-reference').textContent, ID);
+    assert.equal(h.requests.length, 0);
+    assert.deepEqual(h.events, []);
   }
 });
 

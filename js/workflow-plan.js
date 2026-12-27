@@ -97,8 +97,8 @@
           document.getElementById('plan-receipt-type').textContent = fit ? 'Free software check' : 'Free Sales Follow-Up plan';
           document.getElementById('plan-receipt-due').textContent = 'Expect our email by';
           document.getElementById('plan-receipt-result').textContent = fit
-            ? 'Christopher Myers will review your answers and email you within 24 hours. We’ll explain whether the $2,000 setup looks like a fit, what we still need to check or what to try instead.'
-            : 'Christopher Myers will review your answers. Within 24 hours, we’ll email you a way to show the office who owes each customer a call and when.';
+            ? 'Our team will review your answers and email you within 24 hours. We’ll explain whether the $2,000 setup looks like a fit, what we still need to check or what to try instead.'
+            : 'Our team will review your answers. Within 24 hours, we’ll email you a way to show the office who owes each customer a call and when.';
           document.getElementById('plan-receipt-next').textContent = fit
             ? 'You haven’t ordered anything. If you’d like to discuss the setup, book a call or reply to our email.'
             : 'You can try the plan yourself. If you’d like help, book a call or reply to our email.';
